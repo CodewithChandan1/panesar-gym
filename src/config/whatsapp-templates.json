@@ -1,0 +1,68 @@
+{
+  "templates": [
+    {
+      "triggerType": "renewal_7d",
+      "label": "Renewal Reminder (7 Days Before)",
+      "metaTemplateName": "panesar_renewal_7d_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji, Panesar Gym se hain. Aapka {{plan}} plan {{date}} ko expire ho raha hai. Renew karne ke liye gym aa jaiye ya is number par reply kar dijiye. Dhanyavaad!"
+    },
+    {
+      "triggerType": "renewal_2d",
+      "label": "Renewal Urgent Reminder (2 Days Before)",
+      "metaTemplateName": "panesar_renewal_2d_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji, aapka Panesar Gym {{plan}} plan sirf 2 din mein ({{date}}) expire hone wala hai. Seamless entry ke liye aaj hi renew karwa lijiye!"
+    },
+    {
+      "triggerType": "renewal_0d",
+      "label": "Expiry Day Notice",
+      "metaTemplateName": "panesar_renewal_today_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji, aapka Panesar Gym {{plan}} plan aaj ({{date}}) expire ho raha hai. Apna workout streak break na hone dein — gym reception par ya online renew karein."
+    },
+    {
+      "triggerType": "missing_7d",
+      "label": "Missing Member Check-In (7+ Days Absent)",
+      "metaTemplateName": "panesar_missing_checkin_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji, Panesar Gym se hain! Pichle {{days}} dinon se aap gym nahi aaye. Sab theek hai? Aaj evening batch (till 10:00 PM) mein zaroor aaiye — hum wait kar rahe hain!"
+    },
+    {
+      "triggerType": "fees_pending",
+      "label": "Fees Pending / Overdue Reminder",
+      "metaTemplateName": "panesar_fees_pending_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji, Panesar Gym se hain. Aapki {{plan}} membership fee ₹{{amount}} pending hai. Kripya jaldi clear kar dein taaki aapki attendance active rahe. Dhanyavaad!"
+    },
+    {
+      "triggerType": "enquiry_auto",
+      "label": "New Enquiry Instant Auto-Reply",
+      "metaTemplateName": "panesar_enquiry_welcome_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji! Panesar Gym (Unisex Gym), GNDU RC Ladhewali Road, Jalandhar mein aapka swagat hai. Hum roz subah 5:30 AM se raat 10:00 PM tak khule hain. Aapke {{goal}} goal ke liye plans yahan dekhein: {{plansUrl}}"
+    },
+    {
+      "triggerType": "trial_confirm",
+      "label": "Free Trial Booking Confirmation",
+      "metaTemplateName": "panesar_trial_confirm_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Namaste {{name}} ji! Aapka Free Trial Panesar Gym mein confirm ho gaya hai. Date: {{date}}, Batch: {{batch}}, Goal: {{goal}}. Address: GNDU RC, Ladhewali Road, Jalandhar. Milte hain!"
+    },
+    {
+      "triggerType": "trial_morning",
+      "label": "Free Trial Morning Reminder",
+      "metaTemplateName": "panesar_trial_morning_utility",
+      "languageCode": "en",
+      "enabled": true,
+      "body": "Good morning {{name}} ji! Aaj aapka Free Trial session Panesar Gym mein hai ({{batch}} batch). Sports shoes aur water bottle saath laayein. Koi help chahiye toh +91 98554 71618 par call karein!"
+    }
+  ]
+}
