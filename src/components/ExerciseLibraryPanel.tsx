@@ -166,7 +166,7 @@ export function ExerciseLibraryPanel({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search 5,632 exercises by name, muscle (pectorals, lats, quads), or equipment..."
+            placeholder={`Search ${totalCatalogue.toLocaleString("en-IN")} exercises by name, muscle (pectorals, lats, quads), or equipment...`}
             className="w-full rounded-2xl border border-[#9B9BA4]/25 bg-[#0E0E11] pl-11 pr-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
           />
         </div>

@@ -19,11 +19,21 @@ Complete gym landing page, digital member portal, and owner operations dashboard
    npm run dev
    ```
 3. Open `http://localhost:3000`. The database auto-seeds on first load with plans, 25 exercises, demo members, workout/diet plans, and demo accounts:
-   - **Owner:** `owner@panesargym.in` / `PanesarOwner@2026`
+   - **Owner:** `panesargym@admin.com` / `PanesarOwner@2026` (development default — set `OWNER_EMAIL` / `OWNER_PASSWORD`, or run `npm run owner:password -- <new-password>`)
    - **Member:** `manpreet@panesargym.in` / `Member@2026`
 
 ## Adding Real Instagram Photos
-Place photos from `@panesar_gym_unisex` into `/public/images/instagram/` (`hero.jpg`, `about.jpg`, `trainer-1.jpg`, `trainer-2.jpg`, `trainer-3.jpg`, `gallery-1.jpg`, etc.). The site automatically loads them ahead of generated visuals.
+Place photos from `@panesar_gym_unisex` into `/public/images/instagram/` (`hero.jpg`, `about.jpg`, `trainer.jpg`, `gallery-1.jpg` … `gallery-5`). The site automatically loads them ahead of generated visuals.
 
 ## Google OAuth & Meta WhatsApp Cloud API
 Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `WHATSAPP_CLOUD_API_TOKEN`, and `WHATSAPP_PHONE_NUMBER_ID` in `.env.local` (see `.env.example`). Use a dedicated phone number for Meta Cloud API so `+91 98554 71618` stays on the WhatsApp Business app.
+
+## Owner-Editable Content
+- `src/config/site-content.ts` — member count, years of experience, rating, and **real** Google/Justdial reviews (empty list = rating + "Read reviews on Google" links).
+- `src/config/whatsapp-templates.json` — WhatsApp message wording (also editable from the Owner dashboard).
+
+## Production Notes
+- `JWT_SECRET` (32+ random chars) is **required** in production — the app refuses to issue logins without it.
+- Demo members/enquiries are only seeded in development (or with `SEED_DEMO_DATA=true`).
+- Set `CRON_SECRET`; Vercel Cron sends it automatically to `/api/cron/whatsapp-followups` (daily 8:00 AM IST).
+- Full plan: see `PLAN.md`.

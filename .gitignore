@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.sync-snapshot.tgz
+.claude-changes.tgz

@@ -9,7 +9,7 @@ import {
   signAuthToken,
 } from "@/lib/auth";
 import { normalizeWhatsAppNumber } from "@/lib/constants";
-import { Membership, Payment, Plan, User } from "@/models";
+import { User } from "@/models";
 
 export async function POST(req: Request) {
   try {
@@ -23,7 +23,6 @@ export async function POST(req: Request) {
       age?: number | string;
       weightKg?: number | string;
       whatsappNumber?: string;
-      planSlug?: string;
     };
 
     const name = (body.name || "").trim();
@@ -63,45 +62,6 @@ export async function POST(req: Request) {
       profileCompleted: true,
       qrToken: generateQrToken(name),
     });
-
-    // Optional plan onboarding directly from website signup
-    if (
-      body.planSlug === "monthly" ||
-      body.planSlug === "quarterly" ||
-      body.planSlug === "yearly"
-    ) {
-      const plan = await Plan.findOne({ slug: body.planSlug, isActive: true });
-      if (plan) {
-        const startDate = new Date();
-        const expiryDate = new Date(startDate);
-        expiryDate.setDate(expiryDate.getDate() + plan.durationDays);
-
-        const membership = await Membership.create({
-          userId: user._id,
-          planId: plan._id,
-          planName: plan.name,
-          planSlug: plan.slug,
-          startDate,
-          expiryDate,
-          status: "active",
-          feeStatus: "paid",
-          amountDue: 0,
-        });
-
-        await Payment.create({
-          userId: user._id,
-          membershipId: membership._id,
-          planId: plan._id,
-          planName: plan.name,
-          amountInr: plan.priceInr,
-          method: "online",
-          status: "paid",
-          notes: "Online signup membership activation",
-          recordedBy: user.name,
-          paidAt: startDate,
-        });
-      }
-    }
 
     const token = await signAuthToken({
       userId: String(user._id),

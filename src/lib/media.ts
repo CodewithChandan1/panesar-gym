@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { SITE_STATS } from "@/config/site-content";
 
 export interface SiteMediaManifest {
   heroImage: string;
@@ -13,6 +14,7 @@ export interface SiteMediaManifest {
     bio: string;
     personalTrainingNote: string;
     experience: string;
+    title: string;
     instagram: string;
     image: string;
   };
@@ -70,10 +72,11 @@ export function getSiteMediaManifest(): SiteMediaManifest {
     id: "trainer",
     name: "Avtar Singh",
     role: "Head Coach & Trainer",
-    bio: "Avtar Singh personally guides every member's workouts on the floor. Whenever you are unsure about form, machine setup, or an exercise movement, he demonstrates it clearly and trains right along with you.",
+    title: SITE_STATS.trainerTitle,
+    bio: `${SITE_STATS.trainerTitle} Avtar Singh personally guides every member's workouts on the floor. Whenever you are unsure about form, machine setup, or an exercise movement, he demonstrates it clearly and trains right along with you.`,
     personalTrainingNote:
       "General exercise guidance is included for every member. Dedicated 1-on-1 Personal Training is separate — price on discussion (talk to us).",
-    experience: "10+ Years Coaching",
+    experience: `${SITE_STATS.yearsExperience}+ Years Coaching`,
     instagram: "https://www.instagram.com/panesar_gym_unisex/",
     image: trainerIg || "/images/generated/trainer-1.jpg",
   };

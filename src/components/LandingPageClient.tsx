@@ -13,6 +13,7 @@ import {
   CheckCircle,
   Clock,
   CurrencyInr,
+  GraduationCap,
   InstagramLogo,
   List,
   MapPin,
@@ -20,6 +21,7 @@ import {
   ShieldCheck,
   Sparkle,
   Star,
+  Trophy,
   UserCheck,
   UsersThree,
   WhatsappLogo,
@@ -31,6 +33,7 @@ import { PeopleInTheRoomSection } from "./PeopleInTheRoomSection";
 import PolaroidLineCarousel, { type Slide as PolaroidSlide } from "@/components/ui/polaroid-line-carousel";
 import { ThemedSelect } from "./ThemedSelect";
 import { AnimatedCounter, RevealBlock } from "./MotionPrimitives";
+import { REVIEWS, REVIEW_LINKS, SITE_STATS } from "@/config/site-content";
 import { buildWaMeUrl, DEVELOPER_CONTACT, formatCurrencyINR, GYM_INFO } from "@/lib/constants";
 import type { SiteMediaManifest } from "@/lib/media";
 
@@ -80,37 +83,6 @@ const FEATURES = [
     icon: UsersThree,
     title: "Friendly Unisex Atmosphere",
     desc: "Welcoming, disciplined training floor for both men and women near GNDU RC, Ladhewali Road.",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: "Gurveer Singh",
-    badge: "Lost 14 kg in 4 Months",
-    rating: 5,
-    quote:
-      "Best gym near GNDU RC Ladhewali Road. Avtar Singh sir personally demonstrates exercises if you are stuck, and the evening batch till 10 PM keeps you consistent.",
-  },
-  {
-    name: "Harleen Kaur",
-    badge: "Quarterly Transformation Member",
-    rating: 5,
-    quote:
-      "Very safe, supportive unisex environment. My workout and North-Indian diet plan were inside my phone dashboard from day one—4.8 stars is genuinely well-earned.",
-  },
-  {
-    name: "Sahil Mahajan",
-    badge: "Powerlifting & Strength",
-    rating: 5,
-    quote:
-      "Solid barbells, proper racks, and real attention from Avtar sir. Gate QR punch-in and WhatsApp renewal reminders make everything effortless.",
-  },
-  {
-    name: "Neha Sharma",
-    badge: "Morning Batch Regular",
-    rating: 5,
-    quote:
-      "Started with the 1-day free trial and joined the quarterly ₹3,000 plan the very next day. Every movement is explained clearly and patiently.",
   },
 ];
 
@@ -203,7 +175,7 @@ export function LandingPageClient({
       {
         image: media.trainer.image,
         title: "Avtar Singh",
-        caption: "10+ years of direct hands-on coaching across every batch.",
+        caption: `${SITE_STATS.yearsExperience}+ years of direct hands-on coaching across every batch.`,
         focus: "50% 18%",
       },
       {
@@ -236,8 +208,9 @@ export function LandingPageClient({
   }, []);
 
   useEffect(() => {
+    if (REVIEWS.length < 2) return;
     const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
+      setActiveTestimonial((prev) => (prev + 1) % REVIEWS.length);
     }, 5200);
     return () => clearInterval(timer);
   }, []);
@@ -571,17 +544,17 @@ export function LandingPageClient({
 
             <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B]/85 p-4 sm:p-5 backdrop-blur-md">
               <p className="font-mono-num text-2xl sm:text-3xl font-extrabold text-[#B4F224]">
-                650+
+                {SITE_STATS.membersCount}+
               </p>
               <p className="text-xs text-[#9B9BA4] mt-1">Active Unisex Members</p>
             </div>
 
             <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B]/85 p-4 sm:p-5 backdrop-blur-md">
               <p className="font-mono-num text-2xl sm:text-3xl font-extrabold text-[#FFFFFF]">
-                1 Coach
+                {SITE_STATS.trainerTitle}
               </p>
               <p className="text-xs text-[#9B9BA4] mt-1">
-                Personal Attention by Avtar Singh
+                Coach Avtar Singh • Personal Attention
               </p>
             </div>
           </motion.div>
@@ -654,13 +627,13 @@ export function LandingPageClient({
             <div className="grid grid-cols-3 gap-4 pt-2">
               <div className="rounded-2xl border border-[#9B9BA4]/15 bg-[#16161B] p-4">
                 <p className="text-2xl sm:text-3xl font-extrabold text-[#B4F224]">
-                  <AnimatedCounter target={650} suffix="+" />
+                  <AnimatedCounter target={SITE_STATS.membersCount} suffix="+" />
                 </p>
                 <p className="text-xs text-[#9B9BA4] mt-1">Members Trained</p>
               </div>
               <div className="rounded-2xl border border-[#9B9BA4]/15 bg-[#16161B] p-4">
                 <p className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF]">
-                  <AnimatedCounter target={10} suffix="+" />
+                  <AnimatedCounter target={SITE_STATS.yearsExperience} suffix="+" />
                 </p>
                 <p className="text-xs text-[#9B9BA4] mt-1">Years Experience</p>
               </div>
@@ -804,7 +777,7 @@ export function LandingPageClient({
 
                   <div className="mt-8 space-y-3">
                     <Link
-                      href={`/signup?plan=${plan.slug}`}
+                      href="/signup"
                       className={`block w-full rounded-full py-3.5 text-center text-sm font-extrabold uppercase tracking-wider transition active:scale-[0.98] ${
                         highlight
                           ? "bg-[#0E0E11] text-[#B4F224] hover:opacity-90"
@@ -830,23 +803,50 @@ export function LandingPageClient({
           })}
         </div>
 
-        <RevealBlock className="mt-8 rounded-2xl border border-[#B4F224]/30 bg-[#16161B] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-sm text-[#FFFFFF]">
-            <strong className="text-[#B4F224]">Personal Training:</strong> Personal training
-            available separately — price on discussion.
-          </p>
-          <a
-            href={buildWaMeUrl(
-              GYM_INFO.phoneRaw,
-              "Namaste Panesar Gym! I would like to discuss Personal Training with Coach Avtar Singh."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#B4F224] hover:underline shrink-0"
-          >
-            <WhatsappLogo size={16} weight="fill" /> Talk to Us →
-          </a>
-        </RevealBlock>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RevealBlock className="rounded-2xl border border-[#B4F224] bg-[#B4F224]/10 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <GraduationCap size={22} weight="bold" className="text-[#B4F224] shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-bold text-[#FFFFFF]">
+                  <span className="text-[#B4F224]">Student Special Offer:</span> Special offer available for students!
+                </p>
+                <p className="text-xs text-[#9B9BA4] mt-0.5">
+                  Show your valid College / School ID (GNDU RC &amp; nearby) at reception for special student membership pricing.
+                </p>
+              </div>
+            </div>
+            <a
+              href={buildWaMeUrl(
+                GYM_INFO.phoneRaw,
+                "Namaste Panesar Gym! Main ek student hoon aur Student Special Offer membership details jaanna chahta hoon."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
+            >
+              <WhatsappLogo size={15} weight="fill" /> Claim Offer
+            </a>
+          </RevealBlock>
+
+          <RevealBlock className="rounded-2xl border border-[#B4F224]/30 bg-[#16161B] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm text-[#FFFFFF]">
+              <strong className="text-[#B4F224]">Personal Training:</strong> Personal training
+              available separately — price on discussion.
+            </p>
+            <a
+              href={buildWaMeUrl(
+                GYM_INFO.phoneRaw,
+                "Namaste Panesar Gym! I would like to discuss Personal Training with Coach Avtar Singh."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#B4F224] hover:underline shrink-0"
+            >
+              <WhatsappLogo size={16} weight="fill" /> Talk to Us →
+            </a>
+          </RevealBlock>
+        </div>
       </section>
 
       {/* 7. FREE TRIAL BOOKING SECTION */}
@@ -1018,8 +1018,8 @@ export function LandingPageClient({
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#9B9BA4]">
-            Direct, hands-on floor guidance from Panesar Gym&apos;s sole coach — never feel lost on
-            any machine or barbell.
+            Train under a {SITE_STATS.trainerTitle} — direct, hands-on floor guidance from Panesar
+            Gym&apos;s sole coach, so you never feel lost on any machine or barbell.
           </p>
         </RevealBlock>
 
@@ -1033,9 +1033,14 @@ export function LandingPageClient({
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E11] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#16161B]/60" />
-              <span className="absolute top-5 left-5 rounded-full bg-[#0E0E11]/90 border border-[#B4F224]/45 px-4 py-1.5 text-xs font-bold text-[#B4F224] backdrop-blur-sm">
-                {media.trainer.experience}
-              </span>
+              <div className="absolute top-5 left-5 flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shadow-[0_8px_24px_-8px_rgba(180,242,36,0.7)]">
+                  <Trophy size={14} weight="fill" /> {media.trainer.title}
+                </span>
+                <span className="rounded-full bg-[#0E0E11]/90 border border-[#B4F224]/45 px-4 py-1.5 text-xs font-bold text-[#B4F224] backdrop-blur-sm">
+                  {media.trainer.experience}
+                </span>
+              </div>
             </div>
 
             <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
@@ -1063,6 +1068,24 @@ export function LandingPageClient({
                 <p className="text-base sm:text-lg text-[#FFFFFF] leading-relaxed">
                   {media.trainer.bio}
                 </p>
+
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    { value: media.trainer.title, label: "Bodybuilding titles" },
+                    { value: `${SITE_STATS.yearsExperience}+`, label: "Years coaching" },
+                    { value: "1-on-1", label: "Form guidance for all" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-2xl border border-[#9B9BA4]/15 bg-[#0E0E11] px-3 py-3.5 text-center transition-colors duration-300 hover:border-[#B4F224]/60"
+                    >
+                      <p className="font-display text-sm sm:text-2xl font-black text-[#B4F224] leading-tight">
+                        {item.value}
+                      </p>
+                      <p className="mt-1.5 text-[11px] sm:text-xs text-[#9B9BA4]">{item.label}</p>
+                    </div>
+                  ))}
+                </div>
 
                 <div className="rounded-2xl border border-[#B4F224]/35 bg-[#0E0E11] p-5 space-y-2">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
@@ -1112,7 +1135,7 @@ export function LandingPageClient({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#9B9BA4]/15 pb-8">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
-                Verified Member Reviews
+                Real Google Reviews
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold">
                 Rated 4.8 Stars Across Google &amp; Justdial
@@ -1135,6 +1158,7 @@ export function LandingPageClient({
             </div>
           </div>
 
+          {REVIEWS.length > 0 ? (
           <div className="mt-8 min-h-[160px] flex flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.div
@@ -1147,25 +1171,39 @@ export function LandingPageClient({
               >
                 <div className="flex items-center gap-1 text-[#B4F224]">
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} size={18} weight="fill" />
+                    <Star
+                      key={s}
+                      size={18}
+                      weight={s <= REVIEWS[activeTestimonial].rating ? "fill" : "regular"}
+                    />
                   ))}
                 </div>
                 <p className="text-lg sm:text-2xl font-medium text-[#FFFFFF] leading-relaxed max-w-4xl">
-                  &ldquo;{TESTIMONIALS[activeTestimonial].quote}&rdquo;
+                  &ldquo;{REVIEWS[activeTestimonial].quote}&rdquo;
                 </p>
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B4F224] font-display text-sm font-black text-[#0E0E11]">
-                    {TESTIMONIALS[activeTestimonial].name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </div>
+                  {REVIEWS[activeTestimonial].photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={REVIEWS[activeTestimonial].photo}
+                      alt={REVIEWS[activeTestimonial].name}
+                      className="h-11 w-11 rounded-full object-cover border-2 border-[#B4F224]"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B4F224] font-display text-sm font-black text-[#0E0E11]">
+                      {REVIEWS[activeTestimonial].name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .slice(0, 2)
+                        .join("")}
+                    </div>
+                  )}
                   <div>
                     <p className="font-bold text-[#FFFFFF]">
-                      {TESTIMONIALS[activeTestimonial].name}
+                      {REVIEWS[activeTestimonial].name}
                     </p>
                     <p className="text-xs text-[#B4F224]">
-                      {TESTIMONIALS[activeTestimonial].badge}
+                      {REVIEWS[activeTestimonial].badge}
                     </p>
                   </div>
                 </div>
@@ -1174,9 +1212,9 @@ export function LandingPageClient({
 
             <div className="mt-8 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                {TESTIMONIALS.map((t, idx) => (
+                {REVIEWS.map((t, idx) => (
                   <button
-                    key={t.name}
+                    key={`${t.name}-${idx}`}
                     type="button"
                     aria-label={`View review ${idx + 1}`}
                     onClick={() => setActiveTestimonial(idx)}
@@ -1191,10 +1229,9 @@ export function LandingPageClient({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  aria-label="Previous review"
                   onClick={() =>
-                    setActiveTestimonial(
-                      (p) => (p - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-                    )
+                    setActiveTestimonial((p) => (p - 1 + REVIEWS.length) % REVIEWS.length)
                   }
                   className="rounded-full border border-[#9B9BA4]/25 p-2 text-[#FFFFFF] hover:border-[#B4F224]"
                 >
@@ -1202,9 +1239,8 @@ export function LandingPageClient({
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    setActiveTestimonial((p) => (p + 1) % TESTIMONIALS.length)
-                  }
+                  aria-label="Next review"
+                  onClick={() => setActiveTestimonial((p) => (p + 1) % REVIEWS.length)}
                   className="rounded-full border border-[#9B9BA4]/25 p-2 text-[#FFFFFF] hover:border-[#B4F224]"
                 >
                   <CaretRight size={16} />
@@ -1212,6 +1248,60 @@ export function LandingPageClient({
               </div>
             </div>
           </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                {
+                  title: "Coach on the floor",
+                  desc: "Avtar Singh demonstrates any exercise you are unsure about and trains along with you until the form is right.",
+                },
+                {
+                  title: "Safe unisex environment",
+                  desc: "A disciplined, respectful floor for men and women across both the morning and evening batches.",
+                },
+                {
+                  title: "Fair, transparent fees",
+                  desc: "₹1,200 monthly, ₹3,000 quarterly, ₹11,000 yearly — and a full-day free trial before you decide.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-[#9B9BA4]/15 bg-[#0E0E11] p-5 transition hover:border-[#B4F224]/50"
+                >
+                  <div className="flex items-center gap-1 text-[#B4F224]">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star key={s} size={14} weight="fill" />
+                    ))}
+                  </div>
+                  <p className="mt-3 font-display text-lg font-bold text-[#FFFFFF]">{item.title}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#9B9BA4]">{item.desc}</p>
+                </div>
+              ))}
+              <div className="md:col-span-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl border border-[#B4F224]/25 bg-[#0E0E11] px-5 py-4">
+                <p className="text-sm text-[#FFFFFF]">
+                  Read what our members say in their own words.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={REVIEW_LINKS.google}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] transition hover:opacity-90"
+                  >
+                    <Star size={14} weight="fill" /> Google Reviews
+                  </a>
+                  <a
+                    href={REVIEW_LINKS.justdial}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/35 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#FFFFFF] transition hover:border-[#B4F224]"
+                  >
+                    Justdial
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
         </RevealBlock>
       </section>
 
@@ -1265,17 +1355,17 @@ export function LandingPageClient({
                   </span>
                 </div>
                 <div className="mt-6 divide-y divide-[#9B9BA4]/15 text-sm">
-                  <div className="py-3 flex justify-between">
-                    <span className="text-[#9B9BA4]">Early Strength &amp; Cardio</span>
-                    <span className="font-mono-num text-[#FFFFFF]">5:30 AM – 7:30 AM</span>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#9B9BA4]">Open</span>
+                    <span className="font-mono-num text-right text-[#FFFFFF]">Every day</span>
                   </div>
-                  <div className="py-3 flex justify-between">
-                    <span className="text-[#9B9BA4]">Student / College Batch</span>
-                    <span className="font-mono-num text-[#FFFFFF]">7:30 AM – 9:30 AM</span>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#9B9BA4]">Batch timing</span>
+                    <span className="font-mono-num text-right text-[#FFFFFF]">5:30 AM – 11:00 AM</span>
                   </div>
-                  <div className="py-3 flex justify-between">
-                    <span className="text-[#9B9BA4]">Mid-Morning Unisex Floor</span>
-                    <span className="font-mono-num text-[#FFFFFF]">9:30 AM – 11:00 AM</span>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#9B9BA4]">Floor</span>
+                    <span className="font-mono-num text-right text-[#FFFFFF]">Unisex • Coach on floor</span>
                   </div>
                 </div>
               </div>
@@ -1292,17 +1382,17 @@ export function LandingPageClient({
                   </span>
                 </div>
                 <div className="mt-6 divide-y divide-[#9B9BA4]/15 text-sm">
-                  <div className="py-3 flex justify-between">
-                    <span className="text-[#9B9BA4]">Afternoon Power Hour</span>
-                    <span className="font-mono-num text-[#FFFFFF]">4:00 PM – 6:00 PM</span>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#9B9BA4]">Open</span>
+                    <span className="font-mono-num text-right text-[#FFFFFF]">Every day</span>
                   </div>
-                  <div className="py-3 flex justify-between">
-                    <span className="text-[#9B9BA4]">Prime Evening Rush</span>
-                    <span className="font-mono-num text-[#FFFFFF]">6:00 PM – 8:30 PM</span>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#9B9BA4]">Batch timing</span>
+                    <span className="font-mono-num text-right text-[#FFFFFF]">4:00 PM – 10:00 PM</span>
                   </div>
-                  <div className="py-3 flex justify-between">
-                    <span className="text-[#9B9BA4]">Late Hustlers (Till Close)</span>
-                    <span className="font-mono-num text-[#B4F224]">8:30 PM – 10:00 PM</span>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#9B9BA4]">Floor</span>
+                    <span className="font-mono-num text-right text-[#FFFFFF]">Unisex • Coach on floor</span>
                   </div>
                 </div>
               </div>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function EventsReelPreviewPage() {
   return (
-    <main className="min-h-screen bg-[#faf9f6]">
+    <main className="min-h-screen bg-[#0E0E11]">
       <PeopleInTheRoomSection
         mode="gym"
         heading="The people in the room."

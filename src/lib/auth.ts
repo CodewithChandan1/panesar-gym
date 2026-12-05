@@ -8,8 +8,14 @@ import { User, type IUser, type UserRole } from "@/models";
 export const AUTH_COOKIE_NAME = "panesar_gym_token";
 
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.JWT_SECRET || "panesar-gym-jalandhar-jwt-dev-secret-2026-secure";
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    if (process.env.NODE_ENV === "production") {
+      // Never sign/verify login tokens with a guessable key in production.
+      throw new Error("JWT_SECRET must be set (32+ random characters) in production.");
+    }
+    return new TextEncoder().encode("panesar-gym-local-development-only-jwt-secret");
+  }
   return new TextEncoder().encode(secret);
 }
 

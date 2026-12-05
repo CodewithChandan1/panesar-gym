@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Panesar Gym Jalandhar",
   },
   description:
-    "Best 4.8-star rated Unisex Gym near GNDU RC, Ladhewali Road & Chohak Kallan, Jalandhar for strength training, weight loss, and muscle building. Direct floor guidance by Coach Avtar Singh, custom workouts, diet PDFs & daily batches till 10 PM.",
+    "Best 4.8-star rated Unisex Gym near GNDU RC, Ladhewali Road & Chohak Kallan, Jalandhar for strength training, weight loss, and muscle building. Direct floor guidance by 5× Mr India Coach Avtar Singh, custom workouts, diet PDFs & daily batches till 10 PM.",
   keywords: [
     "Panesar Gym",
     "Unisex gym in Jalandhar",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Panesar Gym (Unisex Gym)",
     title: "Panesar Gym (Unisex Gym) | GNDU RC, Ladhewali Road, Jalandhar",
     description:
-      "4.8-star rated Unisex Gym in Jalandhar. Direct guidance by Head Coach Avtar Singh, custom workout & diet plans, QR Gate attendance & easy cash/UPI membership.",
+      "4.8-star rated Unisex Gym in Jalandhar. Direct guidance by 5× Mr India Head Coach Avtar Singh, custom workout & diet plans, QR Gate attendance & easy cash/UPI membership.",
     images: [
       {
         url: "/images/generated/hero-gym.jpg",

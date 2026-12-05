@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "owner:password": "node scripts/set-owner-password.mjs"
   },
   "dependencies": {
     "@finegym/fitness-calc": "^1.0.1",

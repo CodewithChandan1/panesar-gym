@@ -122,7 +122,7 @@ export const GYM_REEL_PHOTOS: EventPhoto[] = [
     id: "pg-trainer-portrait-2",
     src: "/images/instagram/trainer.jpg",
     alt: "Avtar Singh coaching form and technique at Panesar Gym",
-    album: "10+ Years Experience",
+    album: "Coach Avtar Singh",
     width: 765,
     height: 1020,
     focus: "50% 20%",

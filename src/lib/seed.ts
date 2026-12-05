@@ -159,12 +159,21 @@ export async function runSeed(): Promise<void> {
   const quarterlyPlan = plans.find((p) => p.slug === "quarterly") || plans[0];
   const yearlyPlan = plans.find((p) => p.slug === "yearly") || plans[0];
 
-  const ownerHash = await hashPassword("PanesarOwner@2026");
+  // Owner login comes from env in production (OWNER_EMAIL / OWNER_PASSWORD).
+  // The fallback values are for local development only — change them.
+  const ownerEmail = (process.env.OWNER_EMAIL || "panesargym@admin.com").trim().toLowerCase();
+  const ownerPassword = process.env.OWNER_PASSWORD || "PanesarOwner@2026";
+  if (!process.env.OWNER_PASSWORD && process.env.NODE_ENV === "production") {
+    console.warn(
+      "[seed] OWNER_PASSWORD is not set — the owner account was created with the default development password. Set OWNER_PASSWORD and run `npm run owner:password` immediately."
+    );
+  }
+  const ownerHash = await hashPassword(ownerPassword);
   const memberHash = await hashPassword("Member@2026");
 
   await User.create({
     name: "Avtar Singh (Owner & Head Coach)",
-    email: "panesargym@admin.com",
+    email: ownerEmail,
     passwordHash: ownerHash,
     role: "owner",
     age: 34,
@@ -173,6 +182,13 @@ export async function runSeed(): Promise<void> {
     profileCompleted: true,
     qrToken: generateQrToken("OWNR"),
   });
+
+  // Demo members, enquiries, trials and logs are for development/preview only.
+  // Production starts clean unless SEED_DEMO_DATA=true is set explicitly.
+  const seedDemo =
+    process.env.SEED_DEMO_DATA === "true" ||
+    (process.env.NODE_ENV !== "production" && process.env.SEED_DEMO_DATA !== "false");
+  if (!seedDemo) return;
 
   const sampleMembers = [
     {

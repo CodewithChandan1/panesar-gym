@@ -5,11 +5,15 @@ import { runDailyWhatsAppFollowupJob } from "@/lib/followups-job";
 async function handleCron(req: Request) {
   const url = new URL(req.url);
   const authHeader = req.headers.get("authorization");
-  const secret = process.env.CRON_SECRET || "panesar-cron-secret";
+  // Vercel Cron sends `Authorization: Bearer $CRON_SECRET`. Without a configured
+  // secret only a logged-in owner can trigger the job (dashboard "Run now").
+  const secret =
+    process.env.CRON_SECRET ||
+    (process.env.NODE_ENV === "production" ? "" : "panesar-cron-secret");
   const querySecret = url.searchParams.get("secret");
 
   const hasCronSecret =
-    authHeader === `Bearer ${secret}` || querySecret === secret;
+    !!secret && (authHeader === `Bearer ${secret}` || querySecret === secret);
   const session = await getSession();
   const isOwner = session?.role === "owner";
 

@@ -13,14 +13,27 @@ const CARD_SIZES =
 function EventCard({
   photo,
   decorative = false,
+  onOpen,
 }: {
   photo: EventPhoto;
   decorative?: boolean;
+  onOpen?: (photo: EventPhoto) => void;
 }) {
   return (
     <article
-      className="overflow-hidden rounded-[16px] border border-[#e4e4dd] bg-[#f3f3ef] shadow-[0_1px_2px_rgba(0,0,0,0.04)] shrink-0"
+      role={onOpen ? "button" : undefined}
+      tabIndex={onOpen && !decorative ? 0 : -1}
+      aria-label={onOpen && !decorative ? `Open photo: ${photo.album}` : undefined}
+      onClick={() => onOpen?.(photo)}
+      onKeyDown={(e) => {
+        if (onOpen && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onOpen(photo);
+        }
+      }}
+      className="group overflow-hidden rounded-[16px] border border-[#9B9BA4]/15 bg-[#16161B] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] shrink-0 cursor-zoom-in transition-colors duration-300 hover:border-[#B4F224]/60 focus-visible:outline-2 focus-visible:outline-[#B4F224]"
     >
+      <div className="overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={photo.src}
@@ -36,9 +49,10 @@ function EventCard({
           aspectRatio: `${photo.width} / ${photo.height}`,
           objectPosition: photo.focus || "50% 50%",
         }}
-        className="block w-full object-cover"
+        className="block w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
-      <div className="px-5 py-4 text-[1.125rem] leading-[1.3] font-semibold text-[#1f3a2f]">
+      </div>
+      <div className="px-4 py-3 md:px-5 md:py-4 text-sm md:text-base leading-[1.3] font-semibold text-[#FFFFFF] group-hover:text-[#B4F224] transition-colors">
         {photo.album}
       </div>
     </article>
@@ -180,6 +194,8 @@ export function PeopleInTheRoomSection({
   const [photos, setPhotos] = useState<EventPhoto[] | null>(null);
   const [columnCount, setColumnCount] = useState<3 | 4>(4);
   const [isPausedByButton, setIsPausedByButton] = useState(false);
+  const [lightbox, setLightbox] = useState<EventPhoto | null>(null);
+  const isLightboxOpenRef = useRef(false);
 
   // Mutable refs for 60fps animation loop with zero React re-renders per frame
   const isNearViewportRef = useRef(false);
@@ -194,6 +210,29 @@ export function PeopleInTheRoomSection({
   const cycleHeightsRef = useRef<number[]>([0, 0, 0, 0]);
   const pxPerMsRef = useRef<number[]>([0, 0, 0, 0]);
   const offsetsRef = useRef<number[]>([0, 0, 0, 0]);
+
+  // Lightbox: pause reel, lock scroll, close on Escape, arrow keys navigate
+  useEffect(() => {
+    isLightboxOpenRef.current = !!lightbox;
+    if (!lightbox) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const list = photos || staticFallback;
+        const idx = list.findIndex((p) => p.id === lightbox.id);
+        if (idx < 0) return;
+        const next = e.key === "ArrowRight" ? idx + 1 : idx - 1;
+        setLightbox(list[(next + list.length) % list.length]);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [lightbox, photos, staticFallback]);
 
   // Sync button state ref cleanly
   useEffect(() => {
@@ -394,6 +433,7 @@ export function PeopleInTheRoomSection({
         isHoverPausedRef.current ||
         isPointerPausedRef.current ||
         isButtonPausedRef.current ||
+        isLightboxOpenRef.current ||
         isReducedMotionRef.current;
 
       if (!paused && dt > 0) {
@@ -450,18 +490,18 @@ export function PeopleInTheRoomSection({
       style={{
         fontFamily: 'var(--font-manrope), "Manrope", system-ui, sans-serif',
       }}
-      className="w-full bg-[#faf9f6] py-16 md:py-24"
+      className="w-full bg-[#0E0E11] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1216px] px-4 md:px-6">
         <header className="text-center">
           <h2
             id={headingId}
             style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
-            className="font-extrabold tracking-[-0.03em] leading-[1.05] text-[#17261f]"
+            className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-[#FFFFFF]"
           >
             {heading}
           </h2>
-          <p className="mt-3 text-[1.25rem] leading-[1.4] font-normal text-[#5b625e]">
+          <p className="mt-3 text-base md:text-lg leading-[1.4] font-normal text-[#9B9BA4]">
             {subtitle}
           </p>
         </header>
@@ -484,7 +524,7 @@ export function PeopleInTheRoomSection({
             /* Pre-JS / Initial static grid of first 12 cards */
             <div className="grid grid-cols-3 md:grid-cols-4 gap-3 md:gap-6 items-start">
               {staticFallback.slice(0, 12).map((photo) => (
-                <EventCard key={photo.id} photo={photo} />
+                <EventCard key={photo.id} photo={photo} onOpen={setLightbox} />
               ))}
             </div>
           ) : (
@@ -505,7 +545,7 @@ export function PeopleInTheRoomSection({
                     className="flex flex-col gap-6 pb-6"
                   >
                     {colPhotos.map((photo) => (
-                      <EventCard key={`c1-${photo.id}`} photo={photo} />
+                      <EventCard key={`c1-${photo.id}`} photo={photo} onOpen={setLightbox} />
                     ))}
                   </div>
                   <div
@@ -513,11 +553,10 @@ export function PeopleInTheRoomSection({
                       copy2Refs.current[colIdx] = el;
                     }}
                     aria-hidden="true"
-                    inert
                     className="flex flex-col gap-6 pb-6"
                   >
                     {colPhotos.map((photo) => (
-                      <EventCard key={`c2-${photo.id}`} photo={photo} decorative />
+                      <EventCard key={`c2-${photo.id}`} photo={photo} decorative onOpen={setLightbox} />
                     ))}
                   </div>
                 </div>
@@ -531,12 +570,45 @@ export function PeopleInTheRoomSection({
           <button
             type="button"
             onClick={handleToggleButton}
-            className="rounded-md px-2.5 py-1.5 text-sm font-medium text-[#5b625e] hover:text-[#17261f] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17261f]"
+            className="rounded-md px-2.5 py-1.5 text-sm font-medium text-[#9B9BA4] hover:text-[#B4F224] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4F224]"
           >
             {isPausedByButton ? "Play photo scrolling" : "Pause photo scrolling"}
           </button>
         </div>
       </div>
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.alt}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0E0E11]/95 backdrop-blur-sm p-4 animate-[fadeIn_.25s_ease-out]"
+        >
+          <figure
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90vh] max-w-5xl w-full flex flex-col items-center"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={lightbox.src}
+              alt={lightbox.alt}
+              className="max-h-[78vh] w-auto max-w-full rounded-2xl border border-[#B4F224]/30 object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
+            />
+            <figcaption className="mt-4 text-center">
+              <span className="block font-display text-lg font-bold text-[#FFFFFF]">{lightbox.album}</span>
+              <span className="block text-sm text-[#9B9BA4]">{lightbox.alt}</span>
+            </figcaption>
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close photo"
+              className="absolute -top-2 right-0 md:-right-2 h-10 w-10 rounded-full bg-[#B4F224] text-[#0E0E11] text-xl font-black leading-none hover:scale-105 transition"
+            >
+              ×
+            </button>
+          </figure>
+        </div>
+      )}
     </section>
   );
 }

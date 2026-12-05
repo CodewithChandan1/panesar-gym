@@ -2,15 +2,12 @@
 
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Eye, EyeSlash, GoogleLogo } from "@phosphor-icons/react";
 import { AuthSplitShell } from "@/components/AuthSplitShell";
-import { ThemedSelect } from "@/components/ThemedSelect";
 
 function SignupFormContent() {
   const router = useRouter();
-  const params = useSearchParams();
-  const initialPlan = params.get("plan") || "quarterly";
 
   const [form, setForm] = useState({
     name: "",
@@ -19,7 +16,6 @@ function SignupFormContent() {
     age: "",
     weightKg: "",
     whatsappNumber: "",
-    planSlug: initialPlan,
   });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -177,26 +173,6 @@ function SignupFormContent() {
               className={inputClass}
             />
           </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-[#9B9BA4] mb-1">
-            Preferred Membership Plan
-          </label>
-          <ThemedSelect
-            value={form.planSlug}
-            onChange={(val) => setForm((p) => ({ ...p, planSlug: val }))}
-            triggerClassName="!bg-[#16161B]"
-            options={[
-              { value: "monthly", label: "Monthly Grind — ₹1,200 (30 Days)" },
-              {
-                value: "quarterly",
-                label: "Quarterly Transformation — ₹3,000 (3 Months • Popular)",
-              },
-              { value: "yearly", label: "Annual Elite — ₹11,000 (12 Months)" },
-              { value: "", label: "Decide Later / Ask at Gym Reception" },
-            ]}
-          />
         </div>
 
         {error && (

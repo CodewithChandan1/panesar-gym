@@ -89,11 +89,12 @@ export function pad2(n: number): string {
 
 /* ------------------------------------------------------- painted images */
 
+// Fallback painted scenes, restricted to the site palette (charcoal / volt / grey / white)
 const PALETTES = {
-  dawn: { top: "#e7b7a5", bottom: "#f8e8d6", sun: "#fff4df", far: "#d2b2bb", near: "#3a2a3b", mist: "255,240,232" },
-  alpine: { top: "#7ea5c8", bottom: "#e3ecf2", sun: "#ffffff", far: "#a9bfd0", near: "#1c3044", mist: "236,244,250" },
-  dusk: { top: "#2a2450", bottom: "#ef8d60", sun: "#ffd9a6", far: "#93607c", near: "#18121f", mist: "255,196,160" },
-  mist: { top: "#c4d0cb", bottom: "#eef1ec", sun: "#ffffff", far: "#aebcb5", near: "#2c3a33", mist: "246,248,245" },
+  dawn: { top: "#16161B", bottom: "#0E0E11", sun: "#B4F224", far: "#2a2a31", near: "#0E0E11", mist: "155,155,164" },
+  alpine: { top: "#1d1d24", bottom: "#16161B", sun: "#FFFFFF", far: "#33333b", near: "#0E0E11", mist: "155,155,164" },
+  dusk: { top: "#0E0E11", bottom: "#1d1d24", sun: "#B4F224", far: "#26262d", near: "#0E0E11", mist: "180,242,36" },
+  mist: { top: "#1d1d24", bottom: "#0E0E11", sun: "#9B9BA4", far: "#2a2a31", near: "#0E0E11", mist: "155,155,164" },
 }
 
 function mulberry32(seed: number): () => number {
@@ -251,13 +252,13 @@ const PL_CSS = [
   ".pl-root:focus-visible{box-shadow:inset 0 0 0 2px var(--pl-ink)}",
   ".pl-string{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}",
   ".pl-card{position:absolute;left:0;top:0;width:var(--pl-cw);transform-origin:50% 0;will-change:transform;cursor:inherit}",
-  ".pl-print{margin-top:10px;background:#fbfaf7;padding:10px 10px 0;box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 30px -16px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}",
+  ".pl-print{margin-top:10px;background:#FFFFFF;padding:10px 10px 0;box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 30px -16px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}",
   ".pl-card[data-on='0'] .pl-print{transform:scale(.9);filter:saturate(.7) brightness(.96)}",
-  ".pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#d9d5cc}",
+  ".pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#16161B}",
   ".pl-shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}",
-  ".pl-note{height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;font:italic 400 13px/1.1 ui-serif,Georgia,'Times New Roman',serif;color:#3b3833;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-  ".pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#c9a67a,#e3c9a1 45%,#b8915f);box-shadow:0 2px 3px rgba(0,0,0,.25)}",
-  ".pl-peg::after{content:'';position:absolute;left:4px;top:8px;width:2px;height:7px;background:rgba(80,60,30,.45);border-radius:1px}",
+  ".pl-note{height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;font:italic 400 13px/1.1 ui-serif,Georgia,'Times New Roman',serif;color:#0E0E11;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#8fc21a,#B4F224 45%,#8fc21a);box-shadow:0 2px 3px rgba(0,0,0,.25)}",
+  ".pl-peg::after{content:'';position:absolute;left:4px;top:8px;width:2px;height:7px;background:rgba(14,14,17,.45);border-radius:1px}",
   ".pl-bar{position:absolute;left:clamp(16px,3.5vw,40px);right:clamp(16px,3.5vw,40px);bottom:clamp(14px,2.8vh,22px);display:flex;align-items:center;gap:clamp(10px,1.8vw,20px);cursor:default}",
   ".pl-cap{flex:1;min-width:0;overflow:hidden;padding-bottom:.15em}",
   ".pl-cap>*{display:block;animation:pl-in .55s cubic-bezier(.2,.8,.2,1) both}",
@@ -280,9 +281,9 @@ export default function PolaroidLineCarousel({
   sag = 46,
   swing = 1,
   autoplay = 4500,
-  string = "#8a7f72",
-  background = "var(--color-background, #efece6)",
-  ink = "var(--color-foreground, #161513)",
+  string = "#B4F224",
+  background = "#16161B",
+  ink = "#FFFFFF",
   onChange,
   className,
   style,

@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import mongoose from "mongoose";
+const env = Object.fromEntries(fs.readFileSync(".env.local","utf8").split(/\r?\n/).filter(l=>/^[A-Z_]+=/.test(l)).map(l=>[l.slice(0,l.indexOf("=")), l.slice(l.indexOf("=")+1)]));
+await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 15000 });
+const db = mongoose.connection.db;
+console.log("DB:", db.databaseName);
+for (const c of await db.listCollections().toArray()) console.log(c.name, await db.collection(c.name).countDocuments());
+const users = await db.collection("users").find({}, { projection: { name:1, email:1, role:1, createdAt:1 } }).toArray();
+console.log(users.map(u=>`${u.role}\t${u.email||'-'}\t${u.name}\t${u.createdAt?.toISOString?.().slice(0,10)}`).join("\n"));
+await mongoose.disconnect();
