@@ -6,6 +6,7 @@ import { getSiteMediaManifest } from "@/lib/media";
 import { Plan } from "@/models";
 import { LandingPageClient, type PublicPlan } from "@/components/LandingPageClient";
 import { GYM_INFO } from "@/lib/constants";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -86,13 +87,13 @@ export default async function HomePage() {
   }
 
   const session = await getSession();
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://panesargym.in";
+  const baseUrl = getPublicSiteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ExerciseGym",
     name: GYM_INFO.fullName,
     url: baseUrl,
-    image: `${baseUrl}/images/generated/hero-gym.jpg`,
+    image: `${baseUrl}/images/generated/hero-athlete.jpg`,
     telephone: GYM_INFO.phoneDisplay,
     address: {
       "@type": "PostalAddress",
