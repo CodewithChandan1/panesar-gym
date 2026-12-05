@@ -93,7 +93,7 @@ export default async function HomePage() {
     "@type": "ExerciseGym",
     name: GYM_INFO.fullName,
     url: baseUrl,
-    image: `${baseUrl}/images/generated/hero-athlete.jpg`,
+    image: `${baseUrl}/og-image.jpg`,
     telephone: GYM_INFO.phoneDisplay,
     address: {
       "@type": "PostalAddress",

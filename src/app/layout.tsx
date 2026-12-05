@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getPublicSiteUrl();
+  const ogImageUrl = `${siteUrl}/og-image.jpg`;
   const title = "Panesar Gym (Unisex Gym) | GNDU RC, Ladhewali Road, Jalandhar";
   const description =
     "Best 4.8-star rated Unisex Gym near GNDU RC, Ladhewali Road & Chohak Kallan, Jalandhar for strength training, weight loss, and muscle building. Direct floor guidance by 5× Mr India Coach Avtar Singh, custom workouts, diet PDFs & daily batches till 10 PM.";
@@ -44,9 +45,11 @@ export async function generateMetadata(): Promise<Metadata> {
         "4.8-star rated Unisex Gym in Jalandhar. Direct guidance by 5× Mr India Head Coach Avtar Singh, custom workout & diet plans, QR Gate attendance & easy cash/UPI membership.",
       images: [
         {
-          url: `${siteUrl}/images/generated/hero-athlete.jpg`,
+          url: ogImageUrl,
+          ...(siteUrl.startsWith("https://") ? { secureUrl: ogImageUrl } : {}),
+          type: "image/jpeg",
           width: 1200,
-          height: 675,
+          height: 630,
           alt: "Panesar Gym (Unisex Gym) in Jalandhar",
         },
       ],
@@ -56,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "Panesar Gym (Unisex Gym) | Jalandhar",
       description:
         "Unisex Gym near GNDU RC, Ladhewali Road, Jalandhar — open daily 5:30 AM–11:00 AM & 4:00 PM–10:00 PM.",
-      images: [`${siteUrl}/images/generated/hero-athlete.jpg`],
+      images: [ogImageUrl],
     },
     robots: {
       index: true,
