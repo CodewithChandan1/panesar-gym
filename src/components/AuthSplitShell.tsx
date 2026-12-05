@@ -37,7 +37,7 @@ export function AuthSplitShell({
         <Link
           href="/"
           aria-label="Back to home"
-          className="absolute top-6 left-6 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0E0E11]/75 border border-[#FFFFFF]/20 text-[#FFFFFF] backdrop-blur-md hover:border-[#B4F224] hover:text-[#B4F224] transition"
+          className="absolute top-6 left-6 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0E0E11]/75 border border-[#FFFFFF]/20 text-[#FFFFFF] backdrop-blur-md hover:border-volt hover:text-volt transition"
         >
           <ArrowLeft size={18} weight="bold" />
         </Link>
@@ -50,13 +50,13 @@ export function AuthSplitShell({
           <div className="flex items-center justify-between lg:hidden pb-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9B9BA4] hover:text-[#B4F224]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9B9BA4] hover:text-volt"
             >
               <ArrowLeft size={15} weight="bold" />
               Back to Home
             </Link>
             <span className="font-display text-sm font-black uppercase tracking-tight text-[#FFFFFF]">
-              Panesar <span className="text-[#B4F224]">Gym</span>
+              Panesar <span className="text-volt">Gym</span>
             </span>
           </div>
 

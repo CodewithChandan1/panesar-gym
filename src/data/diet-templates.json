@@ -1,0 +1,997 @@
+[
+  {
+    "id": "fat-loss-low-budget",
+    "kind": "pdf",
+    "goal": "fat_loss",
+    "budget": "low",
+    "diet": "egg_veg",
+    "title": "Fat Loss — Low Budget",
+    "subtitle": "Ghar ka khana: eggs, dal, soya & chana",
+    "reference": "Built for ~70–80 kg adult • ~0.5–0.75 kg loss/week",
+    "dailyCalories": 1813,
+    "proteinGrams": 110,
+    "carbsGrams": 271,
+    "fatsGrams": 35,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      3200,
+      4500
+    ],
+    "meals": [
+      {
+        "time": "6:30 AM",
+        "name": "Wake up",
+        "items": [
+          "Black coffee / green tea"
+        ],
+        "notes": "1 glass warm water first. Coffee/tea without sugar.",
+        "kcal": 2,
+        "protein": 0
+      },
+      {
+        "time": "8:00 AM",
+        "name": "Breakfast",
+        "items": [
+          "Whole egg ×3",
+          "Egg white ×2",
+          "Phulka / roti (30 g atta)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Egg bhurji with onion-tomato, very little oil.",
+        "kcal": 385,
+        "protein": 31
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Roasted chana (40 g)",
+          "Seasonal fruit (1 bowl, 150 g)"
+        ],
+        "notes": "",
+        "kcal": 223,
+        "protein": 9
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Phulka / roti (30 g atta) ×2",
+          "Dal (1 katori, 40 g dry moong/masoor)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Curd / dahi (200 g)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Salad first, then roti.",
+        "kcal": 585,
+        "protein": 28
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Banana ×1",
+          "Chai (toned milk, ½ tsp sugar)"
+        ],
+        "notes": "45–60 min before training.",
+        "kcal": 165,
+        "protein": 3
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Moong sprouts chaat (1 bowl, 150 g)"
+        ],
+        "notes": "Sprouts chaat with lemon & onion.",
+        "kcal": 45,
+        "protein": 4
+      },
+      {
+        "time": "8:30 PM",
+        "name": "Dinner",
+        "items": [
+          "Soya chunks (50 g dry)",
+          "Phulka / roti (30 g atta) ×2",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Soya chunks curry/bhurji. Dinner 2 hrs before sleep.",
+        "kcal": 408,
+        "protein": 35
+      }
+    ],
+    "swaps": [
+      "No eggs? Breakfast: besan chilla ×2 + 100 g curd.",
+      "Soya chunks → 1 katori rajma/chana + 100 g curd on alternate days.",
+      "Roasted chana → 30 g roasted peanuts (same protein, more calories — keep portion small)."
+    ],
+    "notes": "Swaps: No eggs? Breakfast: besan chilla ×2 + 100 g curd. | Soya chunks → 1 katori rajma/chana + 100 g curd on alternate days. | Roasted chana → 30 g roasted peanuts (same protein, more calories — keep portion small). Built for ~70–80 kg adult • ~0.5–0.75 kg loss/week.",
+    "pdfUrl": "/diet-pdfs/fat-loss-low-budget.pdf"
+  },
+  {
+    "id": "fat-loss-medium-budget",
+    "kind": "pdf",
+    "goal": "fat_loss",
+    "budget": "medium",
+    "diet": "nonveg",
+    "title": "Fat Loss — Medium Budget",
+    "subtitle": "Oats, chicken/paneer, curd & fruit",
+    "reference": "Built for ~70–80 kg adult • ~0.5–0.75 kg loss/week",
+    "dailyCalories": 1761,
+    "proteinGrams": 122,
+    "carbsGrams": 213,
+    "fatsGrams": 51,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      6200,
+      8500
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Oats (40 g dry)",
+          "Double-toned milk (250 ml)",
+          "Egg white ×3",
+          "Whole egg ×1"
+        ],
+        "notes": "Oats cooked in milk, eggs boiled/omelette.",
+        "kcal": 391,
+        "protein": 31
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Apple ×1",
+          "Almonds ×10"
+        ],
+        "notes": "",
+        "kcal": 148,
+        "protein": 3
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Chicken breast (150 g raw)",
+          "Phulka / roti (30 g atta) ×2",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Curd / dahi (200 g)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Grilled/tandoori or home-style curry (1 tsp oil).",
+        "kcal": 625,
+        "protein": 52
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Banana ×1",
+          "Black coffee / green tea"
+        ],
+        "notes": "",
+        "kcal": 107,
+        "protein": 1
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Moong sprouts chaat (1 bowl, 150 g)",
+          "Chaas / buttermilk (250 ml)"
+        ],
+        "notes": "",
+        "kcal": 85,
+        "protein": 6
+      },
+      {
+        "time": "9:00 PM",
+        "name": "Dinner",
+        "items": [
+          "Low-fat paneer (100 g)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Phulka / roti (30 g atta)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Paneer tikka / bhurji with veggies.",
+        "kcal": 405,
+        "protein": 28
+      }
+    ],
+    "swaps": [
+      "Veg: chicken → 100 g low-fat paneer or 50 g soya chunks.",
+      "Paneer at dinner → 150 g fish or 4 egg whites + 1 egg.",
+      "Apple → any seasonal fruit (guava, papaya, orange)."
+    ],
+    "notes": "Swaps: Veg: chicken → 100 g low-fat paneer or 50 g soya chunks. | Paneer at dinner → 150 g fish or 4 egg whites + 1 egg. | Apple → any seasonal fruit (guava, papaya, orange). Built for ~70–80 kg adult • ~0.5–0.75 kg loss/week.",
+    "pdfUrl": "/diet-pdfs/fat-loss-medium-budget.pdf"
+  },
+  {
+    "id": "fat-loss-high-budget",
+    "kind": "pdf",
+    "goal": "fat_loss",
+    "budget": "high",
+    "diet": "nonveg",
+    "title": "Fat Loss — High Budget",
+    "subtitle": "Lean chicken & fish, hung curd, quinoa",
+    "reference": "Built for ~70–80 kg adult • ~0.5–0.75 kg loss/week",
+    "dailyCalories": 1746,
+    "proteinGrams": 148,
+    "carbsGrams": 188,
+    "fatsGrams": 45,
+    "waterLiters": 4.0,
+    "monthlyCostInr": [
+      7900,
+      10800
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Whole egg ×2",
+          "Egg white ×3",
+          "Brown bread ×2 slices",
+          "Seasonal fruit (1 bowl, 150 g)"
+        ],
+        "notes": "",
+        "kcal": 395,
+        "protein": 29
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Hung curd (150 g)",
+          "Almonds ×10"
+        ],
+        "notes": "Hung curd with cucumber/mint or a few berries.",
+        "kcal": 220,
+        "protein": 16
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Chicken breast (150 g raw)",
+          "Quinoa (50 g dry)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Grilled chicken bowl.",
+        "kcal": 489,
+        "protein": 45
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Banana ×1",
+          "Black coffee / green tea"
+        ],
+        "notes": "",
+        "kcal": 107,
+        "protein": 1
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Whey protein (1 scoop, 30 g)"
+        ],
+        "notes": "Optional — food first (ICMR-NIN). Skip if protein target is met.",
+        "kcal": 120,
+        "protein": 24
+      },
+      {
+        "time": "9:00 PM",
+        "name": "Dinner",
+        "items": [
+          "Fish – rohu/basa (150 g raw)",
+          "Boiled sweet potato (150 g)",
+          "Phulka / roti (30 g atta)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "Grilled/air-fried fish with lemon.",
+        "kcal": 415,
+        "protein": 34
+      }
+    ],
+    "swaps": [
+      "Veg: chicken → 150 g low-fat paneer / tofu; fish → 50 g soya chunks + 100 g curd.",
+      "No whey: 150 g hung curd or 1 extra egg + 2 egg whites.",
+      "Quinoa → ½ katori brown rice or 2 phulka."
+    ],
+    "notes": "Swaps: Veg: chicken → 150 g low-fat paneer / tofu; fish → 50 g soya chunks + 100 g curd. | No whey: 150 g hung curd or 1 extra egg + 2 egg whites. | Quinoa → ½ katori brown rice or 2 phulka. Built for ~70–80 kg adult • ~0.5–0.75 kg loss/week.",
+    "pdfUrl": "/diet-pdfs/fat-loss-high-budget.pdf"
+  },
+  {
+    "id": "weight-gain-low-budget",
+    "kind": "pdf",
+    "goal": "weight_gain",
+    "budget": "low",
+    "diet": "egg_veg",
+    "title": "Weight Gain — Low Budget",
+    "subtitle": "Milk, banana, peanuts, eggs, soya & rice",
+    "reference": "Built for ~55–65 kg adult • ~0.25–0.5 kg gain/week",
+    "dailyCalories": 3085,
+    "proteinGrams": 144,
+    "carbsGrams": 467,
+    "fatsGrams": 80,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      3600,
+      4900
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Whole egg ×3",
+          "Phulka / roti (30 g atta) ×2",
+          "Toned milk (250 ml)"
+        ],
+        "notes": "Egg bhurji / boiled eggs with roti.",
+        "kcal": 561,
+        "protein": 34
+      },
+      {
+        "time": "10:30 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Banana ×2",
+          "Roasted peanuts (30 g)"
+        ],
+        "notes": "",
+        "kcal": 380,
+        "protein": 10
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Phulka / roti (30 g atta) ×3",
+          "Cooked rice (1 katori, 150 g)",
+          "Dal (1 katori, 40 g dry moong/masoor)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 845,
+        "protein": 34
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Banana ×1",
+          "Gur / jaggery (10 g)",
+          "Roasted chana (40 g)"
+        ],
+        "notes": "",
+        "kcal": 291,
+        "protein": 9
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Toned milk (250 ml)",
+          "Banana ×1",
+          "Peanut butter (1 tbsp, 16 g)"
+        ],
+        "notes": "Banana–peanut milkshake (no sugar).",
+        "kcal": 344,
+        "protein": 13
+      },
+      {
+        "time": "9:30 PM",
+        "name": "Dinner",
+        "items": [
+          "Soya chunks (50 g dry)",
+          "Phulka / roti (30 g atta) ×3",
+          "Chana / rajma (1 katori, 40 g dry)",
+          "Desi ghee (1 tsp)"
+        ],
+        "notes": "Soya + chana/rajma, 1 tsp ghee on roti.",
+        "kcal": 664,
+        "protein": 44
+      }
+    ],
+    "swaps": [
+      "No eggs: breakfast besan chilla ×2 + 1 glass milk.",
+      "Peanut butter → 30 g roasted peanuts blended in shake.",
+      "Can't finish 3 roti? Replace 1 roti with ½ katori rice."
+    ],
+    "notes": "Swaps: No eggs: breakfast besan chilla ×2 + 1 glass milk. | Peanut butter → 30 g roasted peanuts blended in shake. | Can't finish 3 roti? Replace 1 roti with ½ katori rice. Built for ~55–65 kg adult • ~0.25–0.5 kg gain/week.",
+    "pdfUrl": "/diet-pdfs/weight-gain-low-budget.pdf"
+  },
+  {
+    "id": "weight-gain-medium-budget",
+    "kind": "pdf",
+    "goal": "weight_gain",
+    "budget": "medium",
+    "diet": "nonveg",
+    "title": "Weight Gain — Medium Budget",
+    "subtitle": "Oats shake, paneer, chicken, curd & nuts",
+    "reference": "Built for ~55–65 kg adult • ~0.25–0.5 kg gain/week",
+    "dailyCalories": 3103,
+    "proteinGrams": 156,
+    "carbsGrams": 406,
+    "fatsGrams": 100,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      6100,
+      8300
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Oats (60 g dry)",
+          "Toned milk (250 ml)",
+          "Banana ×1",
+          "Whole egg ×2",
+          "Honey (1 tsp)"
+        ],
+        "notes": "Oats + banana in milk, eggs on the side.",
+        "kcal": 649,
+        "protein": 32
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Paneer (50 g)",
+          "Phulka / roti (30 g atta)",
+          "Almonds ×10"
+        ],
+        "notes": "Paneer roll / paratha with less oil.",
+        "kcal": 300,
+        "protein": 15
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Chicken breast (100 g raw)",
+          "Cooked rice (1 katori, 150 g)",
+          "Phulka / roti (30 g atta) ×2",
+          "Dal (1 katori, 40 g dry moong/masoor)",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 775,
+        "protein": 50
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Banana ×1",
+          "Peanut butter (1 tbsp, 16 g)",
+          "Brown bread ×2 slices"
+        ],
+        "notes": "PB-banana toast.",
+        "kcal": 324,
+        "protein": 10
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Toned milk (250 ml)",
+          "Dates ×3",
+          "Roasted chana (40 g)"
+        ],
+        "notes": "",
+        "kcal": 360,
+        "protein": 16
+      },
+      {
+        "time": "9:30 PM",
+        "name": "Dinner",
+        "items": [
+          "Paneer (100 g)",
+          "Phulka / roti (30 g atta) ×3",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Desi ghee (1 tsp)"
+        ],
+        "notes": "",
+        "kcal": 695,
+        "protein": 32
+      }
+    ],
+    "swaps": [
+      "Veg: chicken → 100 g paneer or 50 g soya chunks.",
+      "Oats → 2 aloo/paneer paratha (less oil) + curd.",
+      "Dates → 1 banana or 10 g gur."
+    ],
+    "notes": "Swaps: Veg: chicken → 100 g paneer or 50 g soya chunks. | Oats → 2 aloo/paneer paratha (less oil) + curd. | Dates → 1 banana or 10 g gur. Built for ~55–65 kg adult • ~0.25–0.5 kg gain/week.",
+    "pdfUrl": "/diet-pdfs/weight-gain-medium-budget.pdf"
+  },
+  {
+    "id": "weight-gain-high-budget",
+    "kind": "pdf",
+    "goal": "weight_gain",
+    "budget": "high",
+    "diet": "nonveg",
+    "title": "Weight Gain — High Budget",
+    "subtitle": "Chicken, fish, whey, nuts, paneer & quinoa",
+    "reference": "Built for ~55–65 kg adult • ~0.25–0.5 kg gain/week",
+    "dailyCalories": 3036,
+    "proteinGrams": 171,
+    "carbsGrams": 385,
+    "fatsGrams": 94,
+    "waterLiters": 4.0,
+    "monthlyCostInr": [
+      8700,
+      11900
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Whole egg ×3",
+          "Brown bread ×2 slices",
+          "Toned milk (250 ml)",
+          "Banana ×1",
+          "Peanut butter (1 tbsp, 16 g)"
+        ],
+        "notes": "",
+        "kcal": 685,
+        "protein": 37
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Mixed nuts (30 g)",
+          "Curd / dahi (200 g)",
+          "Honey (1 tsp)"
+        ],
+        "notes": "",
+        "kcal": 321,
+        "protein": 12
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Chicken breast (100 g raw)",
+          "Cooked rice (1 katori, 150 g)",
+          "Phulka / roti (30 g atta) ×2",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 725,
+        "protein": 43
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Oats (40 g dry)",
+          "Banana ×1",
+          "Dates ×3"
+        ],
+        "notes": "",
+        "kcal": 328,
+        "protein": 9
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Whey protein (1 scoop, 30 g)",
+          "Toned milk (250 ml)",
+          "Banana ×1"
+        ],
+        "notes": "Whey optional — food first (ICMR-NIN).",
+        "kcal": 370,
+        "protein": 33
+      },
+      {
+        "time": "9:30 PM",
+        "name": "Dinner",
+        "items": [
+          "Fish – rohu/basa (150 g raw)",
+          "Quinoa (50 g dry)",
+          "Cooked rice (½ katori, 75 g)",
+          "Boiled sweet potato (150 g)",
+          "Desi ghee (1 tsp)"
+        ],
+        "notes": "",
+        "kcal": 607,
+        "protein": 37
+      }
+    ],
+    "swaps": [
+      "Veg: chicken/fish → 100 g paneer or 50 g soya chunks each.",
+      "No whey: 1 glass milk + 2 boiled eggs, or 150 g hung curd.",
+      "Quinoa → 1 katori rice."
+    ],
+    "notes": "Swaps: Veg: chicken/fish → 100 g paneer or 50 g soya chunks each. | No whey: 1 glass milk + 2 boiled eggs, or 150 g hung curd. | Quinoa → 1 katori rice. Built for ~55–65 kg adult • ~0.25–0.5 kg gain/week.",
+    "pdfUrl": "/diet-pdfs/weight-gain-high-budget.pdf"
+  },
+  {
+    "id": "veg-fat-loss-no-egg",
+    "kind": "manual",
+    "goal": "fat_loss",
+    "budget": "medium",
+    "diet": "veg",
+    "title": "Pure Veg Fat Loss (No Egg)",
+    "subtitle": "Paneer, soya, dal, curd — fully vegetarian",
+    "reference": "Built for ~70–80 kg adult",
+    "dailyCalories": 1858,
+    "proteinGrams": 104,
+    "carbsGrams": 261,
+    "fatsGrams": 47,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      3700,
+      5100
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Besan chilla ×2 (50 g besan, 1 tsp oil)",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 359,
+        "protein": 18
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Seasonal fruit (1 bowl, 150 g)",
+          "Roasted chana (40 g)"
+        ],
+        "notes": "",
+        "kcal": 223,
+        "protein": 9
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Phulka / roti (30 g atta) ×2",
+          "Dal (1 katori, 40 g dry moong/masoor)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Salad – cucumber, carrot, onion",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 585,
+        "protein": 28
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Banana ×1",
+          "Black coffee / green tea"
+        ],
+        "notes": "",
+        "kcal": 107,
+        "protein": 1
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Sattu drink (30 g sattu)"
+        ],
+        "notes": "",
+        "kcal": 110,
+        "protein": 6
+      },
+      {
+        "time": "9:00 PM",
+        "name": "Dinner",
+        "items": [
+          "Low-fat paneer (100 g)",
+          "Soya chunks (30 g dry)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Phulka / roti (30 g atta)"
+        ],
+        "notes": "",
+        "kcal": 474,
+        "protein": 42
+      }
+    ],
+    "swaps": [
+      "Low-fat paneer → tofu 150 g.",
+      "Sattu → 1 glass double-toned milk."
+    ],
+    "notes": "Swaps: Low-fat paneer → tofu 150 g. | Sattu → 1 glass double-toned milk. Built for ~70–80 kg adult.",
+    "pdfUrl": null
+  },
+  {
+    "id": "women-fat-loss-1500",
+    "kind": "manual",
+    "goal": "fat_loss",
+    "budget": "low",
+    "diet": "egg_veg",
+    "title": "Women's Fat Loss (~1500 kcal)",
+    "subtitle": "Light, high-protein ghar ka khana",
+    "reference": "Built for ~60–65 kg woman",
+    "dailyCalories": 1480,
+    "proteinGrams": 86,
+    "carbsGrams": 207,
+    "fatsGrams": 35,
+    "waterLiters": 3.0,
+    "monthlyCostInr": [
+      2700,
+      3800
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Whole egg ×2",
+          "Egg white ×2",
+          "Phulka / roti (30 g atta)",
+          "Chai (toned milk, ½ tsp sugar)"
+        ],
+        "notes": "Veg: besan chilla ×1 + curd.",
+        "kcal": 338,
+        "protein": 25
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Seasonal fruit (1 bowl, 150 g)"
+        ],
+        "notes": "",
+        "kcal": 75,
+        "protein": 1
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Phulka / roti (30 g atta) ×2",
+          "Dal (1 katori, 40 g dry moong/masoor)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "",
+        "kcal": 465,
+        "protein": 21
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Snack",
+        "items": [
+          "Roasted chana (40 g)",
+          "Chaas / buttermilk (250 ml)"
+        ],
+        "notes": "",
+        "kcal": 188,
+        "protein": 10
+      },
+      {
+        "time": "8:30 PM",
+        "name": "Dinner",
+        "items": [
+          "Soya chunks (30 g dry)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Phulka / roti (30 g atta)",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 414,
+        "protein": 29
+      }
+    ],
+    "swaps": [
+      "Soya → 100 g paneer (low-fat) or 3 egg whites.",
+      "Chai → green tea."
+    ],
+    "notes": "Swaps: Soya → 100 g paneer (low-fat) or 3 egg whites. | Chai → green tea. Built for ~60–65 kg woman.",
+    "pdfUrl": null
+  },
+  {
+    "id": "veg-weight-gain-no-egg",
+    "kind": "manual",
+    "goal": "weight_gain",
+    "budget": "low",
+    "diet": "veg",
+    "title": "Pure Veg Weight Gain (No Egg)",
+    "subtitle": "Milk, paneer, soya, peanuts & roti-rice",
+    "reference": "Built for ~55–65 kg adult",
+    "dailyCalories": 2902,
+    "proteinGrams": 120,
+    "carbsGrams": 423,
+    "fatsGrams": 89,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      4000,
+      5500
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Veg poha (50 g poha, 1 tsp oil)",
+          "Toned milk (250 ml)",
+          "Roasted peanuts (30 g)"
+        ],
+        "notes": "",
+        "kcal": 535,
+        "protein": 19
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Banana ×2",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 330,
+        "protein": 10
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Phulka / roti (30 g atta) ×3",
+          "Cooked rice (1 katori, 150 g)",
+          "Chana / rajma (1 katori, 40 g dry)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)"
+        ],
+        "notes": "",
+        "kcal": 731,
+        "protein": 25
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Roasted chana (40 g)",
+          "Banana ×1",
+          "Gur / jaggery (10 g)"
+        ],
+        "notes": "",
+        "kcal": 291,
+        "protein": 9
+      },
+      {
+        "time": "7:30 PM",
+        "name": "Post-workout",
+        "items": [
+          "Toned milk (250 ml)",
+          "Peanut butter (1 tbsp, 16 g)",
+          "Dates ×3"
+        ],
+        "notes": "",
+        "kcal": 306,
+        "protein": 12
+      },
+      {
+        "time": "9:30 PM",
+        "name": "Dinner",
+        "items": [
+          "Paneer (100 g)",
+          "Soya chunks (30 g dry)",
+          "Phulka / roti (30 g atta) ×3",
+          "Desi ghee (1 tsp)"
+        ],
+        "notes": "",
+        "kcal": 709,
+        "protein": 45
+      }
+    ],
+    "swaps": [
+      "Paneer → 50 g soya chunks extra.",
+      "Poha → daliya with milk."
+    ],
+    "notes": "Swaps: Paneer → 50 g soya chunks extra. | Poha → daliya with milk. Built for ~55–65 kg adult.",
+    "pdfUrl": null
+  },
+  {
+    "id": "general-fitness-maintenance",
+    "kind": "manual",
+    "goal": "maintenance",
+    "budget": "medium",
+    "diet": "egg_veg",
+    "title": "General Fitness / Maintenance",
+    "subtitle": "Balanced daily plate for staying fit",
+    "reference": "Built for ~65–75 kg adult",
+    "dailyCalories": 2136,
+    "proteinGrams": 100,
+    "carbsGrams": 283,
+    "fatsGrams": 70,
+    "waterLiters": 3.5,
+    "monthlyCostInr": [
+      4200,
+      5700
+    ],
+    "meals": [
+      {
+        "time": "7:30 AM",
+        "name": "Breakfast",
+        "items": [
+          "Oats (40 g dry)",
+          "Toned milk (250 ml)",
+          "Whole egg ×2",
+          "Banana ×1"
+        ],
+        "notes": "",
+        "kcal": 550,
+        "protein": 28
+      },
+      {
+        "time": "11:00 AM",
+        "name": "Mid-morning",
+        "items": [
+          "Seasonal fruit (1 bowl, 150 g)",
+          "Almonds ×10"
+        ],
+        "notes": "",
+        "kcal": 145,
+        "protein": 4
+      },
+      {
+        "time": "1:30 PM",
+        "name": "Lunch",
+        "items": [
+          "Phulka / roti (30 g atta) ×2",
+          "Cooked rice (½ katori, 75 g)",
+          "Dal (1 katori, 40 g dry moong/masoor)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Curd / dahi (200 g)"
+        ],
+        "notes": "",
+        "kcal": 648,
+        "protein": 28
+      },
+      {
+        "time": "5:00 PM",
+        "name": "Pre-workout",
+        "items": [
+          "Roasted chana (40 g)",
+          "Chai (toned milk, ½ tsp sugar)"
+        ],
+        "notes": "",
+        "kcal": 208,
+        "protein": 10
+      },
+      {
+        "time": "9:00 PM",
+        "name": "Dinner",
+        "items": [
+          "Paneer (100 g)",
+          "Mixed veg sabzi (1 katori, 1 tsp oil)",
+          "Phulka / roti (30 g atta) ×2",
+          "Salad – cucumber, carrot, onion"
+        ],
+        "notes": "",
+        "kcal": 585,
+        "protein": 30
+      }
+    ],
+    "swaps": [
+      "Paneer → chicken 150 g or soya 50 g.",
+      "Eggs → besan chilla ×2."
+    ],
+    "notes": "Swaps: Paneer → chicken 150 g or soya 50 g. | Eggs → besan chilla ×2. Built for ~65–75 kg adult.",
+    "pdfUrl": null
+  }
+]

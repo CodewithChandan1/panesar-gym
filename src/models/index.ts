@@ -574,6 +574,7 @@ export interface ISetting extends Document {
   updatedBy: string;
   upiId?: string;
   payeeName?: string;
+  accentColor?: string;
   qrImage?: {
     filename: string;
     contentType: string;
@@ -590,6 +591,7 @@ const SettingSchema = new Schema<ISetting>(
     updatedBy: { type: String, default: "system" },
     upiId: { type: String, default: "" },
     payeeName: { type: String, default: "Panesar Gym" },
+    accentColor: { type: String },
     qrImage: {
       filename: { type: String },
       contentType: { type: String },

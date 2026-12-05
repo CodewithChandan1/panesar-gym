@@ -21,21 +21,21 @@ function BodyPartIcon({
 }) {
   const bp = (bodyPart || "").toLowerCase();
   if (bp.includes("cardio")) {
-    return <Heart size={size} weight="duotone" className="text-[#B4F224]" />;
+    return <Heart size={size} weight="duotone" className="text-volt" />;
   }
   if (bp.includes("leg")) {
-    return <PersonSimpleRun size={size} weight="duotone" className="text-[#B4F224]" />;
+    return <PersonSimpleRun size={size} weight="duotone" className="text-volt" />;
   }
   if (bp.includes("waist") || bp.includes("core")) {
-    return <Fire size={size} weight="duotone" className="text-[#B4F224]" />;
+    return <Fire size={size} weight="duotone" className="text-volt" />;
   }
   if (bp.includes("back") || bp.includes("shoulder") || bp.includes("chest")) {
-    return <PersonArmsSpread size={size} weight="duotone" className="text-[#B4F224]" />;
+    return <PersonArmsSpread size={size} weight="duotone" className="text-volt" />;
   }
   if (bp.includes("arm")) {
-    return <Pulse size={size} weight="duotone" className="text-[#B4F224]" />;
+    return <Pulse size={size} weight="duotone" className="text-volt" />;
   }
-  return <Barbell size={size} weight="duotone" className="text-[#B4F224]" />;
+  return <Barbell size={size} weight="duotone" className="text-volt" />;
 }
 
 export function isValidExerciseGifUrl(url?: string | null): boolean {

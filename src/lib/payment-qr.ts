@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import { getThemeAccent } from "@/lib/theme";
 import { connectDB } from "@/lib/db";
 import { Setting } from "@/models";
 
@@ -30,7 +31,7 @@ export async function getPaymentQrInfo(): Promise<PaymentQrMeta> {
       width: 340,
       color: {
         dark: "#0E0E11",
-        light: "#B4F224",
+        light: await getThemeAccent(),
       },
     });
   }

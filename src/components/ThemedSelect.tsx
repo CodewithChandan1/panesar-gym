@@ -111,7 +111,7 @@ export function ThemedSelect({
         }}
         className={`w-full flex items-center justify-between gap-2.5 rounded-xl border px-4 py-2.5 text-left text-sm transition focus:outline-none disabled:opacity-50 ${
           open
-            ? "border-[#B4F224] ring-1 ring-[#B4F224]/30"
+            ? "border-volt ring-1 ring-volt/30"
             : "border-[#9B9BA4]/25 hover:border-[#9B9BA4]/55"
         } bg-[#0E0E11] text-[#FFFFFF] ${capitalize ? "capitalize" : ""} ${triggerClassName}`}
       >
@@ -126,7 +126,7 @@ export function ThemedSelect({
           size={15}
           weight="bold"
           className={`shrink-0 transition-transform duration-200 ${
-            open ? "rotate-180 text-[#B4F224]" : "text-[#9B9BA4]"
+            open ? "rotate-180 text-volt" : "text-[#9B9BA4]"
           }`}
         />
       </button>
@@ -134,7 +134,7 @@ export function ThemedSelect({
       {open && (
         <div
           role="listbox"
-          className={`absolute left-0 right-0 z-50 mt-1.5 min-w-full rounded-2xl border border-[#B4F224]/35 bg-[#16161B] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] max-h-60 overflow-y-auto ${menuClassName}`}
+          className={`absolute left-0 right-0 z-50 mt-1.5 min-w-full rounded-2xl border border-volt/35 bg-[#16161B] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] max-h-60 overflow-y-auto ${menuClassName}`}
         >
           {options.length === 0 ? (
             <div className="px-3 py-2 text-xs text-[#9B9BA4]">No options</div>
@@ -157,7 +157,7 @@ export function ThemedSelect({
                     capitalize ? "capitalize" : ""
                   } ${
                     selected
-                      ? "bg-[#B4F224] text-[#0E0E11] font-extrabold"
+                      ? "bg-volt text-[#0E0E11] font-extrabold"
                       : keyboardActive
                         ? "bg-[#0E0E11] text-[#FFFFFF] font-semibold"
                         : "text-[#FFFFFF] hover:bg-[#0E0E11] font-medium"

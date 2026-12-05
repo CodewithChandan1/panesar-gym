@@ -138,7 +138,7 @@ export function FitnessCalculators() {
             onClick={() => setTab("bmi")}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all active:scale-[0.98] ${
               tab === "bmi"
-                ? "bg-[#B4F224] text-[#0E0E11]"
+                ? "bg-volt text-[#0E0E11]"
                 : "bg-[#1D1D24] text-[#9B9BA4] hover:text-[#FFFFFF]"
             }`}
           >
@@ -150,7 +150,7 @@ export function FitnessCalculators() {
             onClick={() => setTab("calories")}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all active:scale-[0.98] ${
               tab === "calories"
-                ? "bg-[#B4F224] text-[#0E0E11]"
+                ? "bg-volt text-[#0E0E11]"
                 : "bg-[#1D1D24] text-[#9B9BA4] hover:text-[#FFFFFF]"
             }`}
           >
@@ -162,7 +162,7 @@ export function FitnessCalculators() {
             onClick={() => setTab("strength")}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all active:scale-[0.98] ${
               tab === "strength"
-                ? "bg-[#B4F224] text-[#0E0E11]"
+                ? "bg-volt text-[#0E0E11]"
                 : "bg-[#1D1D24] text-[#9B9BA4] hover:text-[#FFFFFF]"
             }`}
           >
@@ -193,7 +193,7 @@ export function FitnessCalculators() {
                       onClick={() => setGender(g)}
                       className={`rounded-lg py-2 text-xs font-bold uppercase transition ${
                         gender === g
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "text-[#9B9BA4] hover:text-[#FFFFFF]"
                       }`}
                     >
@@ -210,7 +210,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={weightKg}
                   onChange={(e) => setWeightKg(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
             </div>
@@ -224,7 +224,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={heightCm}
                   onChange={(e) => setHeightCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
               <div>
@@ -235,7 +235,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={waistCm}
                   onChange={(e) => setWaistCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={neckCm}
                   onChange={(e) => setNeckCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
               {gender === "female" && (
@@ -261,7 +261,7 @@ export function FitnessCalculators() {
                     type="number"
                     value={hipCm}
                     onChange={(e) => setHipCm(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                   />
                 </div>
               )}
@@ -269,12 +269,12 @@ export function FitnessCalculators() {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-[#B4F224]/30 bg-[#0E0E11] p-5 flex flex-col justify-between">
+            <div className="rounded-2xl border border-volt/30 bg-[#0E0E11] p-5 flex flex-col justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#9B9BA4]">
                 BMI Score
               </span>
               <div className="my-3">
-                <p className="text-4xl font-extrabold font-mono-num text-[#B4F224]">
+                <p className="text-4xl font-extrabold font-mono-num text-volt">
                   {bmiOutput ? bmiOutput.bmi.bmi.toFixed(1) : "—"}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[#FFFFFF]">
@@ -301,7 +301,7 @@ export function FitnessCalculators() {
                 </p>
                 <p className="mt-1 text-xs text-[#9B9BA4]">
                   Lean Mass:{" "}
-                  <span className="text-[#B4F224] font-mono-num">
+                  <span className="text-volt font-mono-num">
                     {bmiOutput ? `${bmiOutput.bf.leanMass.toFixed(1)} kg` : "—"}
                   </span>
                 </p>
@@ -348,7 +348,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={age}
                   onChange={(e) => setAge(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
               <div>
@@ -359,7 +359,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={weightKg}
                   onChange={(e) => setWeightKg(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
               <div>
@@ -370,7 +370,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={heightCm}
                   onChange={(e) => setHeightCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
             </div>
@@ -414,17 +414,17 @@ export function FitnessCalculators() {
                   {caloriesOutput ? Math.round(caloriesOutput.bmr.bmr) : "—"} kcal
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#B4F224]/35 bg-[#0E0E11] p-4">
+              <div className="rounded-2xl border border-volt/35 bg-[#0E0E11] p-4">
                 <p className="text-xs uppercase tracking-wider text-[#9B9BA4]">
                   Daily TDEE
                 </p>
-                <p className="mt-2 text-2xl font-extrabold font-mono-num text-[#B4F224]">
+                <p className="mt-2 text-2xl font-extrabold font-mono-num text-volt">
                   {caloriesOutput ? Math.round(caloriesOutput.tdee.tdee) : "—"} kcal
                 </p>
               </div>
               <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-4">
                 <p className="text-xs uppercase tracking-wider text-[#9B9BA4] flex items-center gap-1.5">
-                  <Drop size={14} className="text-[#B4F224]" />
+                  <Drop size={14} className="text-volt" />
                   Water Intake
                 </p>
                 <p className="mt-2 text-2xl font-bold font-mono-num text-[#FFFFFF]">
@@ -446,7 +446,7 @@ export function FitnessCalculators() {
                     key={goal.title}
                     className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-4"
                   >
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-volt">
                       {goal.title}
                     </p>
                     <p className="mt-1 text-xl font-extrabold font-mono-num text-[#FFFFFF]">
@@ -486,7 +486,7 @@ export function FitnessCalculators() {
                   type="number"
                   value={liftWeight}
                   onChange={(e) => setLiftWeight(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
               <div>
@@ -499,7 +499,7 @@ export function FitnessCalculators() {
                   max={20}
                   value={liftReps}
                   onChange={(e) => setLiftReps(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
             </div>
@@ -528,17 +528,17 @@ export function FitnessCalculators() {
                   type="number"
                   value={restingHr}
                   onChange={(e) => setRestingHr(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
             </div>
 
             {strengthOutput && (
-              <div className="rounded-2xl border border-[#B4F224]/30 bg-[#0E0E11] p-5">
+              <div className="rounded-2xl border border-volt/30 bg-[#0E0E11] p-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#9B9BA4]">
                   Estimated 1 Rep Max ({oneRmFormula})
                 </p>
-                <p className="mt-2 text-4xl font-extrabold font-mono-num text-[#B4F224]">
+                <p className="mt-2 text-4xl font-extrabold font-mono-num text-volt">
                   {strengthOutput.orm.oneRepMax.toFixed(1)} kg
                 </p>
                 <div className="mt-4 grid grid-cols-4 gap-2 text-center">
@@ -565,7 +565,7 @@ export function FitnessCalculators() {
           <div className="lg:col-span-7 rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-5">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Heartbeat size={18} className="text-[#B4F224]" weight="bold" />
+                <Heartbeat size={18} className="text-volt" weight="bold" />
                 <span className="text-sm font-bold text-[#FFFFFF]">
                   Karvonen Training Heart Rate Zones
                 </span>
@@ -587,7 +587,7 @@ export function FitnessCalculators() {
                     </p>
                     <p className="text-[11px] text-[#9B9BA4]">{z.description}</p>
                   </div>
-                  <span className="font-mono-num text-sm font-bold text-[#B4F224] shrink-0">
+                  <span className="font-mono-num text-sm font-bold text-volt shrink-0">
                     {z.min}–{z.max} bpm
                   </span>
                 </div>

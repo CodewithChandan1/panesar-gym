@@ -144,15 +144,15 @@ export function GatePunchClient({
           </Link>
           <Link
             href={userName ? (userRole === "owner" ? "/owner" : "/dashboard") : "/login"}
-            className="rounded-full border border-[#9B9BA4]/30 px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224]"
+            className="rounded-full border border-[#9B9BA4]/30 px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-volt hover:text-volt"
           >
             {userName ? "Open Dashboard →" : "Member Login →"}
           </Link>
         </div>
 
-        <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6 sm:p-8 space-y-6">
+        <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6 sm:p-8 space-y-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#B4F224]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-volt/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-volt">
               <QrCode size={14} weight="bold" />
               Gate QR Attendance
             </span>
@@ -165,14 +165,14 @@ export function GatePunchClient({
           </div>
 
           {tokenInvalid ? (
-            <div className="rounded-2xl border border-[#B4F224]/45 bg-[#0E0E11] p-6 space-y-3 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#B4F224]/15 text-[#B4F224]">
+            <div className="rounded-2xl border border-volt/45 bg-[#0E0E11] p-6 space-y-3 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-volt/15 text-volt">
                 <Warning size={24} weight="fill" />
               </div>
               <h2 className="font-display text-xl font-extrabold text-[#FFFFFF]">
                 QR Code Expired / Invalid
               </h2>
-              <p className="text-sm font-medium text-[#B4F224] leading-relaxed">
+              <p className="text-sm font-medium text-volt leading-relaxed">
                 Ye QR code purana ho gaya hai. Kripya gym ke gate par laga naya QR scan karein.
               </p>
               <p className="text-xs text-[#9B9BA4]">
@@ -189,7 +189,7 @@ export function GatePunchClient({
                   <Clock
                     size={22}
                     weight="bold"
-                    className={openSession ? "text-[#B4F224]" : "text-[#9B9BA4]"}
+                    className={openSession ? "text-volt" : "text-[#9B9BA4]"}
                   />
                   <div>
                     <p className="text-xs uppercase tracking-wider text-[#9B9BA4]">
@@ -205,7 +205,7 @@ export function GatePunchClient({
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase ${
                     openSession
-                      ? "bg-[#B4F224] text-[#0E0E11]"
+                      ? "bg-volt text-[#0E0E11]"
                       : "bg-[#16161B] text-[#9B9BA4]"
                   }`}
                 >
@@ -221,7 +221,7 @@ export function GatePunchClient({
                   onClick={() => handlePunch("punch_in")}
                   className={`flex flex-col items-center justify-center gap-2 rounded-3xl py-7 px-5 text-center transition active:scale-[0.98] ${
                     !openSession
-                      ? "bg-[#B4F224] text-[#0E0E11] shadow-[0_14px_32px_rgba(180,242,36,0.25)] hover:brightness-105"
+                      ? "bg-volt text-[#0E0E11] shadow-[0_14px_32px_color-mix(in_oklab,var(--accent-volt)_25%,transparent)] hover:brightness-105"
                       : "border border-[#9B9BA4]/20 bg-[#0E0E11] text-[#9B9BA4] opacity-45 cursor-not-allowed"
                   }`}
                 >
@@ -240,7 +240,7 @@ export function GatePunchClient({
                   onClick={() => handlePunch("punch_out")}
                   className={`flex flex-col items-center justify-center gap-2 rounded-3xl py-7 px-5 text-center transition active:scale-[0.98] ${
                     openSession
-                      ? "bg-[#B4F224] text-[#0E0E11] shadow-[0_14px_32px_rgba(180,242,36,0.25)] hover:brightness-105"
+                      ? "bg-volt text-[#0E0E11] shadow-[0_14px_32px_color-mix(in_oklab,var(--accent-volt)_25%,transparent)] hover:brightness-105"
                       : "border border-[#9B9BA4]/20 bg-[#0E0E11] text-[#9B9BA4] opacity-45 cursor-not-allowed"
                   }`}
                 >
@@ -257,14 +257,14 @@ export function GatePunchClient({
           )}
 
           {feedback && (
-            <div className="rounded-2xl border border-[#B4F224] bg-[#B4F224]/10 p-4 flex items-center gap-2.5 text-sm font-semibold text-[#FFFFFF]">
-              <CheckCircle size={18} weight="fill" className="text-[#B4F224] shrink-0" />
+            <div className="rounded-2xl border border-volt bg-volt/10 p-4 flex items-center gap-2.5 text-sm font-semibold text-[#FFFFFF]">
+              <CheckCircle size={18} weight="fill" className="text-volt shrink-0" />
               {feedback}
             </div>
           )}
 
           {error && (
-            <div className="rounded-2xl border border-[#9B9BA4]/40 bg-[#0E0E11] p-4 text-xs text-[#B4F224]">
+            <div className="rounded-2xl border border-[#9B9BA4]/40 bg-[#0E0E11] p-4 text-xs text-volt">
               {error}
             </div>
           )}
@@ -290,7 +290,7 @@ export function GatePunchClient({
                         {s.punchOut ? formatTimeIN(s.punchOut) : "Open"}
                       </p>
                     </div>
-                    <span className="font-mono-num font-bold text-[#B4F224]">
+                    <span className="font-mono-num font-bold text-volt">
                       {s.punchOut ? formatDurationHours(s.durationMinutes) : "Active"}
                     </span>
                   </div>

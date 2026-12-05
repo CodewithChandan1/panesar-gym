@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useAccentColor } from "@/lib/use-accent";
 
 export const BODY_PART_OPTIONS = [
   { id: "all", label: "All Muscles" },
@@ -28,6 +29,7 @@ export function MuscleBodyMap({
   highlightedMuscles?: string[];
   compact?: boolean;
 }) {
+  const accent = useAccentColor();
   const isActive = (bp: string) => {
     const normalized = bp.toLowerCase();
     if (highlightedMuscles) {
@@ -37,8 +39,8 @@ export function MuscleBodyMap({
     return selected?.toLowerCase() === normalized;
   };
 
-  const fillFor = (bp: string) => (isActive(bp) ? "#B4F224" : "#22222B");
-  const strokeFor = (bp: string) => (isActive(bp) ? "#B4F224" : "#9B9BA4");
+  const fillFor = (bp: string) => (isActive(bp) ? accent : "#22222B");
+  const strokeFor = (bp: string) => (isActive(bp) ? accent : "#9B9BA4");
 
   const interactiveClass = onSelect
     ? "cursor-pointer transition-opacity hover:opacity-90"

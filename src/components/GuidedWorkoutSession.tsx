@@ -293,9 +293,9 @@ export function GuidedWorkoutSession({
   return (
     <div className="space-y-5">
       {/* Top Guided Session Header */}
-      <div className="rounded-3xl border border-[#B4F224]/45 bg-[#16161B] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-volt/45 bg-[#16161B] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0E0E11]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-volt px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0E0E11]">
             <Fire size={12} weight="fill" /> Live Guided Session
           </span>
           <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold">
@@ -315,14 +315,14 @@ export function GuidedWorkoutSession({
           </div>
           <div className="rounded-2xl bg-[#0E0E11] border border-[#9B9BA4]/20 px-4 py-2.5 text-center">
             <p className="text-[10px] uppercase text-[#9B9BA4]">Volume</p>
-            <p className="font-mono-num text-lg font-bold text-[#B4F224]">
+            <p className="font-mono-num text-lg font-bold text-volt">
               {liveSummary.totalVolume} kg
             </p>
           </div>
           <button
             type="button"
             onClick={() => setPlateCalcWeight(60)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#B4F224]/40 bg-[#0E0E11] px-4 py-2.5 text-xs font-bold text-[#B4F224]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-volt/40 bg-[#0E0E11] px-4 py-2.5 text-xs font-bold text-volt"
           >
             <Barbell size={15} weight="bold" />
             Plate Calc
@@ -340,11 +340,11 @@ export function GuidedWorkoutSession({
 
       {/* Live Rest Timer Banner */}
       {restRemaining > 0 && (
-        <div className="sticky top-4 z-30 rounded-2xl border border-[#B4F224] bg-[#0E0E11]/95 backdrop-blur-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
+        <div className="sticky top-4 z-30 rounded-2xl border border-volt bg-[#0E0E11]/95 backdrop-blur-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
           <div className="flex items-center gap-3">
-            <Clock size={22} weight="bold" className="text-[#B4F224] animate-pulse" />
+            <Clock size={22} weight="bold" className="text-volt animate-pulse" />
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+              <p className="text-xs font-bold uppercase tracking-wider text-volt">
                 Rest Timer • {restExerciseName}
               </p>
               <p className="font-mono-num text-2xl font-black text-[#FFFFFF]">
@@ -372,7 +372,7 @@ export function GuidedWorkoutSession({
             <button
               type="button"
               onClick={() => setRestRemaining(0)}
-              className="inline-flex items-center gap-1 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
+              className="inline-flex items-center gap-1 rounded-full bg-volt px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
             >
               <SkipForward size={13} weight="fill" /> Skip
             </button>
@@ -394,7 +394,7 @@ export function GuidedWorkoutSession({
               onClick={() => setActiveExIdx(eIdx)}
               className={`rounded-3xl border bg-[#16161B] p-5 sm:p-6 space-y-4 ${
                 eIdx === activeExIdx || entry.supersetGroup
-                  ? "border-[#B4F224]/55"
+                  ? "border-volt/55"
                   : "border-[#9B9BA4]/20"
               }`}
             >
@@ -409,16 +409,16 @@ export function GuidedWorkoutSession({
                   />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#0E0E11] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#B4F224]">
+                      <span className="rounded-full bg-[#0E0E11] px-2.5 py-0.5 text-[11px] font-bold uppercase text-volt">
                         {entry.bodyPart} • {entry.equipment}
                       </span>
                       {eIdx === activeExIdx && (
-                        <span className="rounded-full bg-[#B4F224] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0E0E11]">
+                        <span className="rounded-full bg-volt px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0E0E11]">
                           Active
                         </span>
                       )}
                       {entry.supersetGroup && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#B4F224] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0E0E11]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-volt px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0E0E11]">
                           <LinkSimple size={11} weight="bold" />
                           Superset {entry.supersetGroup}
                         </span>
@@ -437,7 +437,7 @@ export function GuidedWorkoutSession({
                   {prev ? (
                     <span className="rounded-xl bg-[#0E0E11] border border-[#9B9BA4]/20 px-3 py-1 font-mono-num text-[#FFFFFF]">
                       Last time:{" "}
-                      <strong className="text-[#B4F224]">
+                      <strong className="text-volt">
                         {prev.weightKg} kg × {prev.reps}
                       </strong>
                     </span>
@@ -450,7 +450,7 @@ export function GuidedWorkoutSession({
                       onClick={() =>
                         setPlateCalcWeight(entry.sets[entry.sets.length - 1]?.weightKg || 60)
                       }
-                      className="text-[11px] font-bold text-[#B4F224] hover:underline"
+                      className="text-[11px] font-bold text-volt hover:underline"
                     >
                       Calculate Plates →
                     </button>
@@ -492,7 +492,7 @@ export function GuidedWorkoutSession({
                       key={st.id}
                       className={`grid grid-cols-12 gap-2 items-center rounded-xl border px-3 py-2 transition ${
                         st.completed
-                          ? "border-[#B4F224]/50 bg-[#B4F224]/10"
+                          ? "border-volt/50 bg-volt/10"
                           : "border-[#9B9BA4]/15 bg-[#0E0E11]"
                       }`}
                     >
@@ -501,7 +501,7 @@ export function GuidedWorkoutSession({
                           className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1.5 font-mono-num text-xs font-extrabold ${
                             st.isWarmup
                               ? "bg-[#16161B] text-[#9B9BA4]"
-                              : "bg-[#16161B] text-[#B4F224]"
+                              : "bg-[#16161B] text-volt"
                           }`}
                         >
                           {label}
@@ -517,7 +517,7 @@ export function GuidedWorkoutSession({
                           onChange={(e) =>
                             updateSetField(eIdx, sIdx, "weightKg", Number(e.target.value))
                           }
-                          className="w-full rounded-lg border border-[#9B9BA4]/20 bg-[#16161B] px-2.5 py-1.5 font-mono-num text-sm font-bold text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                          className="w-full rounded-lg border border-[#9B9BA4]/20 bg-[#16161B] px-2.5 py-1.5 font-mono-num text-sm font-bold text-[#FFFFFF] focus:border-volt focus:outline-none"
                         />
                       </div>
 
@@ -529,13 +529,13 @@ export function GuidedWorkoutSession({
                           onChange={(e) =>
                             updateSetField(eIdx, sIdx, "reps", Number(e.target.value))
                           }
-                          className="w-full rounded-lg border border-[#9B9BA4]/20 bg-[#16161B] px-2.5 py-1.5 font-mono-num text-sm font-bold text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                          className="w-full rounded-lg border border-[#9B9BA4]/20 bg-[#16161B] px-2.5 py-1.5 font-mono-num text-sm font-bold text-[#FFFFFF] focus:border-volt focus:outline-none"
                         />
                       </div>
 
                       <div className="col-span-3 flex items-center justify-end gap-2">
                         {isLivePR && (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#B4F224] px-2 py-0.5 text-[10px] font-black text-[#0E0E11]">
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-volt px-2 py-0.5 text-[10px] font-black text-[#0E0E11]">
                             <Trophy size={10} weight="fill" /> PR
                           </span>
                         )}
@@ -544,8 +544,8 @@ export function GuidedWorkoutSession({
                           onClick={() => toggleSetCompleted(eIdx, sIdx)}
                           className={`flex h-8 w-8 items-center justify-center rounded-lg border transition ${
                             st.completed
-                              ? "border-[#B4F224] bg-[#B4F224] text-[#0E0E11]"
-                              : "border-[#9B9BA4]/30 bg-[#16161B] text-[#9B9BA4] hover:border-[#B4F224]"
+                              ? "border-volt bg-volt text-[#0E0E11]"
+                              : "border-[#9B9BA4]/30 bg-[#16161B] text-[#9B9BA4] hover:border-volt"
                           }`}
                           aria-label={`Mark set ${label} completed`}
                         >
@@ -560,7 +560,7 @@ export function GuidedWorkoutSession({
               <button
                 type="button"
                 onClick={() => addWorkingSet(eIdx)}
-                className="text-xs font-bold text-[#9B9BA4] hover:text-[#B4F224]"
+                className="text-xs font-bold text-[#9B9BA4] hover:text-volt"
               >
                 + Add Set
               </button>
@@ -569,7 +569,7 @@ export function GuidedWorkoutSession({
         })}
       </div>
 
-      {error && <p className="text-sm font-semibold text-[#B4F224]">{error}</p>}
+      {error && <p className="text-sm font-semibold text-volt">{error}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-5">
         <div className="text-xs text-[#9B9BA4]">
@@ -577,11 +577,11 @@ export function GuidedWorkoutSession({
             {liveSummary.completedSets}
           </strong>{" "}
           sets completed •{" "}
-          <strong className="text-[#B4F224] font-mono-num">
+          <strong className="text-volt font-mono-num">
             {liveSummary.totalVolume} kg
           </strong>{" "}
           volume •{" "}
-          <strong className="text-[#B4F224] font-mono-num">
+          <strong className="text-volt font-mono-num">
             {liveSummary.livePRs}
           </strong>{" "}
           new PR(s) detected
@@ -590,7 +590,7 @@ export function GuidedWorkoutSession({
           type="button"
           disabled={saving}
           onClick={handleFinishWorkout}
-          className="rounded-full bg-[#B4F224] px-8 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 disabled:opacity-60"
+          className="rounded-full bg-volt px-8 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 disabled:opacity-60"
         >
           {saving ? "Saving Workout..." : "Finish & Save Workout"}
         </button>

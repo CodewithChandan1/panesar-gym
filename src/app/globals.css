@@ -7,7 +7,7 @@
   --bg-charcoal: #0e0e11;
   --bg-card: #16161b;
   --bg-elevated: #1d1d24;
-  --accent-volt: #b4f224;
+  --accent-volt: #b4f224; /* default — overridden by the saved theme */
   --text-white: #ffffff;
   --text-grey: #9b9ba4;
   --border-subtle: rgba(155, 155, 164, 0.16);
@@ -17,7 +17,8 @@
   --color-charcoal: #0e0e11;
   --color-card: #16161b;
   --color-elevated: #1d1d24;
-  --color-volt: #b4f224;
+  /* Accent comes from --accent-volt (set per request from Owner → Theme) */
+  --color-volt: var(--accent-volt);
   --color-pure: #ffffff;
   --color-muted: #9b9ba4;
   --font-display: var(--font-outfit);
@@ -87,7 +88,7 @@ h1, h2, h3, h4, .font-display {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b4f224;
+  background: var(--accent-volt);
 }
 
 @keyframes fadeIn {

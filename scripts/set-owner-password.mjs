@@ -3,6 +3,7 @@
  * Set / reset the OWNER (admin) login.
  *
  *   npm run owner:password -- <new-password> [owner-email]
+ *   npm run owner:password   (reads OWNER_PASSWORD and OWNER_EMAIL from .env.local)
  *
  * Reads MONGODB_URI from .env.local (or the environment). If an owner account
  * exists it updates its password (and email, if given); otherwise it creates one.
@@ -26,9 +27,10 @@ function loadEnvFile(file) {
 loadEnvFile(".env.local");
 loadEnvFile(".env");
 
-const [, , password, emailArg] = process.argv;
+const [, , passwordArg, emailArg] = process.argv;
+const password = passwordArg || process.env.OWNER_PASSWORD || "";
 if (!password || password.length < 8) {
-  console.error("Usage: npm run owner:password -- <new-password (8+ chars)> [owner-email]");
+  console.error("Usage: npm run owner:password -- <new-password (8+ chars)> [owner-email] (or set OWNER_PASSWORD in .env.local)");
   process.exit(1);
 }
 const uri = process.env.MONGODB_URI;

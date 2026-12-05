@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { getThemeAccent } from "@/lib/theme";
+
+// Theme accent is stored in the database (Owner → Theme), so render per request.
+export const dynamic = "force-dynamic";
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://panesargym.in";
 
@@ -57,14 +61,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const accent = await getThemeAccent();
   return (
     <html lang="en" className="dark">
       <head>
+        <style id="panesar-theme">{`:root:root{--accent-volt:${accent};}`}</style>
+        <meta name="theme-color" content="#0E0E11" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -76,7 +83,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
       </head>
-      <body className="min-h-screen bg-[#0E0E11] text-[#FFFFFF] antialiased selection:bg-[#B4F224] selection:text-[#0E0E11]">
+      <body className="min-h-screen bg-[#0E0E11] text-[#FFFFFF] antialiased selection:bg-volt selection:text-[#0E0E11]">
         {children}
       </body>
     </html>

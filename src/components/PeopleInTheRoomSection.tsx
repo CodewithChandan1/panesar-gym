@@ -31,7 +31,7 @@ function EventCard({
           onOpen(photo);
         }
       }}
-      className="group overflow-hidden rounded-[16px] border border-[#9B9BA4]/15 bg-[#16161B] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] shrink-0 cursor-zoom-in transition-colors duration-300 hover:border-[#B4F224]/60 focus-visible:outline-2 focus-visible:outline-[#B4F224]"
+      className="group overflow-hidden rounded-[16px] border border-[#9B9BA4]/15 bg-[#16161B] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] shrink-0 cursor-zoom-in transition-colors duration-300 hover:border-volt/60 focus-visible:outline-2 focus-visible:outline-volt"
     >
       <div className="overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -52,7 +52,7 @@ function EventCard({
         className="block w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
       </div>
-      <div className="px-4 py-3 md:px-5 md:py-4 text-sm md:text-base leading-[1.3] font-semibold text-[#FFFFFF] group-hover:text-[#B4F224] transition-colors">
+      <div className="px-4 py-3 md:px-5 md:py-4 text-sm md:text-base leading-[1.3] font-semibold text-[#FFFFFF] group-hover:text-volt transition-colors">
         {photo.album}
       </div>
     </article>
@@ -570,7 +570,7 @@ export function PeopleInTheRoomSection({
           <button
             type="button"
             onClick={handleToggleButton}
-            className="rounded-md px-2.5 py-1.5 text-sm font-medium text-[#9B9BA4] hover:text-[#B4F224] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4F224]"
+            className="rounded-md px-2.5 py-1.5 text-sm font-medium text-[#9B9BA4] hover:text-volt transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
           >
             {isPausedByButton ? "Play photo scrolling" : "Pause photo scrolling"}
           </button>
@@ -592,7 +592,7 @@ export function PeopleInTheRoomSection({
             <img
               src={lightbox.src}
               alt={lightbox.alt}
-              className="max-h-[78vh] w-auto max-w-full rounded-2xl border border-[#B4F224]/30 object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
+              className="max-h-[78vh] w-auto max-w-full rounded-2xl border border-volt/30 object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
             />
             <figcaption className="mt-4 text-center">
               <span className="block font-display text-lg font-bold text-[#FFFFFF]">{lightbox.album}</span>
@@ -602,7 +602,7 @@ export function PeopleInTheRoomSection({
               type="button"
               onClick={() => setLightbox(null)}
               aria-label="Close photo"
-              className="absolute -top-2 right-0 md:-right-2 h-10 w-10 rounded-full bg-[#B4F224] text-[#0E0E11] text-xl font-black leading-none hover:scale-105 transition"
+              className="absolute -top-2 right-0 md:-right-2 h-10 w-10 rounded-full bg-volt text-[#0E0E11] text-xl font-black leading-none hover:scale-105 transition"
             >
               ×
             </button>

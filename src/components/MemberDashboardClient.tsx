@@ -485,7 +485,7 @@ export function MemberDashboardClient() {
                     type="button"
                     aria-label="Close navigation menu"
                     onClick={() => setMobileSidebarOpen(false)}
-                    className="rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#9B9BA4] hover:border-[#B4F224] hover:text-[#FFFFFF]"
+                    className="rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#9B9BA4] hover:border-volt hover:text-[#FFFFFF]"
                   >
                     <X size={18} weight="bold" />
                   </button>
@@ -505,7 +505,7 @@ export function MemberDashboardClient() {
                         }}
                         className={`w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition ${
                           active
-                            ? "bg-[#B4F224] text-[#0E0E11]"
+                            ? "bg-volt text-[#0E0E11]"
                             : "text-[#9B9BA4] hover:bg-[#0E0E11] hover:text-[#FFFFFF]"
                         }`}
                       >
@@ -522,7 +522,7 @@ export function MemberDashboardClient() {
                   <Link
                     href="/owner"
                     onClick={() => setMobileSidebarOpen(false)}
-                    className="block w-full rounded-xl border border-[#B4F224]/40 px-4 py-2.5 text-center text-xs font-bold text-[#B4F224]"
+                    className="block w-full rounded-xl border border-volt/40 px-4 py-2.5 text-center text-xs font-bold text-volt"
                   >
                     Switch to Owner Panel
                   </Link>
@@ -537,7 +537,7 @@ export function MemberDashboardClient() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-[#B4F224]"
+                  className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-volt"
                 >
                   <SignOut size={16} /> Sign Out
                 </button>
@@ -568,7 +568,7 @@ export function MemberDashboardClient() {
                   onClick={() => setTab(item.id)}
                   className={`w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition ${
                     active
-                      ? "bg-[#B4F224] text-[#0E0E11]"
+                      ? "bg-volt text-[#0E0E11]"
                       : "text-[#9B9BA4] hover:bg-[#0E0E11] hover:text-[#FFFFFF]"
                   }`}
                 >
@@ -584,7 +584,7 @@ export function MemberDashboardClient() {
           {data.user.role === "owner" && (
             <Link
               href="/owner"
-              className="block w-full rounded-xl border border-[#B4F224]/40 px-4 py-2.5 text-center text-xs font-bold text-[#B4F224]"
+              className="block w-full rounded-xl border border-volt/40 px-4 py-2.5 text-center text-xs font-bold text-volt"
             >
               Switch to Owner Panel
             </Link>
@@ -598,7 +598,7 @@ export function MemberDashboardClient() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-[#B4F224]"
+            className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-volt"
           >
             <SignOut size={16} /> Sign Out
           </button>
@@ -616,7 +616,7 @@ export function MemberDashboardClient() {
                 aria-label={mobileSidebarOpen ? "Close sidebar" : "Open sidebar"}
                 aria-expanded={mobileSidebarOpen}
                 onClick={() => setMobileSidebarOpen((v) => !v)}
-                className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224] transition shrink-0"
+                className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#FFFFFF] hover:border-volt hover:text-volt transition shrink-0"
               >
                 {mobileSidebarOpen ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
               </button>
@@ -626,7 +626,7 @@ export function MemberDashboardClient() {
                 </Link>
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-[#B4F224] truncate">
+                <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-volt truncate">
                   Member Dashboard
                 </p>
                 <h1 className="font-display text-base sm:text-2xl font-extrabold tracking-tight truncate">
@@ -643,7 +643,7 @@ export function MemberDashboardClient() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#B4F224]/40 px-3.5 py-2 text-xs font-bold text-[#B4F224]"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-volt/40 px-3.5 py-2 text-xs font-bold text-volt"
               >
                 <WhatsappLogo size={15} weight="fill" />
                 Coach Support
@@ -651,7 +651,7 @@ export function MemberDashboardClient() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="hidden sm:inline-flex lg:hidden rounded-full border border-[#9B9BA4]/25 p-2 text-[#9B9BA4] hover:text-[#B4F224]"
+                className="hidden sm:inline-flex lg:hidden rounded-full border border-[#9B9BA4]/25 p-2 text-[#9B9BA4] hover:text-volt"
                 aria-label="Logout"
               >
                 <SignOut size={18} />
@@ -662,7 +662,7 @@ export function MemberDashboardClient() {
 
         <main className="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
           {statusBanner && (
-            <div className="flex items-center justify-between rounded-2xl border border-[#B4F224]/40 bg-[#16161B] px-5 py-3.5 text-sm text-[#FFFFFF]">
+            <div className="flex items-center justify-between rounded-2xl border border-volt/40 bg-[#16161B] px-5 py-3.5 text-sm text-[#FFFFFF]">
               <span>{statusBanner}</span>
               <button
                 type="button"
@@ -681,7 +681,7 @@ export function MemberDashboardClient() {
                 <div className="md:col-span-2 rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-6 sm:p-7 flex flex-col justify-between">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                      <span className="text-xs font-bold uppercase tracking-widest text-volt">
                         Current Membership
                       </span>
                       <h2 className="mt-2 font-display text-3xl font-black">
@@ -691,7 +691,7 @@ export function MemberDashboardClient() {
                     <span
                       className={`rounded-full px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider ${
                         ms && ms.daysRemaining > 0
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "bg-[#0E0E11] border border-[#9B9BA4]/40 text-[#9B9BA4]"
                       }`}
                     >
@@ -709,7 +709,7 @@ export function MemberDashboardClient() {
                       </div>
                       <div>
                         <p className="text-xs text-[#9B9BA4]">Expiry Date</p>
-                        <p className="mt-1 font-mono-num text-sm font-bold text-[#B4F224]">
+                        <p className="mt-1 font-mono-num text-sm font-bold text-volt">
                           {formatDateIN(ms.expiryDate)}
                         </p>
                       </div>
@@ -725,7 +725,7 @@ export function MemberDashboardClient() {
                       <button
                         type="button"
                         onClick={() => setTab("renew")}
-                        className="rounded-full bg-[#B4F224] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                        className="rounded-full bg-volt px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                       >
                         Activate a Plan Now
                       </button>
@@ -734,22 +734,22 @@ export function MemberDashboardClient() {
                 </div>
 
                 {/* Gate QR Info Card (Read-only status, NO punch button) */}
-                <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6 flex flex-col justify-between gap-4">
+                <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                    <p className="text-xs font-bold uppercase tracking-widest text-volt">
                       Gate QR Attendance
                     </p>
-                    <QrCode size={22} className="text-[#B4F224]" weight="bold" />
+                    <QrCode size={22} className="text-volt" weight="bold" />
                   </div>
                   <div className="space-y-1.5">
                     {data.attendance.records[0] && !data.attendance.records[0].punchOut ? (
                       <>
-                        <span className="inline-flex items-center rounded-full bg-[#B4F224]/15 px-3 py-1 text-[11px] font-bold uppercase text-[#B4F224]">
+                        <span className="inline-flex items-center rounded-full bg-volt/15 px-3 py-1 text-[11px] font-bold uppercase text-volt">
                           Currently Punched In
                         </span>
                         <p className="text-sm font-bold text-[#FFFFFF] mt-2">
                           Entered at{" "}
-                          <span className="font-mono-num text-[#B4F224]">
+                          <span className="font-mono-num text-volt">
                             {formatTimeIN(data.attendance.records[0].punchIn)}
                           </span>
                         </p>
@@ -771,7 +771,7 @@ export function MemberDashboardClient() {
                   <button
                     type="button"
                     onClick={() => setTab("attendance")}
-                    className="rounded-xl border border-[#9B9BA4]/30 px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224] transition"
+                    className="rounded-xl border border-[#9B9BA4]/30 px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-volt transition"
                   >
                     View Attendance Log ({data.attendance.monthCount} this month)
                   </button>
@@ -779,9 +779,9 @@ export function MemberDashboardClient() {
               </div>
 
               {isExpiringSoon && (
-                <div className="rounded-2xl border border-[#B4F224] bg-[#B4F224]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="rounded-2xl border border-volt bg-volt/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-[#B4F224]">
+                    <p className="font-bold text-volt">
                       Renewal Alert: {ms.daysRemaining} day(s) left on your plan!
                     </p>
                     <p className="text-xs text-[#9B9BA4] mt-0.5">
@@ -791,7 +791,7 @@ export function MemberDashboardClient() {
                   <button
                     type="button"
                     onClick={() => setTab("renew")}
-                    className="rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                    className="rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                   >
                     Pay Fees / Renew
                   </button>
@@ -802,17 +802,17 @@ export function MemberDashboardClient() {
                 <button
                   type="button"
                   onClick={() => setTab("attendance")}
-                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 text-left hover:border-[#B4F224] transition"
+                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 text-left hover:border-volt transition"
                 >
                   <p className="text-xs text-[#9B9BA4]">Attendance This Month</p>
-                  <p className="mt-2 font-mono-num text-3xl font-extrabold text-[#B4F224]">
+                  <p className="mt-2 font-mono-num text-3xl font-extrabold text-volt">
                     {data.attendance.monthCount} Days
                   </p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setTab("workout")}
-                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 text-left hover:border-[#B4F224] transition"
+                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 text-left hover:border-volt transition"
                 >
                   <p className="text-xs text-[#9B9BA4]">Assigned Workout</p>
                   <p className="mt-2 text-base font-bold text-[#FFFFFF] truncate">
@@ -822,7 +822,7 @@ export function MemberDashboardClient() {
                 <button
                   type="button"
                   onClick={() => setTab("diet")}
-                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 text-left hover:border-[#B4F224] transition"
+                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 text-left hover:border-volt transition"
                 >
                   <p className="text-xs text-[#9B9BA4]">Daily Diet Target</p>
                   <p className="mt-2 font-mono-num text-2xl font-extrabold text-[#FFFFFF]">
@@ -875,7 +875,7 @@ export function MemberDashboardClient() {
                         onClick={() => setRenewMethod(m.id)}
                         className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase ${
                           renewMethod === m.id
-                            ? "bg-[#B4F224] text-[#0E0E11]"
+                            ? "bg-volt text-[#0E0E11]"
                             : "text-[#9B9BA4]"
                         }`}
                       >
@@ -887,15 +887,15 @@ export function MemberDashboardClient() {
 
                 {/* Pending Owner Verification Banner */}
                 {pendingPayment && (
-                  <div className="rounded-3xl border border-[#B4F224] bg-[#B4F224]/10 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="rounded-3xl border border-volt bg-volt/10 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-start gap-3">
                       <ClockCountdown
                         size={26}
                         weight="bold"
-                        className="text-[#B4F224] shrink-0 mt-0.5"
+                        className="text-volt shrink-0 mt-0.5"
                       />
                       <div>
-                        <p className="font-bold text-sm text-[#B4F224]">
+                        <p className="font-bold text-sm text-volt">
                           Payment Verification Pending ({pendingPayment.planName} —{" "}
                           {formatCurrencyINR(pendingPayment.amountInr)})
                         </p>
@@ -918,7 +918,7 @@ export function MemberDashboardClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
                     >
                       <WhatsappLogo size={16} weight="fill" />
                       Notify Owner on WhatsApp
@@ -937,21 +937,21 @@ export function MemberDashboardClient() {
                         onClick={() => setSelectedPlanId(plan._id)}
                         className={`text-left rounded-3xl border p-6 flex flex-col justify-between transition ${
                           isSelected
-                            ? "border-[#B4F224] bg-[#16161B] ring-1 ring-[#B4F224]"
+                            ? "border-volt bg-[#16161B] ring-1 ring-volt"
                             : "border-[#9B9BA4]/20 bg-[#16161B] hover:border-[#9B9BA4]/50"
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                            <span className="text-xs font-bold uppercase tracking-wider text-volt">
                               {plan.durationDays} Days
                             </span>
                             {isSelected ? (
-                              <span className="rounded-full bg-[#B4F224] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0E0E11]">
+                              <span className="rounded-full bg-volt px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0E0E11]">
                                 Selected
                               </span>
                             ) : plan.isPopular ? (
-                              <span className="rounded-full border border-[#B4F224]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#B4F224]">
+                              <span className="rounded-full border border-volt/40 px-2.5 py-0.5 text-[10px] font-bold uppercase text-volt">
                                 Popular
                               </span>
                             ) : null}
@@ -959,7 +959,7 @@ export function MemberDashboardClient() {
                           <h3 className="mt-1.5 font-display text-xl font-bold text-[#FFFFFF]">
                             {plan.name}
                           </h3>
-                          <p className="mt-4 font-mono-num text-3xl font-black text-[#B4F224]">
+                          <p className="mt-4 font-mono-num text-3xl font-black text-volt">
                             {formatCurrencyINR(plan.priceInr)}
                           </p>
                           <p className="mt-2 text-xs text-[#9B9BA4]">{plan.description}</p>
@@ -973,12 +973,12 @@ export function MemberDashboardClient() {
                 {activePlan && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     {/* Left: Gym UPI Payment QR */}
-                    <div className="lg:col-span-5 rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-6 flex flex-col items-center text-center justify-between gap-4">
+                    <div className="lg:col-span-5 rounded-3xl border border-volt/30 bg-[#16161B] p-6 flex flex-col items-center text-center justify-between gap-4">
                       <div className="w-full flex items-center justify-between">
-                        <p className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                        <p className="text-xs font-bold uppercase tracking-widest text-volt">
                           Scan Gym UPI QR
                         </p>
-                        <QrCode size={20} className="text-[#B4F224]" weight="bold" />
+                        <QrCode size={20} className="text-volt" weight="bold" />
                       </div>
 
                       {qrImageSrc ? (
@@ -1020,7 +1020,7 @@ export function MemberDashboardClient() {
                                 setCopiedUpi(true);
                                 setTimeout(() => setCopiedUpi(false), 1800);
                               }}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#B4F224]/15 px-3 py-1.5 text-[11px] font-bold text-[#B4F224] shrink-0"
+                              className="inline-flex items-center gap-1 rounded-full bg-volt/15 px-3 py-1.5 text-[11px] font-bold text-volt shrink-0"
                             >
                               <Copy size={13} />
                               {copiedUpi ? "Copied" : "Copy"}
@@ -1031,7 +1031,7 @@ export function MemberDashboardClient() {
                         {upiDeepLink ? (
                           <a
                             href={upiDeepLink}
-                            className="sm:hidden inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#B4F224]/50 py-2.5 text-xs font-bold text-[#B4F224]"
+                            className="sm:hidden inline-flex w-full items-center justify-center gap-2 rounded-full border border-volt/50 py-2.5 text-xs font-bold text-volt"
                           >
                             Open GPay / PhonePe / Paytm ({formatCurrencyINR(activePlan.priceInr)})
                           </a>
@@ -1042,12 +1042,12 @@ export function MemberDashboardClient() {
                     {/* Right: Payment Verification Alert Form */}
                     <div className="lg:col-span-7 rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-6 space-y-5">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                        <p className="text-xs font-bold uppercase tracking-widest text-volt">
                           Send Payment Alert to Owner
                         </p>
                         <h3 className="mt-1 font-display text-xl font-extrabold text-[#FFFFFF]">
                           {activePlan.name} —{" "}
-                          <span className="font-mono-num text-[#B4F224]">
+                          <span className="font-mono-num text-volt">
                             {formatCurrencyINR(activePlan.priceInr)}
                           </span>
                         </h3>
@@ -1073,7 +1073,7 @@ export function MemberDashboardClient() {
                         </div>
                       ) : (
                         <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-4 flex items-start gap-3">
-                          <WarningCircle size={20} className="text-[#B4F224] shrink-0 mt-0.5" />
+                          <WarningCircle size={20} className="text-volt shrink-0 mt-0.5" />
                           <p className="text-xs text-[#9B9BA4] leading-relaxed">
                             Cash payments require reception confirmation. Submit this alert right after paying cash to{" "}
                             <span className="text-[#FFFFFF] font-semibold">Panesar Gym Reception</span> so your renewal gets activated immediately upon approval.
@@ -1102,7 +1102,7 @@ export function MemberDashboardClient() {
                         type="button"
                         disabled={Boolean(pendingPayment) || renewingId === activePlan._id}
                         onClick={() => handleRenew(activePlan._id)}
-                        className="w-full rounded-full bg-[#B4F224] py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 disabled:opacity-50"
+                        className="w-full rounded-full bg-volt py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 disabled:opacity-50"
                       >
                         {pendingPayment
                           ? "Pending Owner Verification"
@@ -1150,16 +1150,16 @@ export function MemberDashboardClient() {
                                   </span>
                                 ) : null}
                               </td>
-                              <td className="py-3 pr-4 font-mono-num font-bold text-[#B4F224]">
+                              <td className="py-3 pr-4 font-mono-num font-bold text-volt">
                                 {formatCurrencyINR(p.amountInr)}
                               </td>
                               <td className="py-3">
                                 <span
                                   className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${
                                     p.status === "paid"
-                                      ? "bg-[#B4F224]/15 text-[#B4F224]"
+                                      ? "bg-volt/15 text-volt"
                                       : p.status === "pending"
-                                      ? "border border-[#B4F224]/50 text-[#FFFFFF]"
+                                      ? "border border-volt/50 text-[#FFFFFF]"
                                       : "bg-[#9B9BA4]/15 text-[#9B9BA4]"
                                   }`}
                                 >
@@ -1181,8 +1181,8 @@ export function MemberDashboardClient() {
           {tab === "attendance" && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6">
+                  <p className="text-xs font-bold uppercase tracking-widest text-volt">
                     Total Visits This Month
                   </p>
                   <p className="mt-2 font-mono-num text-3xl font-black text-[#FFFFFF]">
@@ -1193,7 +1193,7 @@ export function MemberDashboardClient() {
                   <p className="text-xs font-bold uppercase tracking-widest text-[#9B9BA4]">
                     Hours Trained (Recent)
                   </p>
-                  <p className="mt-2 font-mono-num text-3xl font-black text-[#B4F224]">
+                  <p className="mt-2 font-mono-num text-3xl font-black text-volt">
                     {(
                       data.attendance.records.reduce(
                         (sum, r) => sum + (r.durationMinutes || 0),
@@ -1209,8 +1209,8 @@ export function MemberDashboardClient() {
                   </p>
                   <p className="mt-2 text-xs text-[#FFFFFF] leading-relaxed">
                     Scan the official Panesar Gym Gate QR code at reception to{" "}
-                    <span className="text-[#B4F224] font-bold">Punch In</span> and{" "}
-                    <span className="text-[#B4F224] font-bold">Punch Out</span>. View-only log below.
+                    <span className="text-volt font-bold">Punch In</span> and{" "}
+                    <span className="text-volt font-bold">Punch Out</span>. View-only log below.
                   </p>
                 </div>
               </div>
@@ -1267,12 +1267,12 @@ export function MemberDashboardClient() {
                                   )}
                                 </span>
                               ) : (
-                                <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B4F224]">
+                                <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[11px] font-bold text-volt">
                                   Inside Gym
                                 </span>
                               )}
                             </td>
-                            <td className="py-3.5 pr-4 font-mono-num text-[#B4F224] font-bold">
+                            <td className="py-3.5 pr-4 font-mono-num text-volt font-bold">
                               {rec.punchOut ? formatDurationHours(rec.durationMinutes) : "Active"}
                             </td>
                             <td className="py-3.5">
@@ -1284,7 +1284,7 @@ export function MemberDashboardClient() {
                                   Manual — by Admin
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B4F224]">
+                                <span className="inline-flex items-center rounded-full bg-volt/15 px-2.5 py-0.5 text-[11px] font-bold text-volt">
                                   QR
                                 </span>
                               )}
@@ -1325,7 +1325,7 @@ export function MemberDashboardClient() {
                   <div className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                        <span className="text-xs font-bold uppercase tracking-widest text-volt">
                           Ready Starter Plans
                         </span>
                         <h3 className="font-display text-lg font-extrabold">
@@ -1343,7 +1343,7 @@ export function MemberDashboardClient() {
                             });
                             setEditingRoutine((v) => !v);
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#B4F224]/40 bg-[#0E0E11] px-4 py-2 text-xs font-bold text-[#B4F224]"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-volt/40 bg-[#0E0E11] px-4 py-2 text-xs font-bold text-volt"
                         >
                           <PencilSimple size={14} weight="bold" />
                           {editingRoutine ? "Cancel Editing" : "Customize My Routine"}
@@ -1359,13 +1359,13 @@ export function MemberDashboardClient() {
                             key={sp.id}
                             className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 ${
                               isCurrent
-                                ? "border-[#B4F224] bg-[#0E0E11]"
+                                ? "border-volt bg-[#0E0E11]"
                                 : "border-[#9B9BA4]/20 bg-[#0E0E11]"
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#B4F224]">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-volt">
                                   {sp.badge}
                                 </span>
                                 <span className="font-mono-num text-[10px] text-[#9B9BA4]">
@@ -1385,8 +1385,8 @@ export function MemberDashboardClient() {
                               onClick={() => handleSelectStarterPlan(sp.id)}
                               className={`w-full rounded-full py-2 text-[11px] font-extrabold uppercase tracking-wider transition ${
                                 isCurrent
-                                  ? "bg-[#B4F224]/15 text-[#B4F224] border border-[#B4F224]/40"
-                                  : "bg-[#B4F224] text-[#0E0E11] hover:brightness-105"
+                                  ? "bg-volt/15 text-volt border border-volt/40"
+                                  : "bg-volt text-[#0E0E11] hover:brightness-105"
                               }`}
                             >
                               {loadingStarter === sp.id
@@ -1413,9 +1413,9 @@ export function MemberDashboardClient() {
                   ) : (
                     <>
                       {/* Active Plan Header + Start Today's Workout CTA */}
-                      <div className="rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="rounded-3xl border border-volt/30 bg-[#16161B] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                          <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                          <span className="text-xs font-bold uppercase tracking-widest text-volt">
                             Goal: {data.workoutPlan.goal}
                           </span>
                           <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold">
@@ -1431,7 +1431,7 @@ export function MemberDashboardClient() {
                             <button
                               type="button"
                               onClick={() => setSessionActive(true)}
-                              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#B4F224] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shadow-[0_10px_28px_rgba(180,242,36,0.25)] hover:brightness-105"
+                              className="inline-flex items-center justify-center gap-2 rounded-full bg-volt px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shadow-[0_10px_28px_color-mix(in_oklab,var(--accent-volt)_25%,transparent)] hover:brightness-105"
                             >
                               <Play size={16} weight="fill" />
                               Start Today&apos;s Workout
@@ -1456,14 +1456,14 @@ export function MemberDashboardClient() {
                               onClick={() => setSelectedDayIdx(idx)}
                               className={`rounded-2xl border p-3.5 text-left transition flex flex-col justify-between gap-2 ${
                                 active
-                                  ? "border-[#B4F224] bg-[#B4F224] text-[#0E0E11]"
-                                  : "border-[#9B9BA4]/20 bg-[#16161B] text-[#FFFFFF] hover:border-[#B4F224]/60"
+                                  ? "border-volt bg-volt text-[#0E0E11]"
+                                  : "border-[#9B9BA4]/20 bg-[#16161B] text-[#FFFFFF] hover:border-volt/60"
                               }`}
                             >
                               <div className="flex items-center justify-between">
                                 <span
                                   className={`font-mono-num text-xs font-extrabold uppercase ${
-                                    active ? "text-[#0E0E11]" : "text-[#B4F224]"
+                                    active ? "text-[#0E0E11]" : "text-volt"
                                   }`}
                                 >
                                   {d.weekday || `D${idx + 1}`}
@@ -1496,7 +1496,7 @@ export function MemberDashboardClient() {
                                       key={m}
                                       className={`rounded px-1.5 py-0.5 text-[9px] font-bold capitalize ${
                                         active
-                                          ? "bg-[#0E0E11] text-[#B4F224]"
+                                          ? "bg-[#0E0E11] text-volt"
                                           : "bg-[#0E0E11] text-[#9B9BA4]"
                                       }`}
                                     >
@@ -1512,7 +1512,7 @@ export function MemberDashboardClient() {
 
                       {/* Selected Day View or Editor */}
                       {editingRoutine && routineDraft && routineDraft.days[selectedDayIdx] ? (
-                        <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6 space-y-5">
+                        <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6 space-y-5">
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <input
                               type="text"
@@ -1539,14 +1539,14 @@ export function MemberDashboardClient() {
                                   };
                                   setRoutineDraft(next);
                                 }}
-                                className="accent-[#B4F224]"
+                                className="accent-volt"
                               />
                               Rest Day
                             </label>
                             <button
                               type="button"
                               onClick={() => setShowLibraryPickerModal(true)}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
                             >
                               <Plus size={14} weight="bold" /> Add From Library
                             </button>
@@ -1648,7 +1648,7 @@ export function MemberDashboardClient() {
                                         next.days[selectedDayIdx] = day;
                                         setRoutineDraft(next);
                                       }}
-                                      triggerClassName="rounded-lg bg-[#16161B] px-2 py-1.5 text-xs font-bold text-[#B4F224]"
+                                      triggerClassName="rounded-lg bg-[#16161B] px-2 py-1.5 text-xs font-bold text-volt"
                                       menuClassName="min-w-[80px]"
                                       options={[
                                         { value: "", label: "—" },
@@ -1668,7 +1668,7 @@ export function MemberDashboardClient() {
                                         next.days[selectedDayIdx] = day;
                                         setRoutineDraft(next);
                                       }}
-                                      className="text-[#9B9BA4] hover:text-[#B4F224]"
+                                      className="text-[#9B9BA4] hover:text-volt"
                                     >
                                       <Trash size={16} />
                                     </button>
@@ -1682,7 +1682,7 @@ export function MemberDashboardClient() {
                             type="button"
                             disabled={savingRoutine}
                             onClick={handleSaveRoutineEdits}
-                            className="rounded-full bg-[#B4F224] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                            className="rounded-full bg-volt px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                           >
                             {savingRoutine ? "Saving Routine..." : "Save Routine Changes"}
                           </button>
@@ -1692,7 +1692,7 @@ export function MemberDashboardClient() {
                           <div className="space-y-4">
                             {data.workoutPlan.days[selectedDayIdx].isRestDay ? (
                               <div className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-8 text-center">
-                                <p className="font-display text-2xl font-bold text-[#B4F224]">
+                                <p className="font-display text-2xl font-bold text-volt">
                                   Rest &amp; Active Recovery Day
                                 </p>
                                 <p className="mt-2 text-sm text-[#9B9BA4]">
@@ -1717,9 +1717,9 @@ export function MemberDashboardClient() {
                                         key={`${ex.exerciseCode}-${i}`}
                                         type="button"
                                         onClick={() => setActiveExercise(ex)}
-                                        className={`text-left rounded-2xl border bg-[#16161B] p-5 hover:border-[#B4F224] transition space-y-3 ${
+                                        className={`text-left rounded-2xl border bg-[#16161B] p-5 hover:border-volt transition space-y-3 ${
                                           ex.supersetGroup
-                                            ? "border-[#B4F224]/40"
+                                            ? "border-volt/40"
                                             : "border-[#9B9BA4]/20"
                                         }`}
                                       >
@@ -1733,11 +1733,11 @@ export function MemberDashboardClient() {
                                             />
                                             <div className="min-w-0">
                                               <div className="flex flex-wrap items-center gap-2">
-                                                <span className="text-[11px] font-bold uppercase tracking-wider text-[#B4F224]">
+                                                <span className="text-[11px] font-bold uppercase tracking-wider text-volt">
                                                   {ex.bodyPart} • {ex.equipment}
                                                 </span>
                                                 {ex.supersetGroup && (
-                                                  <span className="inline-flex items-center gap-1 rounded-full bg-[#B4F224] px-2 py-0.5 text-[10px] font-extrabold text-[#0E0E11]">
+                                                  <span className="inline-flex items-center gap-1 rounded-full bg-volt px-2 py-0.5 text-[10px] font-extrabold text-[#0E0E11]">
                                                     <LinkSimple size={10} weight="bold" /> Superset {ex.supersetGroup}
                                                   </span>
                                                 )}
@@ -1748,7 +1748,7 @@ export function MemberDashboardClient() {
                                             </div>
                                           </div>
                                           <div className="shrink-0 text-right">
-                                            <span className="inline-block rounded-xl bg-[#0E0E11] border border-[#B4F224]/35 px-3 py-1.5 font-mono-num text-xs font-bold text-[#B4F224]">
+                                            <span className="inline-block rounded-xl bg-[#0E0E11] border border-volt/35 px-3 py-1.5 font-mono-num text-xs font-bold text-volt">
                                               {ex.sets} × {ex.reps}
                                             </span>
                                             {ex.warmupSets && ex.warmupSets > 0 ? (
@@ -1781,7 +1781,7 @@ export function MemberDashboardClient() {
                                             </span>
                                           </span>
                                           {lastPerf && (
-                                            <span className="font-mono-num text-[#B4F224]">
+                                            <span className="font-mono-num text-volt">
                                               Last: {lastPerf.weightKg}kg × {lastPerf.reps}
                                             </span>
                                           )}
@@ -1814,7 +1814,7 @@ export function MemberDashboardClient() {
                       <button
                         type="button"
                         onClick={() => setShowLibraryPickerModal(false)}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-5 py-2 text-xs font-extrabold text-[#0E0E11]"
+                        className="inline-flex items-center gap-2 rounded-full bg-volt px-5 py-2 text-xs font-extrabold text-[#0E0E11]"
                       >
                         Done Picking <X size={15} />
                       </button>
@@ -1874,12 +1874,12 @@ export function MemberDashboardClient() {
                     onClick={() => setActiveExercise(null)}
                   >
                     <div
-                      className="max-w-lg w-full rounded-3xl border border-[#B4F224]/40 bg-[#16161B] p-6 sm:p-7 space-y-5"
+                      className="max-w-lg w-full rounded-3xl border border-volt/40 bg-[#16161B] p-6 sm:p-7 space-y-5"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                          <span className="text-xs font-bold uppercase tracking-wider text-volt">
                             {activeExercise.bodyPart} • {activeExercise.category}
                           </span>
                           <h3 className="mt-1 font-display text-2xl font-extrabold">
@@ -1919,7 +1919,7 @@ export function MemberDashboardClient() {
                       </div>
 
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-volt">
                           Secondary Muscles
                         </p>
                         <p className="mt-1 text-sm text-[#9B9BA4] capitalize">
@@ -1928,7 +1928,7 @@ export function MemberDashboardClient() {
                       </div>
 
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224] mb-2">
+                        <p className="text-xs font-bold uppercase tracking-wider text-volt mb-2">
                           Step-by-Step Instructions
                         </p>
                         <ol className="space-y-2 text-sm text-[#FFFFFF] list-decimal list-inside">
@@ -1972,7 +1972,7 @@ export function MemberDashboardClient() {
                   <div className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-6 space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                        <span className="text-xs font-bold uppercase tracking-widest text-volt">
                           Coach: {data.dietPlan.assignedBy}
                         </span>
                         <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold">
@@ -1985,7 +1985,7 @@ export function MemberDashboardClient() {
                         )}
                       </div>
                       {data.dietPlan.dailyCalories > 0 && (
-                        <span className="rounded-full bg-[#B4F224] px-4 py-1.5 font-mono-num text-sm font-extrabold text-[#0E0E11]">
+                        <span className="rounded-full bg-volt px-4 py-1.5 font-mono-num text-sm font-extrabold text-[#0E0E11]">
                           {data.dietPlan.dailyCalories} kcal / day
                         </span>
                       )}
@@ -1995,7 +1995,7 @@ export function MemberDashboardClient() {
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div className="rounded-2xl bg-[#0E0E11] p-4">
                           <p className="text-xs text-[#9B9BA4]">Protein</p>
-                          <p className="mt-1 font-mono-num text-xl font-bold text-[#B4F224]">
+                          <p className="mt-1 font-mono-num text-xl font-bold text-volt">
                             {data.dietPlan.proteinGrams}g
                           </p>
                         </div>
@@ -2013,7 +2013,7 @@ export function MemberDashboardClient() {
                         </div>
                         <div className="rounded-2xl bg-[#0E0E11] p-4">
                           <p className="text-xs text-[#9B9BA4]">Water Target</p>
-                          <p className="mt-1 font-mono-num text-xl font-bold text-[#B4F224]">
+                          <p className="mt-1 font-mono-num text-xl font-bold text-volt">
                             {data.dietPlan.waterLiters} L
                           </p>
                         </div>
@@ -2023,14 +2023,14 @@ export function MemberDashboardClient() {
 
                   {/* Diet PDF Viewer & Download Card */}
                   {data.dietPlan.pdfMeta?.hasPdf && (
-                    <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6 space-y-5">
+                    <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6 space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#B4F224]/15 text-[#B4F224]">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-volt/15 text-volt">
                             <FilePdf size={26} weight="fill" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                            <p className="text-xs font-bold uppercase tracking-widest text-volt">
                               Coach Uploaded Diet PDF
                             </p>
                             <p className="font-display text-lg font-extrabold text-[#FFFFFF] truncate">
@@ -2048,7 +2048,7 @@ export function MemberDashboardClient() {
                             href={data.dietPlan.pdfMeta.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/30 px-4 py-2.5 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/30 px-4 py-2.5 text-xs font-bold text-[#FFFFFF] hover:border-volt"
                           >
                             <ArrowSquareOut size={15} weight="bold" />
                             Open Full PDF
@@ -2056,7 +2056,7 @@ export function MemberDashboardClient() {
                           <a
                             href={data.dietPlan.pdfMeta.downloadUrl}
                             download={data.dietPlan.pdfMeta.filename}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105"
                           >
                             <DownloadSimple size={15} weight="bold" />
                             Download Diet PDF
@@ -2082,7 +2082,7 @@ export function MemberDashboardClient() {
                           className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           <div>
-                            <span className="font-mono-num text-xs font-bold text-[#B4F224]">
+                            <span className="font-mono-num text-xs font-bold text-volt">
                               {meal.time}
                             </span>
                             <h3 className="mt-0.5 font-display text-lg font-bold">
@@ -2130,7 +2130,7 @@ export function MemberDashboardClient() {
                   onChange={(e) =>
                     setProfileForm((p) => ({ ...p, name: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
 
@@ -2145,7 +2145,7 @@ export function MemberDashboardClient() {
                     onChange={(e) =>
                       setProfileForm((p) => ({ ...p, age: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                   />
                 </div>
                 <div>
@@ -2159,11 +2159,11 @@ export function MemberDashboardClient() {
                     onChange={(e) =>
                       setProfileForm((p) => ({ ...p, weightKg: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#B4F224] mb-1.5">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-volt mb-1.5">
                     Goal Weight (kg)
                   </label>
                   <input
@@ -2174,7 +2174,7 @@ export function MemberDashboardClient() {
                       setProfileForm((p) => ({ ...p, goalWeightKg: e.target.value }))
                     }
                     placeholder="e.g. 72"
-                    className="w-full rounded-xl border border-[#B4F224]/35 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-volt/35 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                   />
                 </div>
               </div>
@@ -2190,14 +2190,14 @@ export function MemberDashboardClient() {
                   onChange={(e) =>
                     setProfileForm((p) => ({ ...p, whatsappNumber: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="rounded-full bg-[#B4F224] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 disabled:opacity-60"
+                className="rounded-full bg-volt px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 disabled:opacity-60"
               >
                 {savingProfile ? "Saving..." : "Save Profile Changes"}
               </button>
@@ -2286,7 +2286,7 @@ export function MemberDashboardClient() {
                 <button
                   type="submit"
                   disabled={bookingTrial}
-                  className="rounded-full bg-[#B4F224] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                  className="rounded-full bg-volt px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                 >
                   {bookingTrial ? "Booking..." : "Book Guest Trial"}
                 </button>
@@ -2313,7 +2313,7 @@ export function MemberDashboardClient() {
                             {tr.preferredDate} • {tr.preferredBatch}
                           </p>
                         </div>
-                        <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B4F224] uppercase">
+                        <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[11px] font-bold text-volt uppercase">
                           {tr.status}
                         </span>
                       </div>

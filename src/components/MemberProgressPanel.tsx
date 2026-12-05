@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useAccentColor } from "@/lib/use-accent";
 import {
   Barbell,
   CalendarBlank,
@@ -135,7 +136,7 @@ export function MemberProgressPanel({
       {/* Header + CSV Export */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+          <span className="text-xs font-bold uppercase tracking-widest text-volt">
             Performance Analytics
           </span>
           <h2 className="font-display text-2xl font-extrabold">
@@ -145,7 +146,7 @@ export function MemberProgressPanel({
         <button
           type="button"
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 rounded-full border border-[#B4F224]/40 bg-[#16161B] px-4 py-2 text-xs font-bold text-[#B4F224] hover:bg-[#B4F224] hover:text-[#0E0E11] transition"
+          className="inline-flex items-center gap-2 rounded-full border border-volt/40 bg-[#16161B] px-4 py-2 text-xs font-bold text-volt hover:bg-volt hover:text-[#0E0E11] transition"
         >
           <DownloadSimple size={15} weight="bold" />
           Export CSV
@@ -156,7 +157,7 @@ export function MemberProgressPanel({
         <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5">
           <div className="flex items-center justify-between text-[#9B9BA4]">
             <span className="text-xs">Workouts (Week / Month)</span>
-            <CalendarBlank size={16} className="text-[#B4F224]" />
+            <CalendarBlank size={16} className="text-volt" />
           </div>
           <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-black text-[#FFFFFF]">
             {progress.stats.workoutsThisWeek}{" "}
@@ -166,12 +167,12 @@ export function MemberProgressPanel({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#B4F224]/35 bg-[#16161B] p-5">
+        <div className="rounded-2xl border border-volt/35 bg-[#16161B] p-5">
           <div className="flex items-center justify-between text-[#9B9BA4]">
             <span className="text-xs">Current Week Streak</span>
-            <Fire size={16} weight="fill" className="text-[#B4F224]" />
+            <Fire size={16} weight="fill" className="text-volt" />
           </div>
-          <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-black text-[#B4F224]">
+          <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-black text-volt">
             {progress.stats.weekStreak}{" "}
             <span className="text-sm font-bold text-[#FFFFFF]">
               {progress.stats.weekStreak === 1 ? "week" : "weeks"}
@@ -182,7 +183,7 @@ export function MemberProgressPanel({
         <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5">
           <div className="flex items-center justify-between text-[#9B9BA4]">
             <span className="text-xs">Total Volume Lifted</span>
-            <Barbell size={16} className="text-[#B4F224]" />
+            <Barbell size={16} className="text-volt" />
           </div>
           <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-black text-[#FFFFFF]">
             {progress.stats.totalVolumeKg.toLocaleString("en-IN")}{" "}
@@ -193,9 +194,9 @@ export function MemberProgressPanel({
         <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5">
           <div className="flex items-center justify-between text-[#9B9BA4]">
             <span className="text-xs">Body Weight Change</span>
-            <Scales size={16} className="text-[#B4F224]" />
+            <Scales size={16} className="text-volt" />
           </div>
-          <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-black text-[#B4F224]">
+          <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-black text-volt">
             {progress.stats.weightChangeKg > 0 ? "+" : ""}
             {progress.stats.weightChangeKg} kg
           </p>
@@ -222,7 +223,7 @@ export function MemberProgressPanel({
             <button
               type="button"
               onClick={onGoToProfile}
-              className="rounded-full border border-[#B4F224]/40 px-3.5 py-1.5 text-xs font-bold text-[#B4F224]"
+              className="rounded-full border border-volt/40 px-3.5 py-1.5 text-xs font-bold text-volt"
             >
               Update Weight
             </button>
@@ -267,7 +268,7 @@ export function MemberProgressPanel({
                     {mc.bodyPart}
                   </span>
                   {mc.trainedThisWeek ? (
-                    <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 font-bold text-[#B4F224]">
+                    <span className="rounded-full bg-volt/15 px-2.5 py-0.5 font-bold text-volt">
                       Trained
                     </span>
                   ) : mc.daysSinceTrained !== null ? (
@@ -283,10 +284,10 @@ export function MemberProgressPanel({
           </div>
 
           {neglectedMuscles.length > 0 && (
-            <div className="rounded-2xl border border-[#B4F224]/35 bg-[#0E0E11] p-4 flex items-start gap-3">
-              <Warning size={18} weight="fill" className="text-[#B4F224] shrink-0 mt-0.5" />
+            <div className="rounded-2xl border border-volt/35 bg-[#0E0E11] p-4 flex items-start gap-3">
+              <Warning size={18} weight="fill" className="text-volt shrink-0 mt-0.5" />
               <div className="text-xs">
-                <p className="font-bold text-[#B4F224]">
+                <p className="font-bold text-volt">
                   Gentle Recovery &amp; Balance Note (7+ Days Untrained)
                 </p>
                 <p className="text-[#9B9BA4] mt-1 capitalize">
@@ -307,7 +308,7 @@ export function MemberProgressPanel({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <TrendUp size={18} className="text-[#B4F224]" weight="bold" />
+              <TrendUp size={18} className="text-volt" weight="bold" />
               <h3 className="font-display text-xl font-extrabold">
                 Estimated 1RM Strength Progression
               </h3>
@@ -335,7 +336,7 @@ export function MemberProgressPanel({
                     onClick={() => setSelectedLiftCode(lift.exerciseCode)}
                     className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                       active
-                        ? "bg-[#B4F224] text-[#0E0E11]"
+                        ? "bg-volt text-[#0E0E11]"
                         : "bg-[#0E0E11] border border-[#9B9BA4]/20 text-[#9B9BA4] hover:text-[#FFFFFF]"
                     }`}
                   >
@@ -352,13 +353,13 @@ export function MemberProgressPanel({
                     <p className="text-xs uppercase text-[#9B9BA4]">
                       {activeLift.exerciseName}
                     </p>
-                    <p className="font-mono-num text-3xl font-black text-[#B4F224]">
+                    <p className="font-mono-num text-3xl font-black text-volt">
                       {activeLift.points[activeLift.points.length - 1].estimated1RM} kg{" "}
                       <span className="text-xs font-normal text-[#9B9BA4]">
                         est. 1RM
                       </span>
                       {progress.stats.latestWeightKg ? (
-                        <span className="ml-2 rounded-full bg-[#16161B] border border-[#B4F224]/30 px-2.5 py-0.5 text-xs font-bold text-[#FFFFFF]">
+                        <span className="ml-2 rounded-full bg-[#16161B] border border-volt/30 px-2.5 py-0.5 text-xs font-bold text-[#FFFFFF]">
                           {(
                             activeLift.points[activeLift.points.length - 1].estimated1RM /
                             progress.stats.latestWeightKg
@@ -370,7 +371,7 @@ export function MemberProgressPanel({
                   </div>
                   <div className="text-right text-xs text-[#9B9BA4]">
                     <p className="inline-flex items-center gap-1 text-[#FFFFFF] font-bold">
-                      <Trophy size={14} weight="fill" className="text-[#B4F224]" />
+                      <Trophy size={14} weight="fill" className="text-volt" />
                       Best Set:{" "}
                       {progress.bestRecords[activeLift.exerciseCode]?.maxWeight ?? "—"} kg
                     </p>
@@ -401,8 +402,8 @@ export function MemberProgressPanel({
           <div className="flex items-center gap-1.5 text-[10px] text-[#9B9BA4]">
             <span>Rest</span>
             <span className="h-3 w-3 rounded-[3px] bg-[#0E0E11] border border-[#9B9BA4]/20" />
-            <span className="h-3 w-3 rounded-[3px] bg-[#B4F224]/45" />
-            <span className="h-3 w-3 rounded-[3px] bg-[#B4F224]" />
+            <span className="h-3 w-3 rounded-[3px] bg-volt/45" />
+            <span className="h-3 w-3 rounded-[3px] bg-volt" />
             <span>Heavy</span>
           </div>
         </div>
@@ -419,8 +420,8 @@ export function MemberProgressPanel({
                     day.workouts === 0
                       ? "bg-[#0E0E11] border border-[#9B9BA4]/15"
                       : day.volumeKg > 3500
-                        ? "bg-[#B4F224]"
-                        : "bg-[#B4F224]/55";
+                        ? "bg-volt"
+                        : "bg-volt/55";
                   return (
                     <div
                       key={day.dateKey}
@@ -445,6 +446,7 @@ function WeightGoalSvgChart({
   history: Array<{ weightKg: number; recordedAt: string }>;
   goalKg: number | null;
 }) {
+  const accent = useAccentColor();
   const width = 420;
   const height = 150;
   const pad = 20;
@@ -491,7 +493,7 @@ function WeightGoalSvgChart({
         )}
         <polyline
           fill="none"
-          stroke="#B4F224"
+          stroke={accent}
           strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -504,7 +506,7 @@ function WeightGoalSvgChart({
             cy={toY(pt.weightKg)}
             r="4"
             fill="#0E0E11"
-            stroke="#B4F224"
+            stroke={accent}
             strokeWidth="2.2"
           />
         ))}
@@ -513,7 +515,7 @@ function WeightGoalSvgChart({
         <span>
           Start: {history[0].weightKg} kg ({formatDateIN(history[0].recordedAt)})
         </span>
-        <span className="text-[#B4F224] font-bold">
+        <span className="text-volt font-bold">
           Latest: {history[history.length - 1].weightKg} kg
         </span>
       </div>
@@ -526,6 +528,7 @@ function OneRmSvgLineChart({
 }: {
   points: Array<{ dateKey: string; estimated1RM: number; topWeight: number; reps: number }>;
 }) {
+  const accent = useAccentColor();
   const width = 520;
   const height = 140;
   const pad = 22;
@@ -552,7 +555,7 @@ function OneRmSvgLineChart({
         {points.length > 1 && (
           <polyline
             fill="none"
-            stroke="#B4F224"
+            stroke={accent}
             strokeWidth="2.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -566,7 +569,7 @@ function OneRmSvgLineChart({
               cy={toY(pt.estimated1RM)}
               r="4.5"
               fill="#0E0E11"
-              stroke="#B4F224"
+              stroke={accent}
               strokeWidth="2.4"
             />
             <text

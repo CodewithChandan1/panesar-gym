@@ -46,7 +46,7 @@ function SignupFormContent() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none focus:ring-2 focus:ring-[#B4F224]/25 transition";
+    "w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none focus:ring-2 focus:ring-volt/25 transition";
 
   return (
     <AuthSplitShell
@@ -63,7 +63,7 @@ function SignupFormContent() {
           Already a member?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#B4F224] hover:underline underline-offset-4"
+            className="font-semibold text-volt hover:underline underline-offset-4"
           >
             Sign in
           </Link>
@@ -134,7 +134,7 @@ function SignupFormContent() {
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9B9BA4] hover:text-[#B4F224] p-1"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9B9BA4] hover:text-volt p-1"
               >
                 {showPassword ? <EyeSlash size={16} /> : <Eye size={16} />}
               </button>
@@ -176,7 +176,7 @@ function SignupFormContent() {
         </div>
 
         {error && (
-          <p className="rounded-xl border border-[#B4F224]/35 bg-[#16161B] px-3.5 py-2.5 text-xs font-medium text-[#B4F224]">
+          <p className="rounded-xl border border-volt/35 bg-[#16161B] px-3.5 py-2.5 text-xs font-medium text-volt">
             {error}
           </p>
         )}
@@ -184,7 +184,7 @@ function SignupFormContent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-[#B4F224] py-3.5 text-sm font-extrabold text-[#0E0E11] hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#B4F224]/50 active:scale-[0.99] transition disabled:opacity-60"
+          className="w-full rounded-xl bg-volt py-3.5 text-sm font-extrabold text-[#0E0E11] hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-volt/50 active:scale-[0.99] transition disabled:opacity-60"
         >
           {loading ? "Creating Account..." : "Create Account"}
         </button>
@@ -198,19 +198,19 @@ function SignupFormContent() {
 
       <a
         href="/api/auth/google"
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#9B9BA4]/30 bg-[#16161B] py-3 text-sm font-semibold text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224] transition"
+        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#9B9BA4]/30 bg-[#16161B] py-3 text-sm font-semibold text-[#FFFFFF] hover:border-volt hover:text-volt transition"
       >
-        <GoogleLogo size={18} weight="bold" className="text-[#B4F224]" />
+        <GoogleLogo size={18} weight="bold" className="text-volt" />
         Continue with Google
       </a>
 
       <p className="text-center text-[11px] text-[#9B9BA4]">
         By creating an account you agree to our{" "}
-        <Link href="/terms" className="underline text-[#FFFFFF] hover:text-[#B4F224]">
+        <Link href="/terms" className="underline text-[#FFFFFF] hover:text-volt">
           Terms
         </Link>{" "}
         and{" "}
-        <Link href="/privacy" className="underline text-[#FFFFFF] hover:text-[#B4F224]">
+        <Link href="/privacy" className="underline text-[#FFFFFF] hover:text-volt">
           Privacy Policy
         </Link>
         .

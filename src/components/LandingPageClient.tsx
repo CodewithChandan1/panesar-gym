@@ -109,6 +109,27 @@ const FAQS = [
   },
 ];
 
+const HERO_SLIDES = [
+  {
+    src: "/images/generated/hero-athlete.jpg",
+    alt: "Athlete clapping chalk dust inside Panesar Gym",
+    focus: "object-[70%_20%] sm:object-[64%_center]",
+    label: "Strength & Grit",
+  },
+  {
+    src: "/images/generated/hero-ropes.jpg",
+    alt: "Conditioning athlete training with battle ropes at Panesar Gym",
+    focus: "object-[68%_25%] sm:object-[62%_center]",
+    label: "Conditioning",
+  },
+  {
+    src: "/images/generated/hero-barbell.jpg",
+    alt: "Heavy Olympic barbell deadlift setup at Panesar Gym",
+    focus: "object-[72%_20%] sm:object-[64%_center]",
+    label: "Powerlifting",
+  },
+] as const;
+
 export function LandingPageClient({
   plans,
   media,
@@ -121,6 +142,7 @@ export function LandingPageClient({
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Free Trial Form State
@@ -215,6 +237,16 @@ export function LandingPageClient({
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      setActiveHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   async function submitFreeTrial(e: React.FormEvent) {
     e.preventDefault();
     setTrialSubmitting(true);
@@ -302,7 +334,7 @@ export function LandingPageClient({
       >
         <div
           aria-label="Gym location and daily hours"
-          className="border-b border-[#B4F224]/20 bg-[#0E0E11] py-1.5 overflow-hidden"
+          className="border-b border-volt/20 bg-[#0E0E11] py-1.5 overflow-hidden"
         >
           <div className="animate-marquee items-center">
             {[0, 1, 2, 3, 4, 5].map((idx) => (
@@ -311,7 +343,7 @@ export function LandingPageClient({
                 aria-hidden={idx > 0}
                 className="inline-flex items-center gap-2.5 pr-10 whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-[#FFFFFF]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#B4F224] shrink-0" />
+                <span className="h-1.5 w-1.5 rounded-full bg-volt shrink-0" />
                 <span>
                   {GYM_INFO.shortAddress} • {GYM_INFO.timingsSummary}
                 </span>
@@ -341,7 +373,7 @@ export function LandingPageClient({
               <a
                 key={href}
                 href={href}
-                className="hover:text-[#B4F224] transition-colors"
+                className="hover:text-volt transition-colors"
               >
                 {label}
               </a>
@@ -352,27 +384,27 @@ export function LandingPageClient({
             {session ? (
               <Link
                 href={dashboardHref}
-                className="rounded-full border border-[#B4F224]/50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#B4F224] hover:bg-[#B4F224] hover:text-[#0E0E11] transition"
+                className="rounded-full border border-volt/50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-volt hover:bg-volt hover:text-[#0E0E11] transition"
               >
                 {session.role === "owner" ? "Owner Panel" : "Dashboard"}
               </Link>
             ) : (
               <Link
                 href="/login"
-                className="rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:text-[#B4F224] transition"
+                className="rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:text-volt transition"
               >
                 Login
               </Link>
             )}
             <a
               href="#free-trial"
-              className="rounded-full border border-[#9B9BA4]/35 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224] transition"
+              className="rounded-full border border-[#9B9BA4]/35 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:border-volt hover:text-volt transition"
             >
               Book Free Trial
             </a>
             <Link
               href="/signup"
-              className="rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 active:scale-[0.98] transition"
+              className="rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 active:scale-[0.98] transition"
             >
               Join Now
             </Link>
@@ -412,7 +444,7 @@ export function LandingPageClient({
                     key={href}
                     href={href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl bg-[#0E0E11] px-3 py-2.5 text-[#FFFFFF] hover:text-[#B4F224]"
+                    className="rounded-xl bg-[#0E0E11] px-3 py-2.5 text-[#FFFFFF] hover:text-volt"
                   >
                     {label}
                   </a>
@@ -429,14 +461,14 @@ export function LandingPageClient({
                 <a
                   href="#free-trial"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full rounded-full border border-[#B4F224] py-3 text-center text-sm font-bold text-[#B4F224]"
+                  className="w-full rounded-full border border-volt py-3 text-center text-sm font-bold text-volt"
                 >
                   Book Free Trial
                 </a>
                 <Link
                   href="/signup"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full rounded-full bg-[#B4F224] py-3 text-center text-sm font-extrabold text-[#0E0E11]"
+                  className="w-full rounded-full bg-volt py-3 text-center text-sm font-extrabold text-[#0E0E11]"
                 >
                   Join Now
                 </Link>
@@ -446,54 +478,93 @@ export function LandingPageClient({
         </AnimatePresence>
       </header>
 
-      {/* 2. HERO SECTION (min-h-[100dvh] with looping background motion + scroll parallax) */}
+      {/* 2. HERO SECTION (Editorial reference layout with theme-adaptive lighting & right metric rail) */}
       <section
         id="home"
         ref={heroRef}
-        className="relative min-h-[100dvh] flex items-center pt-32 sm:pt-36 pb-16 overflow-hidden"
+        className="relative min-h-[100dvh] flex items-center pt-32 sm:pt-36 pb-14 lg:pb-16 overflow-hidden bg-[#0E0E11]"
       >
+        {/* Background rotating theme-neutral gym slides + dynamic accent-volt backlight */}
         <motion.div
           style={{ scale: heroMediaScale, y: heroMediaY }}
           className="absolute inset-0 z-0 pointer-events-none"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={media.heroImage}
-            className="h-full w-full object-cover opacity-55"
-          >
-            <source src={media.heroVideo} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0E11] via-[#0E0E11]/82 to-[#0E0E11]/45" />
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={HERO_SLIDES[activeHeroSlide].src}
+              src={HERO_SLIDES[activeHeroSlide].src}
+              alt={HERO_SLIDES[activeHeroSlide].alt}
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 0.92, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.9, ease: "easeInOut" }}
+              className={`absolute inset-0 h-full w-full object-cover ${HERO_SLIDES[activeHeroSlide].focus}`}
+            />
+          </AnimatePresence>
+          {/* Dynamic theme-colored radial spotlight reacting to Owner → Theme */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 68% 44%, color-mix(in oklab, var(--accent-volt) 18%, transparent), transparent 55%), radial-gradient(circle at 86% 54%, color-mix(in oklab, var(--accent-volt) 22%, transparent), transparent 44%)",
+            }}
+          />
+          {/* Editorial dark gradient scrim preserving crisp text contrast on left while letting gym lights shine behind right glass */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0E11] via-[#0E0E11]/70 lg:via-[#0E0E11]/45 to-[#0E0E11]/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E11] via-transparent to-[#0E0E11]/60" />
         </motion.div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+          {/* Left Editorial Typography & Action Column */}
           <div className="lg:col-span-8 space-y-6">
-            <motion.h1
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-volt"
+            >
+              <span className="h-1.5 w-6 rounded-full bg-volt" />
+              More Than A Gym • Panesar Unisex
+            </motion.div>
+
+            <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08 }}
-              className="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[0.98]"
+              className="space-y-3"
             >
-              Train Hard.
-              <span className="block text-[#B4F224] mt-1">Stay Consistent.</span>
-            </motion.h1>
+              <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-black uppercase tracking-tight leading-[0.92] text-[#FFFFFF]">
+                Built Different.
+                <span className="block text-volt mt-1">Train Consistent.</span>
+              </h1>
+              {/* Expressive accent brush stroke matching the editorial mockup */}
+              <svg
+                viewBox="0 0 320 14"
+                fill="none"
+                aria-hidden="true"
+                className="w-56 sm:w-72 h-3.5 text-volt opacity-90"
+              >
+                <path
+                  d="M2 10.5C74 4.2 198 2.4 318 6.8"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.16 }}
-              className="max-w-xl text-base sm:text-lg text-[#9B9BA4] leading-relaxed"
+              className="max-w-lg text-sm sm:text-base text-[#9B9BA4] leading-relaxed border-l-2 border-volt/70 pl-4"
             >
               Experience Jalandhar&apos;s top-rated{" "}
               <strong className="text-[#FFFFFF]">unisex gym near GNDU RC &amp; Ladhewali Road</strong>.
               Built for <strong className="text-[#FFFFFF]">strength training</strong>,{" "}
               <strong className="text-[#FFFFFF]">fat loss &amp; muscle building</strong> with custom
-              workout splits, downloadable diet plans, and direct hands-on floor guidance from Coach{" "}
-              <span className="text-[#B4F224] font-semibold">Avtar Singh</span>.
+              workout splits, downloadable diet plans, and direct floor guidance from Coach{" "}
+              <span className="text-volt font-semibold">Avtar Singh</span>.
             </motion.p>
 
             <motion.div
@@ -504,70 +575,102 @@ export function LandingPageClient({
             >
               <Link
                 href="/signup"
-                className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-7 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 active:scale-[0.98] transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-volt px-7 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] shadow-[0_12px_32px_-8px_color-mix(in_oklab,var(--accent-volt)_55%,transparent)] hover:brightness-105 active:scale-[0.98] transition"
               >
-                Join Now <ArrowRight size={18} weight="bold" />
+                Start Training <ArrowRight size={17} weight="bold" />
               </Link>
               <a
                 href="#free-trial"
-                className="inline-flex items-center gap-2 rounded-full border border-[#B4F224] bg-[#0E0E11]/70 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#B4F224] hover:bg-[#B4F224] hover:text-[#0E0E11] transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/25 bg-[#16161B]/80 backdrop-blur-md px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FFFFFF] hover:border-volt hover:text-volt transition"
               >
-                Book Free Trial
+                Book 1-Day Trial
               </a>
               <a
                 href="#plans"
-                className="inline-flex items-center gap-2 rounded-full border border-[#9B9BA4]/35 bg-[#16161B]/80 px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[#FFFFFF] hover:border-[#FFFFFF] transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11]/70 px-5 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#9B9BA4] hover:border-volt hover:text-[#FFFFFF] transition"
               >
                 View Plans
               </a>
             </motion.div>
+
+            {/* Hero Slide Switcher */}
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeHeroSlide;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveHeroSlide(idx)}
+                    aria-label={`Show ${slide.label} hero visual`}
+                    className="group flex items-center gap-2 text-left"
+                  >
+                    <span
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        isActive ? "w-8 bg-volt" : "w-4 bg-[#9B9BA4]/35 group-hover:bg-[#FFFFFF]/60"
+                      }`}
+                    />
+                    <span
+                      className={`font-mono-num text-[11px] uppercase tracking-wider transition-colors ${
+                        isActive ? "text-volt font-bold" : "text-[#9B9BA4] group-hover:text-[#FFFFFF]"
+                      }`}
+                    >
+                      0{idx + 1} {slide.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Hero Quick Stats */}
+          {/* Right Bottom Frosted-Glass Quick-Explore Cards (keeps center athlete unobstructed) */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3"
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.28 }}
+            className="lg:col-span-4 flex flex-col gap-2.5 lg:items-end"
           >
-            <div className="rounded-2xl border border-[#B4F224]/35 bg-[#16161B]/90 p-4 sm:p-5 backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-[#B4F224]">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} size={15} weight="fill" />
-                ))}
-              </div>
-              <p className="mt-2 font-mono-num text-2xl sm:text-3xl font-extrabold text-[#FFFFFF]">
-                4.8 <span className="text-sm font-normal text-[#9B9BA4]">/ 5.0</span>
-              </p>
-              <p className="text-xs text-[#9B9BA4]">Rated on Google &amp; Justdial</p>
-            </div>
-
-            <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B]/85 p-4 sm:p-5 backdrop-blur-md">
-              <p className="font-mono-num text-2xl sm:text-3xl font-extrabold text-[#B4F224]">
-                {SITE_STATS.membersCount}+
-              </p>
-              <p className="text-xs text-[#9B9BA4] mt-1">Active Unisex Members</p>
-            </div>
-
-            <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B]/85 p-4 sm:p-5 backdrop-blur-md">
-              <p className="font-mono-num text-2xl sm:text-3xl font-extrabold text-[#FFFFFF]">
-                {SITE_STATS.trainerTitle}
-              </p>
-              <p className="text-xs text-[#9B9BA4] mt-1">
-                Coach Avtar Singh • Personal Attention
-              </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 w-full lg:max-w-[300px] gap-2.5">
+              <a
+                href="#plans"
+                className="group flex items-center justify-between rounded-2xl border border-[#FFFFFF]/25 bg-gradient-to-br from-[#FFFFFF]/[0.13] via-[#FFFFFF]/[0.05] to-[#FFFFFF]/[0.02] px-4 py-3 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_14px_32px_rgba(0,0,0,0.35)] hover:from-[#FFFFFF]/[0.18] hover:border-volt/75 transition"
+              >
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-volt">
+                    Membership Plans
+                  </p>
+                  <p className="text-xs font-semibold text-[#FFFFFF]">
+                    Starting ₹1,200/mo + Student Offer
+                  </p>
+                </div>
+                <ArrowRight size={16} className="text-[#FFFFFF]/65 group-hover:text-volt group-hover:translate-x-0.5 transition" />
+              </a>
+              <a
+                href="#trainers"
+                className="group flex items-center justify-between rounded-2xl border border-[#FFFFFF]/25 bg-gradient-to-br from-[#FFFFFF]/[0.13] via-[#FFFFFF]/[0.05] to-[#FFFFFF]/[0.02] px-4 py-3 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_14px_32px_rgba(0,0,0,0.35)] hover:from-[#FFFFFF]/[0.18] hover:border-volt/75 transition"
+              >
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-volt">
+                    Floor Guidance
+                  </p>
+                  <p className="text-xs font-semibold text-[#FFFFFF]">
+                    Workout Splits &amp; Diet PDFs
+                  </p>
+                </div>
+                <ArrowRight size={16} className="text-[#FFFFFF]/65 group-hover:text-volt group-hover:translate-x-0.5 transition" />
+              </a>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* 3. MARQUEE STRIP */}
-      <div className="border-y border-[#B4F224]/25 bg-[#0E0E11] py-3.5 overflow-hidden">
+      <div className="border-y border-volt/25 bg-[#0E0E11] py-3.5 overflow-hidden">
         <div className="animate-marquee">
           {[0, 1].map((dup) => (
             <div
               key={dup}
-              className="flex items-center gap-8 px-4 font-display text-sm sm:text-base font-black uppercase tracking-[0.22em] text-[#B4F224]"
+              className="flex items-center gap-8 px-4 font-display text-sm sm:text-base font-black uppercase tracking-[0.22em] text-volt"
             >
               <span>NO PAIN NO GAIN</span>
               <span className="text-[#9B9BA4]">•</span>
@@ -598,7 +701,7 @@ export function LandingPageClient({
                 sag={24}
                 swing={1}
                 autoplay={4200}
-                string="#B4F224"
+                string="var(--accent-volt)"
                 background="#16161B"
                 ink="#FFFFFF"
                 showCaption={false}
@@ -609,7 +712,7 @@ export function LandingPageClient({
           </RevealBlock>
 
           <RevealBlock className="lg:col-span-6 flex flex-col justify-between space-y-6" delay={0.1}>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
               About Panesar Gym
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
@@ -626,7 +729,7 @@ export function LandingPageClient({
 
             <div className="grid grid-cols-3 gap-4 pt-2">
               <div className="rounded-2xl border border-[#9B9BA4]/15 bg-[#16161B] p-4">
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#B4F224]">
+                <p className="text-2xl sm:text-3xl font-extrabold text-volt">
                   <AnimatedCounter target={SITE_STATS.membersCount} suffix="+" />
                 </p>
                 <p className="text-xs text-[#9B9BA4] mt-1">Members Trained</p>
@@ -637,8 +740,8 @@ export function LandingPageClient({
                 </p>
                 <p className="text-xs text-[#9B9BA4] mt-1">Years Experience</p>
               </div>
-              <div className="rounded-2xl border border-[#B4F224]/35 bg-[#16161B] p-4">
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#B4F224]">
+              <div className="rounded-2xl border border-volt/35 bg-[#16161B] p-4">
+                <p className="text-2xl sm:text-3xl font-extrabold text-volt">
                   <AnimatedCounter target={4.8} decimals={1} suffix="★" />
                 </p>
                 <p className="text-xs text-[#9B9BA4] mt-1">Google &amp; Justdial</p>
@@ -653,7 +756,7 @@ export function LandingPageClient({
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
                 Why Panesar Gym
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -671,8 +774,8 @@ export function LandingPageClient({
               const Icon = feat.icon;
               return (
                 <RevealBlock key={feat.title} delay={idx * 0.06}>
-                  <div className="group h-full rounded-2xl border border-[#9B9BA4]/15 bg-[#16161B] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#B4F224]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E0E11] border border-[#9B9BA4]/20 text-[#B4F224] group-hover:bg-[#B4F224] group-hover:text-[#0E0E11] transition-colors">
+                  <div className="group h-full rounded-2xl border border-[#9B9BA4]/15 bg-[#16161B] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-volt">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E0E11] border border-[#9B9BA4]/20 text-volt group-hover:bg-volt group-hover:text-[#0E0E11] transition-colors">
                       <Icon size={24} weight="bold" />
                     </div>
                     <h3 className="mt-5 font-display text-xl font-bold text-[#FFFFFF]">
@@ -692,7 +795,7 @@ export function LandingPageClient({
       {/* 6. PLANS & PRICING */}
       <section id="plans" className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
         <RevealBlock className="max-w-2xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
             Membership Plans
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -711,21 +814,21 @@ export function LandingPageClient({
                 <div
                   className={`relative h-full flex flex-col justify-between rounded-3xl p-7 sm:p-8 transition-all ${
                     highlight
-                      ? "bg-[#B4F224] text-[#0E0E11] shadow-[0_24px_60px_-15px_rgba(180,242,36,0.22)]"
-                      : "border border-[#9B9BA4]/20 bg-[#16161B] text-[#FFFFFF] hover:border-[#B4F224]/60"
+                      ? "bg-volt text-[#0E0E11] shadow-[0_24px_60px_-15px_color-mix(in_oklab,var(--accent-volt)_22%,transparent)]"
+                      : "border border-[#9B9BA4]/20 bg-[#16161B] text-[#FFFFFF] hover:border-volt/60"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-xs font-bold uppercase tracking-widest ${
-                          highlight ? "text-[#0E0E11]/80" : "text-[#B4F224]"
+                          highlight ? "text-[#0E0E11]/80" : "text-volt"
                         }`}
                       >
                         {plan.durationDays} Days Access
                       </span>
                       {highlight && (
-                        <span className="rounded-full bg-[#0E0E11] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#B4F224]">
+                        <span className="rounded-full bg-[#0E0E11] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-volt">
                           Most Popular
                         </span>
                       )}
@@ -745,7 +848,7 @@ export function LandingPageClient({
                     <div className="mt-6 flex items-baseline gap-2">
                       <span
                         className={`font-mono-num text-4xl sm:text-5xl font-black ${
-                          highlight ? "text-[#0E0E11]" : "text-[#B4F224]"
+                          highlight ? "text-[#0E0E11]" : "text-volt"
                         }`}
                       >
                         {formatCurrencyINR(plan.priceInr)}
@@ -766,7 +869,7 @@ export function LandingPageClient({
                             size={18}
                             weight="fill"
                             className={`shrink-0 mt-0.5 ${
-                              highlight ? "text-[#0E0E11]" : "text-[#B4F224]"
+                              highlight ? "text-[#0E0E11]" : "text-volt"
                             }`}
                           />
                           <span>{feat}</span>
@@ -780,8 +883,8 @@ export function LandingPageClient({
                       href="/signup"
                       className={`block w-full rounded-full py-3.5 text-center text-sm font-extrabold uppercase tracking-wider transition active:scale-[0.98] ${
                         highlight
-                          ? "bg-[#0E0E11] text-[#B4F224] hover:opacity-90"
-                          : "bg-[#B4F224] text-[#0E0E11] hover:brightness-105"
+                          ? "bg-[#0E0E11] text-volt hover:opacity-90"
+                          : "bg-volt text-[#0E0E11] hover:brightness-105"
                       }`}
                     >
                       Join {plan.name}
@@ -791,7 +894,7 @@ export function LandingPageClient({
                       className={`block text-center text-xs font-semibold underline underline-offset-4 ${
                         highlight
                           ? "text-[#0E0E11]/85 hover:text-[#0E0E11]"
-                          : "text-[#9B9BA4] hover:text-[#B4F224]"
+                          : "text-[#9B9BA4] hover:text-volt"
                       }`}
                     >
                       or start with a 1-Day Free Trial
@@ -804,12 +907,12 @@ export function LandingPageClient({
         </div>
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RevealBlock className="rounded-2xl border border-[#B4F224] bg-[#B4F224]/10 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <RevealBlock className="rounded-2xl border border-volt bg-volt/10 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <GraduationCap size={22} weight="bold" className="text-[#B4F224] shrink-0 mt-0.5" />
+              <GraduationCap size={22} weight="bold" className="text-volt shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-bold text-[#FFFFFF]">
-                  <span className="text-[#B4F224]">Student Special Offer:</span> Special offer available for students!
+                  <span className="text-volt">Student Special Offer:</span> Special offer available for students!
                 </p>
                 <p className="text-xs text-[#9B9BA4] mt-0.5">
                   Show your valid College / School ID (GNDU RC &amp; nearby) at reception for special student membership pricing.
@@ -823,15 +926,15 @@ export function LandingPageClient({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
             >
               <WhatsappLogo size={15} weight="fill" /> Claim Offer
             </a>
           </RevealBlock>
 
-          <RevealBlock className="rounded-2xl border border-[#B4F224]/30 bg-[#16161B] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <RevealBlock className="rounded-2xl border border-volt/30 bg-[#16161B] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm text-[#FFFFFF]">
-              <strong className="text-[#B4F224]">Personal Training:</strong> Personal training
+              <strong className="text-volt">Personal Training:</strong> Personal training
               available separately — price on discussion.
             </p>
             <a
@@ -841,7 +944,7 @@ export function LandingPageClient({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#B4F224] hover:underline shrink-0"
+              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-volt hover:underline shrink-0"
             >
               <WhatsappLogo size={16} weight="fill" /> Talk to Us →
             </a>
@@ -856,12 +959,12 @@ export function LandingPageClient({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <RevealBlock className="lg:col-span-5 space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#B4F224]/15 border border-[#B4F224]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-volt/15 border border-volt/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-volt">
               <CalendarCheck size={15} weight="bold" />
               1 Full Day Free
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
-              Book Your <span className="text-[#B4F224]">1-Day Free Trial</span> Workout
+              Book Your <span className="text-volt">1-Day Free Trial</span> Workout
             </h2>
             <p className="text-base text-[#9B9BA4] leading-relaxed">
               Experience 1 full day FREE trial workout at Panesar Gym, meet Head Coach Avtar Singh,
@@ -870,11 +973,11 @@ export function LandingPageClient({
             </p>
             <div className="space-y-2 pt-2 text-sm text-[#9B9BA4]">
               <p className="flex items-center gap-2">
-                <CheckCircle size={17} weight="fill" className="text-[#B4F224]" />
+                <CheckCircle size={17} weight="fill" className="text-volt" />
                 Morning (5:30 AM – 11:00 AM) or Evening (4:00 PM – 10:00 PM)
               </p>
               <p className="flex items-center gap-2">
-                <CheckCircle size={17} weight="fill" className="text-[#B4F224]" />
+                <CheckCircle size={17} weight="fill" className="text-volt" />
                 Complimentary goal assessment &amp; guided floor tour
               </p>
             </div>
@@ -898,7 +1001,7 @@ export function LandingPageClient({
                     onChange={(e) =>
                       setTrialForm((p) => ({ ...p, name: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none"
                   />
                 </div>
                 <div>
@@ -913,7 +1016,7 @@ export function LandingPageClient({
                     onChange={(e) =>
                       setTrialForm((p) => ({ ...p, whatsappNumber: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none"
                   />
                 </div>
               </div>
@@ -930,7 +1033,7 @@ export function LandingPageClient({
                     onChange={(e) =>
                       setTrialForm((p) => ({ ...p, preferredDate: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-3 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                   />
                 </div>
                 <div>
@@ -974,7 +1077,7 @@ export function LandingPageClient({
               <button
                 type="submit"
                 disabled={trialSubmitting}
-                className="w-full rounded-full bg-[#B4F224] py-4 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 active:scale-[0.99] transition disabled:opacity-60"
+                className="w-full rounded-full bg-volt py-4 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 active:scale-[0.99] transition disabled:opacity-60"
               >
                 {trialSubmitting ? "Booking Your Slot..." : "Confirm Free Trial Pass"}
               </button>
@@ -983,7 +1086,7 @@ export function LandingPageClient({
                 <div
                   className={`rounded-2xl border p-4 text-sm ${
                     trialResult.ok
-                      ? "border-[#B4F224]/40 bg-[#16161B] text-[#FFFFFF]"
+                      ? "border-volt/40 bg-[#16161B] text-[#FFFFFF]"
                       : "border-[#9B9BA4]/30 bg-[#16161B] text-[#9B9BA4]"
                   }`}
                 >
@@ -993,7 +1096,7 @@ export function LandingPageClient({
                       href={trialResult.waMeLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
+                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-volt px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
                     >
                       <WhatsappLogo size={16} weight="fill" />
                       Get Instant Confirmation on WhatsApp
@@ -1010,7 +1113,7 @@ export function LandingPageClient({
       <section id="trainers" className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
         <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
               Meet Your Trainer
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -1024,7 +1127,7 @@ export function LandingPageClient({
         </RevealBlock>
 
         <RevealBlock>
-          <div className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] transition-all duration-300 hover:border-[#B4F224]">
+          <div className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] transition-all duration-300 hover:border-volt">
             <div className="lg:col-span-5 relative aspect-[3/4] lg:aspect-auto lg:min-h-[440px] overflow-hidden bg-[#0E0E11]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -1034,10 +1137,10 @@ export function LandingPageClient({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E11] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#16161B]/60" />
               <div className="absolute top-5 left-5 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shadow-[0_8px_24px_-8px_rgba(180,242,36,0.7)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--accent-volt)_70%,transparent)]">
                   <Trophy size={14} weight="fill" /> {media.trainer.title}
                 </span>
-                <span className="rounded-full bg-[#0E0E11]/90 border border-[#B4F224]/45 px-4 py-1.5 text-xs font-bold text-[#B4F224] backdrop-blur-sm">
+                <span className="rounded-full bg-[#0E0E11]/90 border border-volt/45 px-4 py-1.5 text-xs font-bold text-volt backdrop-blur-sm">
                   {media.trainer.experience}
                 </span>
               </div>
@@ -1047,7 +1150,7 @@ export function LandingPageClient({
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B4F224]">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-volt">
                       {media.trainer.role}
                     </span>
                     <h3 className="mt-2 font-display text-3xl sm:text-4xl font-black text-[#FFFFFF]">
@@ -1059,7 +1162,7 @@ export function LandingPageClient({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Avtar Singh — Panesar Gym Instagram"
-                    className="rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-3 text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224] transition"
+                    className="rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-3 text-[#FFFFFF] hover:border-volt hover:text-volt transition"
                   >
                     <InstagramLogo size={20} weight="bold" />
                   </a>
@@ -1077,9 +1180,9 @@ export function LandingPageClient({
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-2xl border border-[#9B9BA4]/15 bg-[#0E0E11] px-3 py-3.5 text-center transition-colors duration-300 hover:border-[#B4F224]/60"
+                      className="rounded-2xl border border-[#9B9BA4]/15 bg-[#0E0E11] px-3 py-3.5 text-center transition-colors duration-300 hover:border-volt/60"
                     >
-                      <p className="font-display text-sm sm:text-2xl font-black text-[#B4F224] leading-tight">
+                      <p className="font-display text-sm sm:text-2xl font-black text-volt leading-tight">
                         {item.value}
                       </p>
                       <p className="mt-1.5 text-[11px] sm:text-xs text-[#9B9BA4]">{item.label}</p>
@@ -1087,8 +1190,8 @@ export function LandingPageClient({
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-[#B4F224]/35 bg-[#0E0E11] p-5 space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                <div className="rounded-2xl border border-volt/35 bg-[#0E0E11] p-5 space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-volt">
                     Personal Training — Price on Request, Talk to Us
                   </p>
                   <p className="text-sm text-[#9B9BA4] leading-relaxed">
@@ -1105,14 +1208,14 @@ export function LandingPageClient({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                  className="inline-flex items-center gap-2 rounded-full bg-volt px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                 >
                   <WhatsappLogo size={16} weight="fill" />
                   Discuss Personal Training
                 </a>
                 <a
                   href="#free-trial"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#9B9BA4]/30 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#9B9BA4]/30 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:border-volt hover:text-volt"
                 >
                   Book 1-Day Free Trial
                 </a>
@@ -1134,19 +1237,19 @@ export function LandingPageClient({
         <RevealBlock className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-6 sm:p-10 lg:p-12">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#9B9BA4]/15 pb-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
                 Real Google Reviews
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold">
                 Rated 4.8 Stars Across Google &amp; Justdial
               </h2>
             </div>
-            <div className="flex items-center gap-4 rounded-2xl border border-[#B4F224]/30 bg-[#0E0E11] px-5 py-3.5">
-              <span className="font-mono-num text-3xl font-black text-[#B4F224]">
+            <div className="flex items-center gap-4 rounded-2xl border border-volt/30 bg-[#0E0E11] px-5 py-3.5">
+              <span className="font-mono-num text-3xl font-black text-volt">
                 4.8
               </span>
               <div>
-                <div className="flex items-center gap-1 text-[#B4F224]">
+                <div className="flex items-center gap-1 text-volt">
                   {[1, 2, 3, 4, 5].map((s) => (
                     <Star key={s} size={15} weight="fill" />
                   ))}
@@ -1169,7 +1272,7 @@ export function LandingPageClient({
                 transition={{ duration: 0.35 }}
                 className="space-y-5"
               >
-                <div className="flex items-center gap-1 text-[#B4F224]">
+                <div className="flex items-center gap-1 text-volt">
                   {[1, 2, 3, 4, 5].map((s) => (
                     <Star
                       key={s}
@@ -1187,10 +1290,10 @@ export function LandingPageClient({
                     <img
                       src={REVIEWS[activeTestimonial].photo}
                       alt={REVIEWS[activeTestimonial].name}
-                      className="h-11 w-11 rounded-full object-cover border-2 border-[#B4F224]"
+                      className="h-11 w-11 rounded-full object-cover border-2 border-volt"
                     />
                   ) : (
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B4F224] font-display text-sm font-black text-[#0E0E11]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-volt font-display text-sm font-black text-[#0E0E11]">
                       {REVIEWS[activeTestimonial].name
                         .split(" ")
                         .map((n) => n[0])
@@ -1202,7 +1305,7 @@ export function LandingPageClient({
                     <p className="font-bold text-[#FFFFFF]">
                       {REVIEWS[activeTestimonial].name}
                     </p>
-                    <p className="text-xs text-[#B4F224]">
+                    <p className="text-xs text-volt">
                       {REVIEWS[activeTestimonial].badge}
                     </p>
                   </div>
@@ -1220,7 +1323,7 @@ export function LandingPageClient({
                     onClick={() => setActiveTestimonial(idx)}
                     className={`h-2 rounded-full transition-all ${
                       idx === activeTestimonial
-                        ? "w-8 bg-[#B4F224]"
+                        ? "w-8 bg-volt"
                         : "w-2 bg-[#9B9BA4]/40 hover:bg-[#9B9BA4]"
                     }`}
                   />
@@ -1233,7 +1336,7 @@ export function LandingPageClient({
                   onClick={() =>
                     setActiveTestimonial((p) => (p - 1 + REVIEWS.length) % REVIEWS.length)
                   }
-                  className="rounded-full border border-[#9B9BA4]/25 p-2 text-[#FFFFFF] hover:border-[#B4F224]"
+                  className="rounded-full border border-[#9B9BA4]/25 p-2 text-[#FFFFFF] hover:border-volt"
                 >
                   <CaretLeft size={16} />
                 </button>
@@ -1241,7 +1344,7 @@ export function LandingPageClient({
                   type="button"
                   aria-label="Next review"
                   onClick={() => setActiveTestimonial((p) => (p + 1) % REVIEWS.length)}
-                  className="rounded-full border border-[#9B9BA4]/25 p-2 text-[#FFFFFF] hover:border-[#B4F224]"
+                  className="rounded-full border border-[#9B9BA4]/25 p-2 text-[#FFFFFF] hover:border-volt"
                 >
                   <CaretRight size={16} />
                 </button>
@@ -1266,9 +1369,9 @@ export function LandingPageClient({
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#9B9BA4]/15 bg-[#0E0E11] p-5 transition hover:border-[#B4F224]/50"
+                  className="rounded-2xl border border-[#9B9BA4]/15 bg-[#0E0E11] p-5 transition hover:border-volt/50"
                 >
-                  <div className="flex items-center gap-1 text-[#B4F224]">
+                  <div className="flex items-center gap-1 text-volt">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star key={s} size={14} weight="fill" />
                     ))}
@@ -1277,7 +1380,7 @@ export function LandingPageClient({
                   <p className="mt-1.5 text-sm leading-relaxed text-[#9B9BA4]">{item.desc}</p>
                 </div>
               ))}
-              <div className="md:col-span-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl border border-[#B4F224]/25 bg-[#0E0E11] px-5 py-4">
+              <div className="md:col-span-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl border border-volt/25 bg-[#0E0E11] px-5 py-4">
                 <p className="text-sm text-[#FFFFFF]">
                   Read what our members say in their own words.
                 </p>
@@ -1286,7 +1389,7 @@ export function LandingPageClient({
                     href={REVIEW_LINKS.google}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] transition hover:opacity-90"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] transition hover:opacity-90"
                   >
                     <Star size={14} weight="fill" /> Google Reviews
                   </a>
@@ -1294,7 +1397,7 @@ export function LandingPageClient({
                     href={REVIEW_LINKS.justdial}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/35 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#FFFFFF] transition hover:border-[#B4F224]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/35 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#FFFFFF] transition hover:border-volt"
                   >
                     Justdial
                   </a>
@@ -1308,7 +1411,7 @@ export function LandingPageClient({
       {/* 11. FITNESS CALCULATORS */}
       <section id="calculators" className="py-20 max-w-7xl mx-auto px-4 sm:px-6">
         <RevealBlock className="max-w-2xl mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
             Interactive Tools
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -1330,14 +1433,14 @@ export function LandingPageClient({
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
                 Daily Schedule
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
                 Timings &amp; Batches — Open Daily Till 10:00 PM
               </h2>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#B4F224]/40 bg-[#0E0E11] px-4 py-2 text-xs font-bold text-[#B4F224]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-volt/40 bg-[#0E0E11] px-4 py-2 text-xs font-bold text-volt">
               <Clock size={16} weight="bold" />
               Closes 10:00 PM Sharp
             </span>
@@ -1350,7 +1453,7 @@ export function LandingPageClient({
                   <h3 className="font-display text-2xl font-bold text-[#FFFFFF]">
                     Morning Batches
                   </h3>
-                  <span className="font-mono-num text-sm font-bold text-[#B4F224]">
+                  <span className="font-mono-num text-sm font-bold text-volt">
                     5:30 AM – 11:00 AM
                   </span>
                 </div>
@@ -1372,12 +1475,12 @@ export function LandingPageClient({
             </RevealBlock>
 
             <RevealBlock delay={0.08}>
-              <div className="rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-7">
+              <div className="rounded-3xl border border-volt/30 bg-[#16161B] p-7">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-2xl font-bold text-[#FFFFFF]">
                     Evening Batches
                   </h3>
-                  <span className="font-mono-num text-sm font-bold text-[#B4F224]">
+                  <span className="font-mono-num text-sm font-bold text-volt">
                     4:00 PM – 10:00 PM
                   </span>
                 </div>
@@ -1404,7 +1507,7 @@ export function LandingPageClient({
       {/* 13. FAQ ACCORDION */}
       <section className="py-20 max-w-4xl mx-auto px-4 sm:px-6">
         <RevealBlock className="text-center mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
             Questions Answered
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold">
@@ -1423,13 +1526,13 @@ export function LandingPageClient({
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-[#FFFFFF] hover:text-[#B4F224] transition"
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-[#FFFFFF] hover:text-volt transition"
                 >
                   <span>{item.q}</span>
                   <CaretDown
                     size={18}
                     className={`shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#B4F224]" : "text-[#9B9BA4]"
+                      isOpen ? "rotate-180 text-volt" : "text-[#9B9BA4]"
                     }`}
                   />
                 </button>
@@ -1459,7 +1562,7 @@ export function LandingPageClient({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <RevealBlock className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
                 Visit or Enquire
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold">
@@ -1469,7 +1572,7 @@ export function LandingPageClient({
 
             <div className="space-y-4 rounded-3xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-6">
               <div className="flex items-start gap-3.5">
-                <MapPin size={22} weight="bold" className="text-[#B4F224] shrink-0 mt-0.5" />
+                <MapPin size={22} weight="bold" className="text-volt shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#9B9BA4]">
                     Gym Address
@@ -1479,7 +1582,7 @@ export function LandingPageClient({
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Phone size={22} weight="bold" className="text-[#B4F224] shrink-0 mt-0.5" />
+                <Phone size={22} weight="bold" className="text-volt shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#9B9BA4]">
                     Phone &amp; WhatsApp
@@ -1493,7 +1596,7 @@ export function LandingPageClient({
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
                   href={GYM_INFO.telHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                  className="inline-flex items-center gap-2 rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                 >
                   <Phone size={15} weight="fill" />
                   Call {GYM_INFO.phoneDisplay}
@@ -1505,7 +1608,7 @@ export function LandingPageClient({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#B4F224] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#B4F224] hover:bg-[#B4F224] hover:text-[#0E0E11] transition"
+                  className="inline-flex items-center gap-2 rounded-full border border-volt px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-volt hover:bg-volt hover:text-[#0E0E11] transition"
                 >
                   <WhatsappLogo size={15} weight="fill" />
                   WhatsApp Now
@@ -1529,7 +1632,7 @@ export function LandingPageClient({
                   onChange={(e) =>
                     setEnquiryForm((p) => ({ ...p, name: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none"
                 />
                 <input
                   type="tel"
@@ -1539,7 +1642,7 @@ export function LandingPageClient({
                   onChange={(e) =>
                     setEnquiryForm((p) => ({ ...p, phone: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none"
                 />
               </div>
               <ThemedSelect
@@ -1562,19 +1665,19 @@ export function LandingPageClient({
                 onChange={(e) =>
                   setEnquiryForm((p) => ({ ...p, message: e.target.value }))
                 }
-                className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
+                className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={enquirySubmitting}
-                className="w-full rounded-full bg-[#B4F224] py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 transition disabled:opacity-60"
+                className="w-full rounded-full bg-volt py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 transition disabled:opacity-60"
               >
                 {enquirySubmitting ? "Sending..." : "Submit Enquiry"}
               </button>
               {enquiryResult && (
                 <p
                   className={`text-xs ${
-                    enquiryResult.ok ? "text-[#B4F224]" : "text-[#9B9BA4]"
+                    enquiryResult.ok ? "text-volt" : "text-[#9B9BA4]"
                   }`}
                 >
                   {enquiryResult.message}
@@ -1598,7 +1701,7 @@ export function LandingPageClient({
                   href={GYM_INFO.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-bold uppercase tracking-wider text-[#B4F224] hover:underline"
+                  className="text-xs font-bold uppercase tracking-wider text-volt hover:underline"
                 >
                   Open in Google Maps →
                 </a>
@@ -1622,7 +1725,7 @@ export function LandingPageClient({
                 href={GYM_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224] transition"
+                className="inline-flex items-center gap-2 rounded-full border border-[#9B9BA4]/25 bg-[#16161B] px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-volt hover:text-volt transition"
               >
                 <InstagramLogo size={16} weight="bold" />
                 {GYM_INFO.instagramHandle}
@@ -1638,7 +1741,7 @@ export function LandingPageClient({
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-volt">
               Quick Links
             </h4>
             <ul className="mt-4 space-y-2 text-sm text-[#9B9BA4]">
@@ -1653,7 +1756,7 @@ export function LandingPageClient({
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-volt">
               Timings &amp; Address
             </h4>
             <ul className="mt-4 space-y-2 text-sm text-[#9B9BA4]">
@@ -1682,9 +1785,9 @@ export function LandingPageClient({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#B4F224] transition"
+              className="inline-flex items-center gap-1.5 hover:text-volt transition"
             >
-              <WhatsappLogo size={14} weight="fill" className="text-[#B4F224]" />
+              <WhatsappLogo size={14} weight="fill" className="text-volt" />
               <span>
                 Developer: <strong className="text-[#FFFFFF]">{DEVELOPER_CONTACT.name}</strong> (
                 <span className="font-mono-num">{DEVELOPER_CONTACT.whatsappDisplay}</span>)
@@ -1703,7 +1806,7 @@ export function LandingPageClient({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with Panesar Gym"
-        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#B4F224] text-[#0E0E11] shadow-[0_12px_32px_rgba(180,242,36,0.35)] hover:scale-105 active:scale-95 transition-transform"
+        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-volt text-[#0E0E11] shadow-[0_12px_32px_color-mix(in_oklab,var(--accent-volt)_35%,transparent)] hover:scale-105 active:scale-95 transition-transform"
       >
         <WhatsappLogo size={28} weight="fill" />
       </a>

@@ -76,9 +76,9 @@ export default function CompleteProfilePage() {
       <div className="max-w-md w-full mx-auto space-y-6">
         <BrandLogo />
 
-        <div className="rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-7 sm:p-8 space-y-5">
+        <div className="rounded-3xl border border-volt/30 bg-[#16161B] p-7 sm:p-8 space-y-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#B4F224]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-volt/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-volt">
               One-Time Setup
             </span>
             <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
@@ -100,7 +100,7 @@ export default function CompleteProfilePage() {
                 required
                 value={form.name}
                 onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
               />
             </div>
 
@@ -116,7 +116,7 @@ export default function CompleteProfilePage() {
                   value={form.age}
                   onChange={(e) => setForm((p) => ({ ...p, age: e.target.value }))}
                   placeholder="25"
-                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
               <div>
@@ -132,13 +132,13 @@ export default function CompleteProfilePage() {
                     setForm((p) => ({ ...p, weightKg: e.target.value }))
                   }
                   placeholder="Optional"
-                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                  className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B4F224] mb-1.5">
+              <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-volt mb-1.5">
                 <WhatsappLogo size={15} weight="fill" />
                 WhatsApp Number (Required) *
               </label>
@@ -150,16 +150,16 @@ export default function CompleteProfilePage() {
                   setForm((p) => ({ ...p, whatsappNumber: e.target.value }))
                 }
                 placeholder="+91 98554 71618"
-                className="w-full rounded-xl border border-[#B4F224]/40 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                className="w-full rounded-xl border border-volt/40 bg-[#0E0E11] px-4 py-3 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
               />
             </div>
 
-            {error && <p className="text-xs text-[#B4F224]">{error}</p>}
+            {error && <p className="text-xs text-volt">{error}</p>}
 
             <button
               type="submit"
               disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#B4F224] py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 transition disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-volt py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#0E0E11] hover:brightness-105 transition disabled:opacity-60"
             >
               <CheckCircle size={18} weight="bold" />
               {saving ? "Saving Profile..." : "Continue to Dashboard"}

@@ -37,3 +37,7 @@ Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `WHATSAPP_CLOUD_API_TOKEN`, and 
 - Demo members/enquiries are only seeded in development (or with `SEED_DEMO_DATA=true`).
 - Set `CRON_SECRET`; Vercel Cron sends it automatically to `/api/cron/whatsapp-followups` (daily 8:00 AM IST).
 - Full plan: see `PLAN.md`.
+## Diet Library (Owner → Plans Manager → Diet)
+- 6 printable PDF charts (Fat Loss / Weight Gain × Low / Medium / High budget) + 4 manual meal plans (pure veg fat loss, women's fat loss, pure veg weight gain, maintenance).
+- One click assigns macros + meal cards (+ the PDF) to a member; "Edit" loads a plan into the manual editor to adjust portions first.
+- Source data: `scripts/diet/templates.py` + `scripts/diet/foods.py`. Rebuild PDFs and `src/data/diet-templates.json` with `python3 scripts/diet/build.py` (needs `pip install reportlab pillow`).

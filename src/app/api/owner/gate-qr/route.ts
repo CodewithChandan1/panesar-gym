@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import QRCode from "qrcode";
+import { getThemeAccent } from "@/lib/theme";
 import { getSession } from "@/lib/auth";
 import { getActiveGateQrSetting, regenerateGateQrToken } from "@/lib/gate-qr";
 
@@ -10,7 +11,7 @@ async function buildQrPayload(origin: string, token: string, generatedAt: Date, 
     width: 420,
     color: {
       dark: "#0E0E11",
-      light: "#B4F224",
+      light: await getThemeAccent(),
     },
   });
   return {

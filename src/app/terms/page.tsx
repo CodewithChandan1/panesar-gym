@@ -19,12 +19,12 @@ export default function TermsPage() {
             <BrandLogo />
           </Link>
           <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-wider">
-            <Link href="/privacy" className="text-[#9B9BA4] hover:text-[#B4F224]">
+            <Link href="/privacy" className="text-[#9B9BA4] hover:text-volt">
               Privacy
             </Link>
             <Link
               href="/"
-              className="rounded-full border border-[#9B9BA4]/30 px-4 py-2 text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224]"
+              className="rounded-full border border-[#9B9BA4]/30 px-4 py-2 text-[#FFFFFF] hover:border-volt hover:text-volt"
             >
               Back Home
             </Link>
@@ -34,7 +34,7 @@ export default function TermsPage() {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
         <div className="space-y-3 border-b border-[#9B9BA4]/15 pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B4F224]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-volt">
             Panesar Gym • Jalandhar
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -102,7 +102,7 @@ export default function TermsPage() {
             </h2>
             <p>
               For fee enquiries, freeze/extension requests, or help with your account, reach out at{" "}
-              <a href={GYM_INFO.telHref} className="font-bold text-[#B4F224] hover:underline">
+              <a href={GYM_INFO.telHref} className="font-bold text-volt hover:underline">
                 {GYM_INFO.phoneDisplay}
               </a>{" "}
               or visit reception at {GYM_INFO.shortAddress}.

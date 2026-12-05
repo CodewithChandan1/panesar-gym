@@ -32,6 +32,7 @@ export const PALETTE = {
   charcoal: "#0E0E11",
   surface: "#16161B",
   surfaceElevated: "#1D1D24",
+  /** Default accent — the live accent is the CSS var --accent-volt (Owner → Theme). */
   volt: "#B4F224",
   white: "#FFFFFF",
   grey: "#9B9BA4",

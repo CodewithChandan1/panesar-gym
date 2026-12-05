@@ -48,10 +48,10 @@ export function BarbellPlateCalculator({
   }, [targetKg, barKg]);
 
   return (
-    <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6 space-y-5">
+    <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#B4F224] text-[#0E0E11]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-volt text-[#0E0E11]">
             <Barbell size={19} weight="bold" />
           </div>
           <div>
@@ -86,7 +86,7 @@ export function BarbellPlateCalculator({
             max={400}
             value={targetKg}
             onChange={(e) => setTargetKg(Number(e.target.value))}
-            className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-base font-mono-num font-bold text-[#B4F224] focus:border-[#B4F224] focus:outline-none"
+            className="w-full rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2.5 text-base font-mono-num font-bold text-volt focus:border-volt focus:outline-none"
           />
           <div className="mt-2 flex flex-wrap gap-1.5">
             {[40, 60, 80, 100, 120, 140].map((preset) => (
@@ -96,7 +96,7 @@ export function BarbellPlateCalculator({
                 onClick={() => setTargetKg(preset)}
                 className={`rounded-lg px-2.5 py-1 font-mono-num text-[11px] font-bold ${
                   targetKg === preset
-                    ? "bg-[#B4F224] text-[#0E0E11]"
+                    ? "bg-volt text-[#0E0E11]"
                     : "bg-[#0E0E11] text-[#9B9BA4] hover:text-[#FFFFFF]"
                 }`}
               >
@@ -122,7 +122,7 @@ export function BarbellPlateCalculator({
                 onClick={() => setBarKg(b.kg)}
                 className={`rounded-xl border py-2.5 px-2 text-xs font-bold transition ${
                   barKg === b.kg
-                    ? "border-[#B4F224] bg-[#B4F224] text-[#0E0E11]"
+                    ? "border-volt bg-volt text-[#0E0E11]"
                     : "border-[#9B9BA4]/20 bg-[#0E0E11] text-[#9B9BA4] hover:text-[#FFFFFF]"
                 }`}
               >
@@ -138,7 +138,7 @@ export function BarbellPlateCalculator({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-[#9B9BA4]">
             Load per side:{" "}
-            <strong className="text-[#B4F224] font-mono-num">
+            <strong className="text-volt font-mono-num">
               {calculation.loadedPerSide} kg
             </strong>
           </span>
@@ -160,7 +160,7 @@ export function BarbellPlateCalculator({
               <div
                 key={`l-${idx}`}
                 style={{ height: `${Math.min(72, 30 + kg * 1.6)}px` }}
-                className="w-5 rounded border border-[#0E0E11] bg-[#B4F224] text-[#0E0E11] flex items-center justify-center font-mono-num text-[9px] font-black"
+                className="w-5 rounded border border-[#0E0E11] bg-volt text-[#0E0E11] flex items-center justify-center font-mono-num text-[9px] font-black"
                 title={`${kg} kg plate`}
               >
                 {kg}
@@ -177,7 +177,7 @@ export function BarbellPlateCalculator({
               <div
                 key={`r-${idx}`}
                 style={{ height: `${Math.min(72, 30 + kg * 1.6)}px` }}
-                className="w-5 rounded border border-[#0E0E11] bg-[#B4F224] text-[#0E0E11] flex items-center justify-center font-mono-num text-[9px] font-black"
+                className="w-5 rounded border border-[#0E0E11] bg-volt text-[#0E0E11] flex items-center justify-center font-mono-num text-[9px] font-black"
                 title={`${kg} kg plate`}
               >
                 {kg}
@@ -196,9 +196,9 @@ export function BarbellPlateCalculator({
             {calculation.perSidePlates.map((p) => (
               <span
                 key={p.kg}
-                className="rounded-full border border-[#B4F224]/35 bg-[#16161B] px-3 py-1 font-mono-num text-xs font-bold text-[#FFFFFF]"
+                className="rounded-full border border-volt/35 bg-[#16161B] px-3 py-1 font-mono-num text-xs font-bold text-[#FFFFFF]"
               >
-                <span className="text-[#B4F224]">{p.count}×</span> {p.kg} kg / side
+                <span className="text-volt">{p.count}×</span> {p.kg} kg / side
               </span>
             ))}
           </div>

@@ -19,6 +19,7 @@ import {
   House,
   List,
   MagnifyingGlass,
+  Palette,
   Phone,
   Plus,
   Printer,
@@ -36,6 +37,9 @@ import {
 import { BrandLogo } from "./BrandLogo";
 import { ExerciseLibraryPanel, type LibraryExercise } from "./ExerciseLibraryPanel";
 import { ExerciseMedia } from "./ExerciseMedia";
+import { DietLibraryPanel } from "./DietLibraryPanel";
+import { ThemeSettingsPanel } from "./ThemeSettingsPanel";
+import { templateToMealsText, type DietTemplate } from "@/lib/diet-templates";
 import { ThemedSelect } from "./ThemedSelect";
 import { STARTER_PLANS } from "@/data/starter-plans";
 import {
@@ -51,6 +55,7 @@ type OwnerTab =
   | "daily"
   | "members"
   | "gate_qr"
+  | "theme"
   | "manual_attendance"
   | "fees"
   | "renewals"
@@ -86,6 +91,7 @@ interface OwnerMember {
   daysSinceLastVisit: number;
   hasWorkoutPlan: boolean;
   hasDietPlan: boolean;
+  dietPlan?: { title?: string } | null;
   dietPdf?: {
     filename: string;
     sizeBytes: number;
@@ -717,6 +723,23 @@ export function OwnerDashboardClient() {
     }
   }
 
+  function loadDietTemplateIntoEditor(t: DietTemplate) {
+    setDietForm({
+      title: t.title,
+      dailyCalories: t.dailyCalories,
+      proteinGrams: t.proteinGrams,
+      carbsGrams: t.carbsGrams,
+      fatsGrams: t.fatsGrams,
+      waterLiters: t.waterLiters,
+      mealsText: templateToMealsText(t),
+    });
+    setShowManualDietForm(true);
+    setBanner(`"${t.title}" loaded into the editor — change portions, then Save.`);
+    setTimeout(() => {
+      document.getElementById("manual-diet-editor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  }
+
   async function handleAssignDiet(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedMemberId) return;
@@ -888,6 +911,7 @@ export function OwnerDashboardClient() {
     { id: "enquiries", label: "Enquiries / Leads", icon: ChatCircleText, badge: data.enquiries.filter((e) => e.status === "new").length },
     { id: "trials", label: "Free Trial Bookings", icon: UserSwitch, badge: data.trialBookings.filter((t) => t.status === "booked").length },
     { id: "whatsapp", label: "WhatsApp Automation", icon: WhatsappLogo },
+    { id: "theme", label: "Theme", icon: Palette },
   ];
 
   return (
@@ -920,7 +944,7 @@ export function OwnerDashboardClient() {
                     type="button"
                     aria-label="Close navigation menu"
                     onClick={() => setMobileSidebarOpen(false)}
-                    className="rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#9B9BA4] hover:border-[#B4F224] hover:text-[#FFFFFF]"
+                    className="rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#9B9BA4] hover:border-volt hover:text-[#FFFFFF]"
                   >
                     <X size={18} weight="bold" />
                   </button>
@@ -940,7 +964,7 @@ export function OwnerDashboardClient() {
                         }}
                         className={`w-full flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-bold transition ${
                           active
-                            ? "bg-[#B4F224] text-[#0E0E11]"
+                            ? "bg-volt text-[#0E0E11]"
                             : "text-[#9B9BA4] hover:bg-[#0E0E11] hover:text-[#FFFFFF]"
                         }`}
                       >
@@ -949,7 +973,7 @@ export function OwnerDashboardClient() {
                           {item.label}
                         </span>
                         {item.badge !== undefined && item.badge > 0 && (
-                          <span className="rounded-full bg-[#0E0E11] px-2 py-0.5 font-mono-num text-[11px] font-extrabold text-[#B4F224]">
+                          <span className="rounded-full bg-[#0E0E11] px-2 py-0.5 font-mono-num text-[11px] font-extrabold text-volt">
                             {item.badge}
                           </span>
                         )}
@@ -970,7 +994,7 @@ export function OwnerDashboardClient() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-[#B4F224]"
+                  className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-volt"
                 >
                   <SignOut size={15} /> Sign Out
                 </button>
@@ -1001,7 +1025,7 @@ export function OwnerDashboardClient() {
                   onClick={() => setTab(item.id)}
                   className={`w-full flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-bold transition ${
                     active
-                      ? "bg-[#B4F224] text-[#0E0E11]"
+                      ? "bg-volt text-[#0E0E11]"
                       : "text-[#9B9BA4] hover:bg-[#0E0E11] hover:text-[#FFFFFF]"
                   }`}
                 >
@@ -1013,8 +1037,8 @@ export function OwnerDashboardClient() {
                     <span
                       className={`rounded-full px-2 py-0.5 font-mono-num text-[11px] font-extrabold ${
                         active
-                          ? "bg-[#0E0E11] text-[#B4F224]"
-                          : "bg-[#0E0E11] text-[#B4F224]"
+                          ? "bg-[#0E0E11] text-volt"
+                          : "bg-[#0E0E11] text-volt"
                       }`}
                     >
                       {item.badge}
@@ -1036,7 +1060,7 @@ export function OwnerDashboardClient() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-[#B4F224]"
+            className="flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#9B9BA4] hover:text-volt"
           >
             <SignOut size={15} /> Sign Out
           </button>
@@ -1053,7 +1077,7 @@ export function OwnerDashboardClient() {
                 aria-label={mobileSidebarOpen ? "Close sidebar" : "Open sidebar"}
                 aria-expanded={mobileSidebarOpen}
                 onClick={() => setMobileSidebarOpen((v) => !v)}
-                className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#FFFFFF] hover:border-[#B4F224] hover:text-[#B4F224] transition shrink-0"
+                className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-2 text-[#FFFFFF] hover:border-volt hover:text-volt transition shrink-0"
               >
                 {mobileSidebarOpen ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
               </button>
@@ -1063,7 +1087,7 @@ export function OwnerDashboardClient() {
                 </Link>
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-[#B4F224] truncate">
+                <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-volt truncate">
                   <span className="sm:hidden">Owner Panel</span>
                   <span className="hidden sm:inline">Owner Operations Center</span>
                 </p>
@@ -1077,7 +1101,7 @@ export function OwnerDashboardClient() {
               <button
                 type="button"
                 onClick={() => setTab("fees")}
-                className="whitespace-nowrap rounded-full bg-[#B4F224] px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                className="whitespace-nowrap rounded-full bg-volt px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
               >
                 <span className="sm:hidden">+ Fee</span>
                 <span className="hidden sm:inline">+ Record Fee</span>
@@ -1086,7 +1110,7 @@ export function OwnerDashboardClient() {
                 type="button"
                 onClick={handleLogout}
                 aria-label="Logout"
-                className="hidden sm:inline-flex lg:hidden rounded-full border border-[#9B9BA4]/25 p-2 text-[#9B9BA4] hover:text-[#B4F224]"
+                className="hidden sm:inline-flex lg:hidden rounded-full border border-[#9B9BA4]/25 p-2 text-[#9B9BA4] hover:text-volt"
               >
                 <SignOut size={18} />
               </button>
@@ -1096,7 +1120,7 @@ export function OwnerDashboardClient() {
 
         <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
           {banner && (
-            <div className="flex items-center justify-between rounded-2xl border border-[#B4F224]/45 bg-[#16161B] px-5 py-3.5 text-sm">
+            <div className="flex items-center justify-between rounded-2xl border border-volt/45 bg-[#16161B] px-5 py-3.5 text-sm">
               <span>{banner}</span>
               <button
                 type="button"
@@ -1112,11 +1136,11 @@ export function OwnerDashboardClient() {
           {tab === "daily" && (
             <div className="space-y-6">
               {(data.pendingPayments?.length || 0) > 0 && (
-                <div className="rounded-2xl border border-[#B4F224] bg-[#B4F224]/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="rounded-2xl border border-volt bg-volt/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <Clock size={22} weight="bold" className="text-[#B4F224] shrink-0" />
+                    <Clock size={22} weight="bold" className="text-volt shrink-0" />
                     <div>
-                      <p className="font-bold text-sm text-[#B4F224]">
+                      <p className="font-bold text-sm text-volt">
                         {data.pendingPayments!.length} Member Payment Alert
                         {data.pendingPayments!.length > 1 ? "s" : ""} Waiting Verification
                       </p>
@@ -1128,7 +1152,7 @@ export function OwnerDashboardClient() {
                   <button
                     type="button"
                     onClick={() => setTab("fees")}
-                    className="rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
+                    className="rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] shrink-0"
                   >
                     Verify Payments
                   </button>
@@ -1167,14 +1191,14 @@ export function OwnerDashboardClient() {
                     key={kpi.label}
                     className={`rounded-2xl border p-5 ${
                       kpi.accent
-                        ? "border-[#B4F224]/40 bg-[#16161B]"
+                        ? "border-volt/40 bg-[#16161B]"
                         : "border-[#9B9BA4]/20 bg-[#16161B]"
                     }`}
                   >
                     <p className="text-xs text-[#9B9BA4]">{kpi.label}</p>
                     <p
                       className={`mt-2 font-mono-num text-2xl sm:text-3xl font-extrabold ${
-                        kpi.accent ? "text-[#B4F224]" : "text-[#FFFFFF]"
+                        kpi.accent ? "text-volt" : "text-[#FFFFFF]"
                       }`}
                     >
                       {kpi.value}
@@ -1185,17 +1209,17 @@ export function OwnerDashboardClient() {
 
               {/* Live Inside Gym + Gate QR Shortcuts */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-6 rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-6 space-y-4">
+                <div className="lg:col-span-6 rounded-3xl border border-volt/30 bg-[#16161B] p-6 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <QrCode size={22} className="text-[#B4F224]" weight="bold" />
+                      <QrCode size={22} className="text-volt" weight="bold" />
                       <div>
                         <h2 className="font-display text-xl font-extrabold">
                           Today&apos;s Live Attendance
                         </h2>
                         <p className="text-xs text-[#9B9BA4]">
                           Inside gym right now:{" "}
-                          <span className="font-mono-num font-bold text-[#B4F224]">
+                          <span className="font-mono-num font-bold text-volt">
                             {data.dailyReport.liveInsideCount}
                           </span>
                         </p>
@@ -1205,14 +1229,14 @@ export function OwnerDashboardClient() {
                       <button
                         type="button"
                         onClick={() => setTab("gate_qr")}
-                        className="rounded-xl bg-[#B4F224] px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                        className="rounded-xl bg-volt px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#0E0E11]"
                       >
                         Gate QR
                       </button>
                       <button
                         type="button"
                         onClick={() => setTab("manual_attendance")}
-                        className="rounded-xl border border-[#9B9BA4]/30 px-3.5 py-2 text-[11px] font-bold text-[#FFFFFF] hover:border-[#B4F224]"
+                        className="rounded-xl border border-[#9B9BA4]/30 px-3.5 py-2 text-[11px] font-bold text-[#FFFFFF] hover:border-volt"
                       >
                         Manual Entry
                       </button>
@@ -1236,7 +1260,7 @@ export function OwnerDashboardClient() {
                               {att.batch} batch • Punch In {formatTimeIN(att.punchIn)}
                             </p>
                           </div>
-                          <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B4F224]">
+                          <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[11px] font-bold text-volt">
                             Inside ({att.source})
                           </span>
                         </div>
@@ -1254,10 +1278,10 @@ export function OwnerDashboardClient() {
                     <button
                       type="button"
                       onClick={() => setTab("renewals")}
-                      className="rounded-2xl border border-[#B4F224]/30 bg-[#0E0E11] p-4 text-left hover:border-[#B4F224]"
+                      className="rounded-2xl border border-volt/30 bg-[#0E0E11] p-4 text-left hover:border-volt"
                     >
                       <p className="text-xs text-[#9B9BA4]">Expiring Next 7 Days</p>
-                      <p className="mt-1 font-mono-num text-2xl font-black text-[#B4F224]">
+                      <p className="mt-1 font-mono-num text-2xl font-black text-volt">
                         {data.renewalList.length}
                       </p>
                       <p className="text-[11px] text-[#9B9BA4] mt-1">
@@ -1267,7 +1291,7 @@ export function OwnerDashboardClient() {
                     <button
                       type="button"
                       onClick={() => setTab("missing")}
-                      className="rounded-2xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-4 text-left hover:border-[#B4F224]"
+                      className="rounded-2xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-4 text-left hover:border-volt"
                     >
                       <p className="text-xs text-[#9B9BA4]">Absent 7+ Days</p>
                       <p className="mt-1 font-mono-num text-2xl font-black text-[#FFFFFF]">
@@ -1297,7 +1321,7 @@ export function OwnerDashboardClient() {
                     value={memberSearch}
                     onChange={(e) => setMemberSearch(e.target.value)}
                     placeholder="Search member by name, phone, QR token..."
-                    className="w-full rounded-full border border-[#9B9BA4]/25 bg-[#16161B] pl-10 pr-4 py-2.5 text-sm text-[#FFFFFF] focus:border-[#B4F224] focus:outline-none"
+                    className="w-full rounded-full border border-[#9B9BA4]/25 bg-[#16161B] pl-10 pr-4 py-2.5 text-sm text-[#FFFFFF] focus:border-volt focus:outline-none"
                   />
                 </div>
                 <div className="flex gap-2">
@@ -1308,7 +1332,7 @@ export function OwnerDashboardClient() {
                       onClick={() => setMemberStatusFilter(st)}
                       className={`rounded-full px-4 py-2 text-xs font-bold uppercase ${
                         memberStatusFilter === st
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "bg-[#16161B] border border-[#9B9BA4]/20 text-[#9B9BA4]"
                       }`}
                     >
@@ -1350,7 +1374,7 @@ export function OwnerDashboardClient() {
                             <span
                               className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
                                 m.membership?.status === "active"
-                                  ? "bg-[#B4F224]/15 text-[#B4F224]"
+                                  ? "bg-volt/15 text-volt"
                                   : "bg-[#0E0E11] border border-[#9B9BA4]/30 text-[#9B9BA4]"
                               }`}
                             >
@@ -1370,8 +1394,8 @@ export function OwnerDashboardClient() {
                                 onClick={() => handleToggleTodayAttendance(m)}
                                 className={`rounded-lg px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition disabled:opacity-50 ${
                                   m.presentToday
-                                    ? "bg-[#B4F224] text-[#0E0E11] hover:brightness-95"
-                                    : "border border-[#9B9BA4]/30 bg-[#0E0E11] text-[#9B9BA4] hover:border-[#B4F224] hover:text-[#FFFFFF]"
+                                    ? "bg-volt text-[#0E0E11] hover:brightness-95"
+                                    : "border border-[#9B9BA4]/30 bg-[#0E0E11] text-[#9B9BA4] hover:border-volt hover:text-[#FFFFFF]"
                                 }`}
                                 title={
                                   m.presentToday
@@ -1391,7 +1415,7 @@ export function OwnerDashboardClient() {
                                   setManualForm((p) => ({ ...p, memberId: m.id }));
                                   setTab("manual_attendance");
                                 }}
-                                className="rounded-lg border border-[#9B9BA4]/25 px-2.5 py-1.5 text-[11px] font-bold text-[#FFFFFF] hover:border-[#B4F224]"
+                                className="rounded-lg border border-[#9B9BA4]/25 px-2.5 py-1.5 text-[11px] font-bold text-[#FFFFFF] hover:border-volt"
                               >
                                 Log Attendance
                               </button>
@@ -1402,7 +1426,7 @@ export function OwnerDashboardClient() {
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="rounded-lg bg-[#B4F224] p-1.5 text-[#0E0E11]"
+                                className="rounded-lg bg-volt p-1.5 text-[#0E0E11]"
                                 title="WhatsApp Member"
                               >
                                 <WhatsappLogo size={15} weight="fill" />
@@ -1431,7 +1455,7 @@ export function OwnerDashboardClient() {
                     <strong className="text-[#FFFFFF]">Generate New QR</strong>.
                   </p>
                   {gateQr?.generatedAt && (
-                    <p className="mt-1.5 text-xs font-mono-num text-[#B4F224]">
+                    <p className="mt-1.5 text-xs font-mono-num text-volt">
                       Generated on: {formatDateIN(gateQr.generatedAt)} at{" "}
                       {formatTimeIN(gateQr.generatedAt)}
                       {gateQr.updatedBy ? ` • by ${gateQr.updatedBy}` : ""}
@@ -1442,21 +1466,21 @@ export function OwnerDashboardClient() {
                   <button
                     type="button"
                     onClick={() => setConfirmRegenerateQr(true)}
-                    className="rounded-full border border-[#B4F224]/50 bg-[#16161B] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#B4F224] hover:bg-[#B4F224]/10"
+                    className="rounded-full border border-volt/50 bg-[#16161B] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-volt hover:bg-volt/10"
                   >
                     Generate New QR
                   </button>
                   <button
                     type="button"
                     onClick={loadGateQr}
-                    className="rounded-full border border-[#9B9BA4]/30 px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224]"
+                    className="rounded-full border border-[#9B9BA4]/30 px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-volt"
                   >
                     Refresh View
                   </button>
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                    className="inline-flex items-center gap-2 rounded-full bg-volt px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                   >
                     <Printer size={16} weight="bold" /> Print Gate QR
                   </button>
@@ -1464,14 +1488,14 @@ export function OwnerDashboardClient() {
               </div>
 
               {confirmRegenerateQr && (
-                <div className="rounded-3xl border border-[#B4F224] bg-[#16161B] p-6 space-y-4 print:hidden">
+                <div className="rounded-3xl border border-volt bg-[#16161B] p-6 space-y-4 print:hidden">
                   <div className="flex items-start gap-3">
-                    <Warning size={22} weight="fill" className="text-[#B4F224] shrink-0 mt-0.5" />
+                    <Warning size={22} weight="fill" className="text-volt shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <h3 className="font-display text-lg font-extrabold text-[#FFFFFF]">
                         Confirm New Gate QR Generation
                       </h3>
-                      <p className="text-sm font-semibold text-[#B4F224]">
+                      <p className="text-sm font-semibold text-volt">
                         Purana QR abhi se kaam karna band kar dega. Naya QR print karke gate par lagana hoga.
                       </p>
                       <p className="text-xs text-[#9B9BA4]">
@@ -1484,7 +1508,7 @@ export function OwnerDashboardClient() {
                       type="button"
                       disabled={regeneratingQr}
                       onClick={handleRegenerateGateQr}
-                      className="rounded-full bg-[#B4F224] px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-60"
+                      className="rounded-full bg-volt px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-60"
                     >
                       {regeneratingQr ? "Generating..." : "Yes, Generate New QR Now"}
                     </button>
@@ -1500,15 +1524,15 @@ export function OwnerDashboardClient() {
                 </div>
               )}
 
-              <div className="mx-auto max-w-lg rounded-3xl border-4 border-[#B4F224] bg-[#16161B] p-8 sm:p-10 text-center space-y-6">
+              <div className="mx-auto max-w-lg rounded-3xl border-4 border-volt bg-[#16161B] p-8 sm:p-10 text-center space-y-6">
                 <div className="space-y-2 flex flex-col items-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/panesar-logo.jpg"
                     alt="Panesar Gym Emblem"
-                    className="h-20 w-20 rounded-full border-2 border-[#B4F224] object-cover scale-[1.04]"
+                    className="h-20 w-20 rounded-full border-2 border-volt object-cover scale-[1.04]"
                   />
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#B4F224]">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-volt">
                     Official Entrance Check-In
                   </p>
                   <h3 className="font-display text-3xl font-black uppercase tracking-tight text-[#FFFFFF]">
@@ -1519,7 +1543,7 @@ export function OwnerDashboardClient() {
                   </p>
                 </div>
 
-                <div className="mx-auto inline-block rounded-3xl border-4 border-[#B4F224] bg-[#0E0E11] p-4">
+                <div className="mx-auto inline-block rounded-3xl border-4 border-volt bg-[#0E0E11] p-4">
                   {gateQr?.qrDataUrl ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
@@ -1545,7 +1569,7 @@ export function OwnerDashboardClient() {
                     Missed Punch Outs close automatically at 10:00 PM daily.
                   </p>
                   {gateQr?.gateUrl && (
-                    <p className="font-mono-num text-[11px] text-[#B4F224] break-all pt-1">
+                    <p className="font-mono-num text-[11px] text-volt break-all pt-1">
                       {gateQr.gateUrl}
                     </p>
                   )}
@@ -1559,10 +1583,10 @@ export function OwnerDashboardClient() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <form
                 onSubmit={handleManualAttendance}
-                className="lg:col-span-5 rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-6 space-y-4"
+                className="lg:col-span-5 rounded-3xl border border-volt/30 bg-[#16161B] p-6 space-y-4"
               >
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                  <p className="text-xs font-bold uppercase tracking-widest text-volt">
                     Admin Override Only
                   </p>
                   <h2 className="font-display text-xl font-extrabold mt-1">
@@ -1653,7 +1677,7 @@ export function OwnerDashboardClient() {
                 <button
                   type="submit"
                   disabled={submittingManual || !manualForm.memberId}
-                  className="w-full rounded-full bg-[#B4F224] py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-50"
+                  className="w-full rounded-full bg-volt py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-50"
                 >
                   {submittingManual ? "Saving..." : "Record Manual Attendance"}
                 </button>
@@ -1667,7 +1691,7 @@ export function OwnerDashboardClient() {
                     </h3>
                     <p className="text-xs text-[#9B9BA4]">
                       Currently inside gym:{" "}
-                      <span className="font-mono-num font-bold text-[#B4F224]">
+                      <span className="font-mono-num font-bold text-volt">
                         {data.dailyReport.liveInsideCount}
                       </span>
                     </p>
@@ -1698,7 +1722,7 @@ export function OwnerDashboardClient() {
                             {formatTimeIN(att.punchIn)} →{" "}
                             {att.punchOut ? formatTimeIN(att.punchOut) : "Inside"}
                           </td>
-                          <td className="py-3 pr-3 font-mono-num text-[#B4F224]">
+                          <td className="py-3 pr-3 font-mono-num text-volt">
                             {att.punchOut ? formatDurationHours(att.durationMinutes) : "Live"}
                           </td>
                           <td className="py-3">
@@ -1710,7 +1734,7 @@ export function OwnerDashboardClient() {
                                 Manual — by Admin
                               </span>
                             ) : (
-                              <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#B4F224]">
+                              <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[10px] font-bold text-volt">
                                 QR
                               </span>
                             )}
@@ -1728,7 +1752,7 @@ export function OwnerDashboardClient() {
           {tab === "fees" && (
             <div className="space-y-6">
               {/* Pending Member Payment Alerts */}
-              <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6">
+              <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <div>
                     <h2 className="font-display text-xl font-extrabold text-[#FFFFFF]">
@@ -1762,7 +1786,7 @@ export function OwnerDashboardClient() {
                                 +{alert.whatsappNumber} • {alert.planName}
                               </p>
                             </div>
-                            <span className="font-mono-num text-base font-black text-[#B4F224]">
+                            <span className="font-mono-num text-base font-black text-volt">
                               {formatCurrencyINR(alert.amountInr)}
                             </span>
                           </div>
@@ -1777,7 +1801,7 @@ export function OwnerDashboardClient() {
                               </span>
                             </div>
                             {alert.utrNumber ? (
-                              <p className="font-mono-num text-[#B4F224]">
+                              <p className="font-mono-num text-volt">
                                 UTR: {alert.utrNumber}
                               </p>
                             ) : null}
@@ -1791,7 +1815,7 @@ export function OwnerDashboardClient() {
                               type="button"
                               disabled={isWorking}
                               onClick={() => handleVerifyPayment(alert._id, "approve")}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#B4F224] py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-50"
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-volt py-2 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-50"
                             >
                               <CheckCircle size={15} weight="bold" />
                               {isWorking ? "Working..." : "Verify & Approve"}
@@ -1829,7 +1853,7 @@ export function OwnerDashboardClient() {
                       onClick={() => setFeeMode("record_fee")}
                       className={`rounded-full px-3 py-1 ${
                         feeMode === "record_fee"
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "text-[#9B9BA4]"
                       }`}
                     >
@@ -1840,7 +1864,7 @@ export function OwnerDashboardClient() {
                       onClick={() => setFeeMode("add_member")}
                       className={`rounded-full px-3 py-1 ${
                         feeMode === "add_member"
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "text-[#9B9BA4]"
                       }`}
                     >
@@ -1964,7 +1988,7 @@ export function OwnerDashboardClient() {
                   <button
                     type="submit"
                     disabled={submittingFee}
-                    className="w-full rounded-full bg-[#B4F224] py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                    className="w-full rounded-full bg-volt py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                   >
                     {submittingFee ? "Recording..." : "Save Fee Entry"}
                   </button>
@@ -1984,7 +2008,7 @@ export function OwnerDashboardClient() {
                         Upload your PhonePe / GPay / Paytm QR photo or enter UPI ID so members can scan &amp; pay.
                       </p>
                     </div>
-                    <QrCode size={22} className="text-[#B4F224] shrink-0" weight="bold" />
+                    <QrCode size={22} className="text-volt shrink-0" weight="bold" />
                   </div>
 
                   {(data.paymentQr?.hasUploadedQr || data.paymentQr?.upiQrDataUrl) && (
@@ -2002,7 +2026,7 @@ export function OwnerDashboardClient() {
                         />
                       </div>
                       <div className="space-y-1.5 text-center sm:text-left">
-                        <p className="text-xs font-bold text-[#B4F224] uppercase">
+                        <p className="text-xs font-bold text-volt uppercase">
                           {data.paymentQr.hasUploadedQr ? "Uploaded QR Active" : "Auto UPI QR Active"}
                         </p>
                         <p className="text-xs text-[#9B9BA4]">
@@ -2032,11 +2056,11 @@ export function OwnerDashboardClient() {
                     <label className="block text-xs uppercase text-[#9B9BA4] mb-1.5">
                       Upload QR Photo (PNG / JPG / WEBP, max 5 MB)
                     </label>
-                    <label className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[#9B9BA4]/35 bg-[#0E0E11] px-4 py-3 text-xs cursor-pointer hover:border-[#B4F224] transition">
+                    <label className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[#9B9BA4]/35 bg-[#0E0E11] px-4 py-3 text-xs cursor-pointer hover:border-volt transition">
                       <span className="text-[#FFFFFF] truncate">
                         {paymentQrFile ? paymentQrFile.name : "Choose UPI QR screenshot or photo..."}
                       </span>
-                      <UploadSimple size={16} className="text-[#B4F224] shrink-0" />
+                      <UploadSimple size={16} className="text-volt shrink-0" />
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/webp"
@@ -2076,7 +2100,7 @@ export function OwnerDashboardClient() {
                   <button
                     type="submit"
                     disabled={savingPaymentQr}
-                    className="w-full rounded-full border border-[#B4F224] bg-[#B4F224]/15 py-3 text-xs font-extrabold uppercase tracking-wider text-[#B4F224] hover:bg-[#B4F224] hover:text-[#0E0E11] transition disabled:opacity-50"
+                    className="w-full rounded-full border border-volt bg-volt/15 py-3 text-xs font-extrabold uppercase tracking-wider text-volt hover:bg-volt hover:text-[#0E0E11] transition disabled:opacity-50"
                   >
                     {savingPaymentQr ? "Saving QR..." : "Save Payment QR & UPI"}
                   </button>
@@ -2104,7 +2128,7 @@ export function OwnerDashboardClient() {
                             <p className="font-bold text-sm">{m.name}</p>
                             <p className="text-xs text-[#9B9BA4]">
                               {m.membership?.planName} • Due:{" "}
-                              <span className="text-[#B4F224] font-mono-num">
+                              <span className="text-volt font-mono-num">
                                 {formatCurrencyINR(m.membership?.amountDue || 1200)}
                               </span>
                             </p>
@@ -2116,7 +2140,7 @@ export function OwnerDashboardClient() {
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
                           >
                             <WhatsappLogo size={14} weight="fill" />
                             Send Fee Reminder
@@ -2146,7 +2170,7 @@ export function OwnerDashboardClient() {
                           </p>
                         </div>
                         <div className="text-right">
-                          <span className="block font-mono-num text-sm font-extrabold text-[#B4F224]">
+                          <span className="block font-mono-num text-sm font-extrabold text-volt">
                             {formatCurrencyINR(p.amountInr)}
                           </span>
                           <span className="text-[10px] uppercase font-bold text-[#9B9BA4]">
@@ -2185,12 +2209,12 @@ export function OwnerDashboardClient() {
                     return (
                       <div
                         key={m.id}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#B4F224]/30 bg-[#0E0E11] p-5"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-volt/30 bg-[#0E0E11] p-5"
                       >
                         <div>
                           <div className="flex items-center gap-2.5">
                             <p className="font-bold text-base">{m.name}</p>
-                            <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 font-mono-num text-xs font-bold text-[#B4F224]">
+                            <span className="rounded-full bg-volt/15 px-2.5 py-0.5 font-mono-num text-xs font-bold text-volt">
                               {m.membership?.daysToExpiry === 0
                                 ? "Expires Today"
                                 : `${m.membership?.daysToExpiry}d left`}
@@ -2205,7 +2229,7 @@ export function OwnerDashboardClient() {
                           href={buildWaMeUrl(m.whatsappNumber, msg)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold text-[#0E0E11]"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold text-[#0E0E11]"
                         >
                           <WhatsappLogo size={16} weight="fill" />
                           WhatsApp Renewal Reminder
@@ -2245,7 +2269,7 @@ export function OwnerDashboardClient() {
                         <div>
                           <div className="flex items-center gap-2.5">
                             <p className="font-bold text-base">{m.name}</p>
-                            <span className="rounded-full border border-[#B4F224]/40 px-2.5 py-0.5 font-mono-num text-xs font-bold text-[#B4F224]">
+                            <span className="rounded-full border border-volt/40 px-2.5 py-0.5 font-mono-num text-xs font-bold text-volt">
                               {m.daysSinceLastVisit} days absent
                             </span>
                           </div>
@@ -2264,7 +2288,7 @@ export function OwnerDashboardClient() {
                             href={buildWaMeUrl(m.whatsappNumber, msg)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-5 py-2.5 text-xs font-extrabold text-[#0E0E11]"
+                            className="inline-flex items-center gap-2 rounded-full bg-volt px-5 py-2.5 text-xs font-extrabold text-[#0E0E11]"
                           >
                             <WhatsappLogo size={16} weight="fill" />
                             WhatsApp Check-In
@@ -2295,7 +2319,7 @@ export function OwnerDashboardClient() {
                     value={selectedMemberId}
                     onChange={(val) => setSelectedMemberId(val)}
                     className="w-full sm:w-64"
-                    triggerClassName="border-[#B4F224]/40"
+                    triggerClassName="border-volt/40"
                     options={data.members.map((m) => ({
                       value: m.id,
                       label: `Member: ${m.name}`,
@@ -2307,7 +2331,7 @@ export function OwnerDashboardClient() {
                       onClick={() => setPlanSubTab("workout")}
                       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 ${
                         planSubTab === "workout"
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "text-[#9B9BA4]"
                       }`}
                     >
@@ -2318,7 +2342,7 @@ export function OwnerDashboardClient() {
                       onClick={() => setPlanSubTab("diet")}
                       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 ${
                         planSubTab === "diet"
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "text-[#9B9BA4]"
                       }`}
                     >
@@ -2333,7 +2357,7 @@ export function OwnerDashboardClient() {
                   {/* 4 Quick Starter Templates */}
                   <div className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-6 space-y-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
+                      <span className="text-xs font-bold uppercase tracking-widest text-volt">
                         1-Click Starter Templates
                       </span>
                       <h3 className="font-display text-lg font-extrabold">
@@ -2347,10 +2371,10 @@ export function OwnerDashboardClient() {
                           type="button"
                           disabled={assigningStarter === sp.id}
                           onClick={() => handleAssignStarterToMember(sp.id)}
-                          className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-4 text-left hover:border-[#B4F224] transition space-y-1.5"
+                          className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-4 text-left hover:border-volt transition space-y-1.5"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase text-[#B4F224]">
+                            <span className="text-[10px] font-bold uppercase text-volt">
                               {sp.badge}
                             </span>
                             <span className="font-mono-num text-[10px] text-[#9B9BA4]">
@@ -2360,7 +2384,7 @@ export function OwnerDashboardClient() {
                           <p className="font-display text-sm font-bold text-[#FFFFFF]">
                             {sp.title}
                           </p>
-                          <p className="text-[11px] font-bold text-[#B4F224]">
+                          <p className="text-[11px] font-bold text-volt">
                             {assigningStarter === sp.id ? "Assigning..." : "Assign Now →"}
                           </p>
                         </button>
@@ -2414,7 +2438,7 @@ export function OwnerDashboardClient() {
                                 next[dIdx].dayName = e.target.value;
                                 setWorkoutDays(next);
                               }}
-                              className="flex-1 min-w-[200px] rounded-lg border border-[#9B9BA4]/20 bg-[#16161B] px-3 py-1.5 text-sm font-bold text-[#B4F224]"
+                              className="flex-1 min-w-[200px] rounded-lg border border-[#9B9BA4]/20 bg-[#16161B] px-3 py-1.5 text-sm font-bold text-volt"
                             />
                             <label className="inline-flex items-center gap-1.5 text-xs text-[#9B9BA4]">
                               <input
@@ -2425,14 +2449,14 @@ export function OwnerDashboardClient() {
                                   next[dIdx].isRestDay = e.target.checked;
                                   setWorkoutDays(next);
                                 }}
-                                className="accent-[#B4F224]"
+                                className="accent-volt"
                               />
                               Rest Day
                             </label>
                             <button
                               type="button"
                               onClick={() => setOwnerPickerDayIdx(dIdx)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#B4F224] px-3 py-1.5 text-xs font-extrabold text-[#0E0E11]"
+                              className="inline-flex items-center gap-1 rounded-lg bg-volt px-3 py-1.5 text-xs font-extrabold text-[#0E0E11]"
                             >
                               <Plus size={14} weight="bold" /> Pick From Library
                             </button>
@@ -2530,7 +2554,7 @@ export function OwnerDashboardClient() {
                                           next[dIdx].exercises[eIdx].supersetGroup = val;
                                           setWorkoutDays(next);
                                         }}
-                                        triggerClassName="rounded-lg border-[#9B9BA4]/20 px-2 py-1.5 text-xs font-bold text-[#B4F224]"
+                                        triggerClassName="rounded-lg border-[#9B9BA4]/20 px-2 py-1.5 text-xs font-bold text-volt"
                                         menuClassName="min-w-[80px]"
                                         ariaLabel="Superset Group"
                                         options={[
@@ -2548,7 +2572,7 @@ export function OwnerDashboardClient() {
                                         next[dIdx].exercises.splice(eIdx, 1);
                                         setWorkoutDays(next);
                                       }}
-                                      className="col-span-3 sm:col-span-1 flex justify-center text-[#9B9BA4] hover:text-[#B4F224]"
+                                      className="col-span-3 sm:col-span-1 flex justify-center text-[#9B9BA4] hover:text-volt"
                                     >
                                       <Trash size={15} />
                                     </button>
@@ -2581,7 +2605,7 @@ export function OwnerDashboardClient() {
                       </button>
                       <button
                         type="submit"
-                        className="rounded-full bg-[#B4F224] px-7 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                        className="rounded-full bg-volt px-7 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                       >
                         Assign Custom Plan to Member
                       </button>
@@ -2602,7 +2626,7 @@ export function OwnerDashboardClient() {
                           <button
                             type="button"
                             onClick={() => setOwnerPickerDayIdx(null)}
-                            className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-5 py-2 text-xs font-extrabold text-[#0E0E11]"
+                            className="inline-flex items-center gap-2 rounded-full bg-volt px-5 py-2 text-xs font-extrabold text-[#0E0E11]"
                           >
                             Close Library <X size={15} />
                           </button>
@@ -2642,20 +2666,32 @@ export function OwnerDashboardClient() {
                 </div>
               ) : (
                 <div className="space-y-5">
+                  {/* Diet Library: ready PDF + manual plans by goal & budget */}
+                  <DietLibraryPanel
+                    memberId={selectedMemberId}
+                    memberName={data.members.find((m) => m.id === selectedMemberId)?.name || ""}
+                    currentTitle={data.members.find((m) => m.id === selectedMemberId)?.dietPlan?.title || null}
+                    onAssigned={async (message, ok) => {
+                      setBanner(message);
+                      if (ok) await loadDashboard();
+                    }}
+                    onEdit={loadDietTemplateIntoEditor}
+                  />
+
                   {/* Primary: Upload Diet Plan PDF */}
                   {(() => {
                     const selectedMember = data.members.find((m) => m.id === selectedMemberId);
                     const currentPdf = selectedMember?.dietPdf;
                     return (
-                      <div className="rounded-3xl border border-[#B4F224]/30 bg-[#16161B] p-6 space-y-5">
+                      <div className="rounded-3xl border border-volt/30 bg-[#16161B] p-6 space-y-5">
                         <div className="flex flex-wrap items-start justify-between gap-4">
                           <div>
-                            <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224]">
-                              Quick PDF Diet Assignment
+                            <span className="text-xs font-bold uppercase tracking-widest text-volt">
+                              Custom PDF Upload
                             </span>
                             <h3 className="font-display text-xl font-extrabold mt-1">
                               Upload Diet Chart PDF for{" "}
-                              <span className="text-[#B4F224]">
+                              <span className="text-volt">
                                 {selectedMember?.name || "Member"}
                               </span>
                             </h3>
@@ -2666,9 +2702,9 @@ export function OwnerDashboardClient() {
                         </div>
 
                         {currentPdf && (
-                          <div className="rounded-2xl border border-[#B4F224]/35 bg-[#0E0E11] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div className="rounded-2xl border border-volt/35 bg-[#0E0E11] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#B4F224]/15 text-[#B4F224]">
+                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-volt/15 text-volt">
                                 <FilePdf size={24} weight="fill" />
                               </div>
                               <div className="min-w-0">
@@ -2686,14 +2722,14 @@ export function OwnerDashboardClient() {
                                 href={currentPdf.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/30 px-3.5 py-2 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224]"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#9B9BA4]/30 px-3.5 py-2 text-xs font-bold text-[#FFFFFF] hover:border-volt"
                               >
                                 <ArrowSquareOut size={14} /> View PDF
                               </a>
                               <a
                                 href={currentPdf.downloadUrl}
                                 download={currentPdf.filename}
-                                className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-3.5 py-2 text-xs font-extrabold text-[#0E0E11]"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-volt px-3.5 py-2 text-xs font-extrabold text-[#0E0E11]"
                               >
                                 <DownloadSimple size={14} weight="bold" /> Download
                               </a>
@@ -2701,7 +2737,7 @@ export function OwnerDashboardClient() {
                                 type="button"
                                 disabled={removingDietPdf}
                                 onClick={handleRemoveDietPdf}
-                                className="inline-flex items-center gap-1 rounded-full border border-[#9B9BA4]/25 px-3 py-2 text-xs font-semibold text-[#9B9BA4] hover:border-[#B4F224] hover:text-[#FFFFFF]"
+                                className="inline-flex items-center gap-1 rounded-full border border-[#9B9BA4]/25 px-3 py-2 text-xs font-semibold text-[#9B9BA4] hover:border-volt hover:text-[#FFFFFF]"
                               >
                                 <Trash size={14} /> {removingDietPdf ? "..." : "Remove"}
                               </button>
@@ -2737,8 +2773,8 @@ export function OwnerDashboardClient() {
                             </div>
                           </div>
 
-                          <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#B4F224]/45 bg-[#0E0E11] px-6 py-8 text-center cursor-pointer hover:border-[#B4F224] transition">
-                            <UploadSimple size={28} weight="bold" className="text-[#B4F224]" />
+                          <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-volt/45 bg-[#0E0E11] px-6 py-8 text-center cursor-pointer hover:border-volt transition">
+                            <UploadSimple size={28} weight="bold" className="text-volt" />
                             <p className="mt-2 text-sm font-bold text-[#FFFFFF]">
                               {dietPdfFile ? dietPdfFile.name : "Click to choose Diet Plan PDF (.pdf)"}
                             </p>
@@ -2761,7 +2797,7 @@ export function OwnerDashboardClient() {
                           <button
                             type="submit"
                             disabled={!dietPdfFile || uploadingDietPdf || !selectedMemberId}
-                            className="inline-flex items-center gap-2 rounded-full bg-[#B4F224] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-50"
+                            className="inline-flex items-center gap-2 rounded-full bg-volt px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-50"
                           >
                             <UploadSimple size={15} weight="bold" />
                             {uploadingDietPdf ? "Uploading PDF..." : "Upload Diet PDF for Member"}
@@ -2772,7 +2808,7 @@ export function OwnerDashboardClient() {
                   })()}
 
                   {/* Optional Manual Macros / Meal Editor */}
-                  <div className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-5">
+                  <div id="manual-diet-editor" className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 scroll-mt-24">
                     <button
                       type="button"
                       onClick={() => setShowManualDietForm((v) => !v)}
@@ -2786,7 +2822,7 @@ export function OwnerDashboardClient() {
                           Expand only if you also want structured calorie/meal cards alongside or instead of a PDF.
                         </p>
                       </div>
-                      <span className="rounded-full border border-[#9B9BA4]/30 px-3.5 py-1.5 text-xs font-bold text-[#B4F224]">
+                      <span className="rounded-full border border-[#9B9BA4]/30 px-3.5 py-1.5 text-xs font-bold text-volt">
                         {showManualDietForm ? "Hide Editor" : "Show Editor"}
                       </span>
                     </button>
@@ -2844,7 +2880,7 @@ export function OwnerDashboardClient() {
                         </div>
                         <button
                           type="submit"
-                          className="rounded-full bg-[#B4F224] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
+                          className="rounded-full bg-volt px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11]"
                         >
                           Save Text Diet Plan
                         </button>
@@ -2871,7 +2907,7 @@ export function OwnerDashboardClient() {
                     <div>
                       <div className="flex items-center gap-2.5">
                         <p className="font-bold">{enq.name}</p>
-                        <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B4F224]">
+                        <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[11px] font-bold text-volt">
                           {enq.goal}
                         </span>
                       </div>
@@ -2904,7 +2940,7 @@ export function OwnerDashboardClient() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
                       >
                         <WhatsappLogo size={14} weight="fill" />
                         WhatsApp
@@ -2931,7 +2967,7 @@ export function OwnerDashboardClient() {
                     <div>
                       <div className="flex items-center gap-2.5">
                         <p className="font-bold">{tr.name}</p>
-                        <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B4F224] uppercase">
+                        <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[11px] font-bold text-volt uppercase">
                           {tr.preferredBatch} batch
                         </span>
                       </div>
@@ -2962,7 +2998,7 @@ export function OwnerDashboardClient() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#B4F224] px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-extrabold text-[#0E0E11]"
                       >
                         <WhatsappLogo size={14} weight="fill" />
                         WhatsApp
@@ -2975,19 +3011,21 @@ export function OwnerDashboardClient() {
           )}
 
           {/* 9. WHATSAPP AUTOMATION & FOLLOW-UP LOG */}
+          {tab === "theme" && <ThemeSettingsPanel onMessage={(m) => setBanner(m)} />}
+
           {tab === "whatsapp" && (
             <div className="space-y-6">
-              <div className="rounded-3xl border border-[#B4F224]/35 bg-[#16161B] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="rounded-3xl border border-volt/35 bg-[#16161B] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span
                       className={`h-2.5 w-2.5 rounded-full ${
                         data.whatsapp.cloudApiConfigured
-                          ? "bg-[#B4F224]"
+                          ? "bg-volt"
                           : "bg-[#9B9BA4]"
                       }`}
                     />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-volt">
                       {data.whatsapp.cloudApiConfigured
                         ? "Meta WhatsApp Cloud API Connected (Layer 1 + Layer 2 Active)"
                         : "Layer 1 (One-Tap wa.me) Active • Cloud API Standby"}
@@ -3005,7 +3043,7 @@ export function OwnerDashboardClient() {
                   type="button"
                   disabled={runningCron}
                   onClick={handleRunDailyFollowup}
-                  className="shrink-0 rounded-full bg-[#B4F224] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-60"
+                  className="shrink-0 rounded-full bg-volt px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0E0E11] disabled:opacity-60"
                 >
                   {runningCron ? "Running Follow-Up Job..." : "Run Daily Follow-Ups Now"}
                 </button>
@@ -3027,7 +3065,7 @@ export function OwnerDashboardClient() {
                     type="button"
                     disabled={savingTemplates}
                     onClick={handleSaveTemplates}
-                    className="rounded-full bg-[#B4F224] px-5 py-2 text-xs font-extrabold text-[#0E0E11]"
+                    className="rounded-full bg-volt px-5 py-2 text-xs font-extrabold text-[#0E0E11]"
                   >
                     {savingTemplates ? "Saving..." : "Save Templates"}
                   </button>
@@ -3040,7 +3078,7 @@ export function OwnerDashboardClient() {
                       className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-4 space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#B4F224]">
+                        <span className="text-xs font-bold text-volt">
                           {tpl.label}
                         </span>
                         <label className="inline-flex items-center gap-1.5 text-xs text-[#9B9BA4]">
@@ -3052,7 +3090,7 @@ export function OwnerDashboardClient() {
                               next[idx].enabled = e.target.checked;
                               setTemplatesDraft(next);
                             }}
-                            className="accent-[#B4F224]"
+                            className="accent-volt"
                           />
                           Enabled
                         </label>
@@ -3101,7 +3139,7 @@ export function OwnerDashboardClient() {
                             <p className="font-bold text-[#FFFFFF]">{log.recipientName}</p>
                             <p className="font-mono-num text-[#9B9BA4]">+{log.whatsappNumber}</p>
                           </td>
-                          <td className="py-3 pr-4 font-mono-num text-[#B4F224]">
+                          <td className="py-3 pr-4 font-mono-num text-volt">
                             {log.templateName}
                           </td>
                           <td className="py-3 pr-4">

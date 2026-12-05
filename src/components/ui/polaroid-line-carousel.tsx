@@ -257,7 +257,7 @@ const PL_CSS = [
   ".pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#16161B}",
   ".pl-shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}",
   ".pl-note{height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;font:italic 400 13px/1.1 ui-serif,Georgia,'Times New Roman',serif;color:#0E0E11;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-  ".pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#8fc21a,#B4F224 45%,#8fc21a);box-shadow:0 2px 3px rgba(0,0,0,.25)}",
+  ".pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent-volt) 78%,#000),var(--accent-volt) 45%,color-mix(in srgb,var(--accent-volt) 78%,#000));box-shadow:0 2px 3px rgba(0,0,0,.25)}",
   ".pl-peg::after{content:'';position:absolute;left:4px;top:8px;width:2px;height:7px;background:rgba(14,14,17,.45);border-radius:1px}",
   ".pl-bar{position:absolute;left:clamp(16px,3.5vw,40px);right:clamp(16px,3.5vw,40px);bottom:clamp(14px,2.8vh,22px);display:flex;align-items:center;gap:clamp(10px,1.8vw,20px);cursor:default}",
   ".pl-cap{flex:1;min-width:0;overflow:hidden;padding-bottom:.15em}",
@@ -281,7 +281,7 @@ export default function PolaroidLineCarousel({
   sag = 46,
   swing = 1,
   autoplay = 4500,
-  string = "#B4F224",
+  string = "var(--accent-volt)",
   background = "#16161B",
   ink = "#FFFFFF",
   onChange,
@@ -494,7 +494,7 @@ export default function PolaroidLineCarousel({
     >
       <style>{PL_CSS}</style>
       <svg className="pl-string" aria-hidden="true">
-        <path ref={pathRef} fill="none" stroke={string} strokeWidth="1.5" strokeLinecap="round" />
+        <path ref={pathRef} fill="none" style={{ stroke: string }} strokeWidth="1.5" strokeLinecap="round" />
       </svg>
       {slides.map((sl, i) => (
         <div key={i} className="pl-card" data-i={i} data-on={i === active ? "1" : "0"} ref={(el) => void (cards.current[i] = el)} aria-hidden={i === active ? undefined : true}>

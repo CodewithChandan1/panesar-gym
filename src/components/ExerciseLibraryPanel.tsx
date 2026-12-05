@@ -141,7 +141,7 @@ export function ExerciseLibraryPanel({
       <div className="rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#B4F224] font-mono-num">
+            <span className="text-xs font-bold uppercase tracking-widest text-volt font-mono-num">
               {totalCatalogue.toLocaleString("en-IN")} Exercises Indexed
             </span>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold">
@@ -151,7 +151,7 @@ export function ExerciseLibraryPanel({
           <button
             type="button"
             onClick={() => setShowBodyMap((v) => !v)}
-            className="self-start sm:self-auto rounded-full border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-[#B4F224]"
+            className="self-start sm:self-auto rounded-full border border-[#9B9BA4]/25 bg-[#0E0E11] px-4 py-2 text-xs font-bold text-[#FFFFFF] hover:border-volt"
           >
             {showBodyMap ? "Hide Body Map" : "Browse By Muscle Map"}
           </button>
@@ -167,7 +167,7 @@ export function ExerciseLibraryPanel({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search ${totalCatalogue.toLocaleString("en-IN")} exercises by name, muscle (pectorals, lats, quads), or equipment...`}
-            className="w-full rounded-2xl border border-[#9B9BA4]/25 bg-[#0E0E11] pl-11 pr-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-[#B4F224] focus:outline-none"
+            className="w-full rounded-2xl border border-[#9B9BA4]/25 bg-[#0E0E11] pl-11 pr-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9B9BA4]/60 focus:border-volt focus:outline-none"
           />
         </div>
 
@@ -208,7 +208,7 @@ export function ExerciseLibraryPanel({
                       }}
                       className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
                         active
-                          ? "bg-[#B4F224] text-[#0E0E11]"
+                          ? "bg-volt text-[#0E0E11]"
                           : "bg-[#0E0E11] border border-[#9B9BA4]/20 text-[#9B9BA4] hover:text-[#FFFFFF]"
                       }`}
                     >
@@ -262,7 +262,7 @@ export function ExerciseLibraryPanel({
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9B9BA4] pt-1">
               <span>
                 Found{" "}
-                <strong className="text-[#B4F224] font-mono-num">
+                <strong className="text-volt font-mono-num">
                   {matchedCount.toLocaleString("en-IN")}
                 </strong>{" "}
                 matching exercises (Page {page} of {totalPages})
@@ -277,7 +277,7 @@ export function ExerciseLibraryPanel({
                     setSearch("");
                     setPage(1);
                   }}
-                  className="text-[#B4F224] hover:underline font-semibold"
+                  className="text-volt hover:underline font-semibold"
                 >
                   Reset filters
                 </button>
@@ -306,7 +306,7 @@ export function ExerciseLibraryPanel({
               return (
                 <div
                   key={ex.code}
-                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 flex flex-col justify-between gap-4 hover:border-[#B4F224]/60 transition"
+                  className="rounded-2xl border border-[#9B9BA4]/20 bg-[#16161B] p-5 flex flex-col justify-between gap-4 hover:border-volt/60 transition"
                 >
                   <div className="space-y-2.5">
                     <ExerciseMedia
@@ -316,11 +316,11 @@ export function ExerciseLibraryPanel({
                       variant="card"
                     />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#B4F224]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B4F224]">
+                      <span className="rounded-full bg-volt/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-volt">
                         {ex.bodyPart}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#0E0E11] px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#9B9BA4]">
-                        <Barbell size={11} className="text-[#B4F224]" />
+                        <Barbell size={11} className="text-volt" />
                         {ex.equipment}
                       </span>
                     </div>
@@ -359,8 +359,8 @@ export function ExerciseLibraryPanel({
                         onClick={() => onPickExercise(ex)}
                         className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
                           alreadyPicked
-                            ? "border border-[#B4F224] bg-[#0E0E11] text-[#B4F224]"
-                            : "bg-[#B4F224] text-[#0E0E11] hover:brightness-105"
+                            ? "border border-volt bg-[#0E0E11] text-volt"
+                            : "bg-volt text-[#0E0E11] hover:brightness-105"
                         }`}
                       >
                         {alreadyPicked ? (
@@ -392,7 +392,7 @@ export function ExerciseLibraryPanel({
                 <CaretLeft size={14} /> Previous
               </button>
               <span className="font-mono-num text-xs text-[#9B9BA4]">
-                Page <strong className="text-[#B4F224]">{page}</strong> / {totalPages}
+                Page <strong className="text-volt">{page}</strong> / {totalPages}
               </span>
               <button
                 type="button"
@@ -418,12 +418,12 @@ export function ExerciseLibraryPanel({
             onClick={() => setDetailEx(null)}
           >
             <div
-              className="max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-3xl border border-[#B4F224]/40 bg-[#16161B] p-6 sm:p-7 space-y-5"
+              className="max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-3xl border border-volt/40 bg-[#16161B] p-6 sm:p-7 space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-volt">
                     #{detailEx.code} • {detailEx.bodyPart} • {detailEx.category}
                   </span>
                   <h3 className="mt-1 font-display text-2xl font-extrabold">
@@ -464,7 +464,7 @@ export function ExerciseLibraryPanel({
 
               {detailEx.secondaryMuscles?.length > 0 && (
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-volt">
                     Secondary Muscles
                   </p>
                   <p className="mt-1 text-sm text-[#9B9BA4] capitalize">
@@ -474,7 +474,7 @@ export function ExerciseLibraryPanel({
               )}
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#B4F224] mb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-volt mb-2">
                   Step-by-Step Instructions
                 </p>
                 <ol className="space-y-2 text-sm list-decimal list-inside">
@@ -487,8 +487,8 @@ export function ExerciseLibraryPanel({
               </div>
 
               {detailEx.tips && (
-                <div className="rounded-xl border border-[#B4F224]/25 bg-[#0E0E11] p-3.5 text-xs text-[#9B9BA4]">
-                  <strong className="text-[#B4F224]">Overview:</strong> {detailEx.tips}
+                <div className="rounded-xl border border-volt/25 bg-[#0E0E11] p-3.5 text-xs text-[#9B9BA4]">
+                  <strong className="text-volt">Overview:</strong> {detailEx.tips}
                 </div>
               )}
 
