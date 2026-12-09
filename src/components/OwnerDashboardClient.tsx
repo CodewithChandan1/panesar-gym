@@ -38,6 +38,7 @@ import { BrandLogo } from "./BrandLogo";
 import { ExerciseLibraryPanel, type LibraryExercise } from "./ExerciseLibraryPanel";
 import { ExerciseMedia } from "./ExerciseMedia";
 import { DietLibraryPanel } from "./DietLibraryPanel";
+import { MemberAttendanceHistory } from "./MemberAttendanceHistory";
 import { ThemeSettingsPanel } from "./ThemeSettingsPanel";
 import { templateToMealsText, type DietTemplate } from "@/lib/diet-templates";
 import { ThemedSelect } from "./ThemedSelect";
@@ -269,6 +270,10 @@ export function OwnerDashboardClient() {
   }));
   const [submittingManual, setSubmittingManual] = useState(false);
   const [togglingMemberId, setTogglingMemberId] = useState<string | null>(null);
+  const [attendanceViewMode, setAttendanceViewMode] = useState<"recent" | "member">("recent");
+  const [historyMemberId, setHistoryMemberId] = useState("");
+  const [historyModalMemberId, setHistoryModalMemberId] = useState<string | null>(null);
+  const [attendanceRefreshKey, setAttendanceRefreshKey] = useState(0);
 
   // Fees Entry Form
   const [feeMode, setFeeMode] = useState<"record_fee" | "add_member">("record_fee");
@@ -499,6 +504,7 @@ export function OwnerDashboardClient() {
       } else {
         setBanner("Manual attendance recorded and marked as Manual — by Admin.");
         setManualForm((p) => ({ ...p, manualNote: "" }));
+        setAttendanceRefreshKey((k) => k + 1);
         await loadDashboard();
       }
     } finally {
@@ -536,6 +542,7 @@ export function OwnerDashboardClient() {
         } else {
           setBanner(`${member.name} marked ABSENT for today.`);
         }
+        setAttendanceRefreshKey((k) => k + 1);
         await loadDashboard();
       }
     } finally {
@@ -1411,6 +1418,15 @@ export function OwnerDashboardClient() {
                               </button>
                               <button
                                 type="button"
+                                onClick={() => setHistoryModalMemberId(m.id)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-volt/35 bg-volt/10 px-2.5 py-1.5 text-[11px] font-bold text-volt hover:bg-volt hover:text-[#0E0E11] transition"
+                                title="View Week / Month / Year Attendance"
+                              >
+                                <CalendarCheck size={13} weight="bold" />
+                                History
+                              </button>
+                              <button
+                                type="button"
                                 onClick={() => {
                                   setManualForm((p) => ({ ...p, memberId: m.id }));
                                   setTab("manual_attendance");
@@ -1684,10 +1700,12 @@ export function OwnerDashboardClient() {
               </form>
 
               <div className="lg:col-span-7 rounded-3xl border border-[#9B9BA4]/20 bg-[#16161B] p-6 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="font-display text-lg font-bold">
-                      Recent Gate &amp; Manual Attendance Log
+                      {attendanceViewMode === "member"
+                        ? "Member Attendance (Week / Month / Year)"
+                        : "Recent Gate & Manual Attendance Log"}
                     </h3>
                     <p className="text-xs text-[#9B9BA4]">
                       Currently inside gym:{" "}
@@ -1696,7 +1714,45 @@ export function OwnerDashboardClient() {
                       </span>
                     </p>
                   </div>
+                  <div className="inline-flex rounded-xl border border-[#9B9BA4]/25 bg-[#0E0E11] p-1">
+                    <button
+                      type="button"
+                      onClick={() => setAttendanceViewMode("recent")}
+                      className={`rounded-lg px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition ${
+                        attendanceViewMode === "recent"
+                          ? "bg-volt text-[#0E0E11]"
+                          : "text-[#9B9BA4] hover:text-[#FFFFFF]"
+                      }`}
+                    >
+                      All Recent
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAttendanceViewMode("member")}
+                      className={`rounded-lg px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition ${
+                        attendanceViewMode === "member"
+                          ? "bg-volt text-[#0E0E11]"
+                          : "text-[#9B9BA4] hover:text-[#FFFFFF]"
+                      }`}
+                    >
+                      Member Report
+                    </button>
+                  </div>
                 </div>
+
+                {attendanceViewMode === "member" ? (
+                  <MemberAttendanceHistory
+                    members={data.members}
+                    memberId={
+                      historyMemberId ||
+                      manualForm.memberId ||
+                      data.members[0]?.id ||
+                      ""
+                    }
+                    onChangeMemberId={setHistoryMemberId}
+                    refreshKey={attendanceRefreshKey}
+                  />
+                ) : (
                 <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="border-b border-[#9B9BA4]/15 uppercase text-[#9B9BA4]">
@@ -1712,8 +1768,17 @@ export function OwnerDashboardClient() {
                       {data.recentAttendances.map((att) => (
                         <tr key={att._id} className="hover:bg-[#0E0E11]/50">
                           <td className="py-3 pr-3">
-                            <p className="font-bold text-[#FFFFFF]">{att.memberName}</p>
-                            <p className="text-[11px] uppercase text-[#9B9BA4]">{att.batch}</p>
+                            <button
+                              type="button"
+                              onClick={() => setHistoryModalMemberId(att.userId)}
+                              className="text-left group"
+                              title="View full Week / Month / Year attendance"
+                            >
+                              <p className="font-bold text-[#FFFFFF] group-hover:text-volt transition">
+                                {att.memberName}
+                              </p>
+                              <p className="text-[11px] uppercase text-[#9B9BA4]">{att.batch}</p>
+                            </button>
                           </td>
                           <td className="py-3 pr-3 font-mono-num text-[#9B9BA4] whitespace-nowrap">
                             {formatDateIN(att.dateKey)}
@@ -1744,6 +1809,7 @@ export function OwnerDashboardClient() {
                     </tbody>
                   </table>
                 </div>
+                )}
               </div>
             </div>
           )}
@@ -3160,6 +3226,27 @@ export function OwnerDashboardClient() {
           )}
         </main>
       </div>
+
+      {/* Member Week / Month / Year Attendance Modal */}
+      {historyModalMemberId && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0E0E11]/85 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 flex items-start justify-center"
+          onClick={() => setHistoryModalMemberId(null)}
+        >
+          <div
+            className="w-full max-w-4xl rounded-3xl border border-volt/30 bg-[#16161B] p-5 sm:p-7 my-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <MemberAttendanceHistory
+              members={data.members}
+              memberId={historyModalMemberId}
+              onChangeMemberId={setHistoryModalMemberId}
+              onClose={() => setHistoryModalMemberId(null)}
+              refreshKey={attendanceRefreshKey}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
