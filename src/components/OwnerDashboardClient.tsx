@@ -1544,7 +1544,7 @@ export function OwnerDashboardClient() {
                 <div className="space-y-2 flex flex-col items-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/panesar-logo.jpg"
+                    src="/images/panesar-logo.webp"
                     alt="Panesar Gym Emblem"
                     className="h-20 w-20 rounded-full border-2 border-volt object-cover scale-[1.04]"
                   />

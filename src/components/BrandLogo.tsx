@@ -6,8 +6,11 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
       <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-volt/70 bg-[#0E0E11] shadow-[0_0_20px_color-mix(in_oklab,var(--accent-volt)_18%,transparent)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/panesar-logo.jpg"
+          src="/images/panesar-logo-sm.webp"
           alt="Panesar Gym Unisex Logo"
+          width={48}
+          height={48}
+          decoding="async"
           className="h-full w-full object-cover object-center scale-[1.06]"
         />
       </div>

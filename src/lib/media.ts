@@ -78,28 +78,28 @@ export function getSiteMediaManifest(): SiteMediaManifest {
       "General exercise guidance is included for every member. Dedicated 1-on-1 Personal Training is separate — price on discussion (talk to us).",
     experience: `${SITE_STATS.yearsExperience}+ Years Coaching`,
     instagram: "https://www.instagram.com/panesar_gym_unisex/",
-    image: trainerIg || "/images/generated/trainer-1.jpg",
+    image: trainerIg || "/images/generated/trainer-1.webp",
   };
 
   const defaultGallery = [
     {
       slot: "gallery-1",
-      src: "/images/generated/gallery-1.jpg",
+      src: "/images/generated/gallery-1.webp",
       caption: "Smith Machine, Cable Crossover & Free-Weight Floor",
     },
     {
       slot: "gallery-2",
-      src: "/images/generated/gallery-2.jpg",
+      src: "/images/generated/gallery-2.webp",
       caption: "Coach Avtar Singh Training With Members",
     },
     {
       slot: "gallery-3",
-      src: "/images/generated/gallery-3.jpg",
+      src: "/images/generated/gallery-3.webp",
       caption: "Head Coach Avtar Singh on the Panesar Gym Floor",
     },
     {
       slot: "gallery-4",
-      src: "/images/generated/gallery-4.jpg",
+      src: "/images/generated/gallery-4.webp",
       caption: "Panesar Gym Entrance — Ladhewali Road",
     },
   ];
@@ -131,9 +131,9 @@ export function getSiteMediaManifest(): SiteMediaManifest {
   });
 
   return {
-    heroImage: heroIg || "/images/generated/hero-gym.jpg",
+    heroImage: heroIg || "/images/generated/hero-gym.webp",
     heroVideo: "/media/hero-loop.mp4",
-    aboutImage: aboutIg || "/images/generated/about-gym.jpg",
+    aboutImage: aboutIg || "/images/generated/about-gym.webp",
     aboutVideo: "/media/about-loop.mp4",
     trainer,
     gallery: gallery.slice(0, 8),

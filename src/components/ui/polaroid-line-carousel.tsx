@@ -505,6 +505,8 @@ export default function PolaroidLineCarousel({
                 <img
                   src={srcs[i]}
                   alt={sl.alt || sl.title || ""}
+                  loading="lazy"
+                  decoding="async"
                   style={sl.focus ? { objectPosition: sl.focus } : undefined}
                   draggable={false}
                 />

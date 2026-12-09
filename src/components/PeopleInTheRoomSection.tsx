@@ -62,7 +62,7 @@ function EventCard({
 const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   {
     id: "pg-floor-smith-1",
-    src: "/images/instagram/gallery-1.jpg",
+    src: "/images/instagram/gallery-1.webp",
     alt: "Smith machine, cable crossover, and free-weight floor inside Panesar Gym",
     album: "Floor, Racks & Smith Zone",
     width: 1024,
@@ -71,7 +71,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-coach-member-1",
-    src: "/images/instagram/gallery-2.png",
+    src: "/images/instagram/gallery-2.webp",
     alt: "Head Coach Avtar Singh guiding and posing with a Panesar Gym member",
     album: "Coach Avtar Singh",
     width: 141,
@@ -80,7 +80,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-cardio-floor-1",
-    src: "/images/instagram/about.jpg",
+    src: "/images/instagram/about.webp",
     alt: "Cardio deck, treadmills, and dumbbell rack inside Panesar Gym Jalandhar",
     album: "Cardio & Dumbbell Deck",
     width: 1024,
@@ -89,7 +89,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-trainer-portrait-1",
-    src: "/images/instagram/trainer.jpg",
+    src: "/images/instagram/trainer.webp",
     alt: "Head Coach Avtar Singh in front of gym trophies and medals at Panesar Gym",
     album: "Head Coach Avtar Singh",
     width: 765,
@@ -98,7 +98,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-gen-racks-1",
-    src: "/images/generated/gallery-1.jpg",
+    src: "/images/generated/gallery-1.webp",
     alt: "Calibrated barbell and dumbbell rack zone inside Panesar Gym",
     album: "Free-Weight Racks",
     width: 1200,
@@ -107,7 +107,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-coach-pose-1",
-    src: "/images/instagram/gallery-3.png",
+    src: "/images/instagram/gallery-3.webp",
     alt: "Coach Avtar Singh double biceps pose on the Panesar Gym floor",
     album: "Strength & Physique",
     width: 141,
@@ -116,7 +116,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-gen-turf-1",
-    src: "/images/generated/gallery-2.jpg",
+    src: "/images/generated/gallery-2.webp",
     alt: "Battle ropes and functional conditioning area",
     album: "Conditioning Zone",
     width: 1200,
@@ -125,7 +125,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-entrance-1",
-    src: "/images/instagram/gallery-4.png",
+    src: "/images/instagram/gallery-4.webp",
     alt: "Panesar Gym building exterior at GNDU RC, Ladhewali Road",
     album: "Ladhewali Road Entrance",
     width: 141,
@@ -134,7 +134,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-coach-red-1",
-    src: "/images/instagram/gallery-5.png",
+    src: "/images/instagram/gallery-5.webp",
     alt: "Head Coach Avtar Singh flexing by loaded plates and benches",
     album: "Personal Guidance Floor",
     width: 141,
@@ -143,7 +143,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-gen-deadlift-1",
-    src: "/images/generated/gallery-3.jpg",
+    src: "/images/generated/gallery-3.webp",
     alt: "Olympic lifting plates and squat rack station",
     album: "Olympic Lifting Zone",
     width: 1200,
@@ -152,7 +152,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-gen-cable-1",
-    src: "/images/generated/gallery-4.jpg",
+    src: "/images/generated/gallery-4.webp",
     alt: "Cable crossover machines during evening training batch",
     album: "Cable & Hypertrophy",
     width: 1200,
@@ -161,7 +161,7 @@ const STATIC_GYM_INITIAL_PHOTOS: EventPhoto[] = [
   },
   {
     id: "pg-about-gen-1",
-    src: "/images/generated/about-gym.jpg",
+    src: "/images/generated/about-gym.webp",
     alt: "Evening workout crowd training across Panesar Unisex Gym floor",
     album: "Evening Batch Energy",
     width: 1200,

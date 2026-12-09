@@ -50,7 +50,7 @@ function SignupFormContent() {
 
   return (
     <AuthSplitShell
-      imageSrc="/images/generated/hero-gym.jpg"
+      imageSrc="/images/generated/hero-gym.webp"
       imageAlt="Strength athlete training inside Panesar Gym"
       imageFocus="55% center"
       maxWidthClass="max-w-[440px]"

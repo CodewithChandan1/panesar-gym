@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { connectDB } from "@/lib/db";
 import { Setting } from "@/models";
 import { DEFAULT_ACCENT, isAccentUsable, normalizeHex } from "./theme-shared";
@@ -14,23 +15,25 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   ]);
 }
 
+const fetchCachedThemeAccent = unstable_cache(
+  async (): Promise<string> => {
+    await connectDB();
+    const doc = (await Setting.collection.findOne(
+      { key: THEME_KEY },
+      { projection: { accentColor: 1 } }
+    )) as { accentColor?: string } | null;
+    const hex = normalizeHex(doc?.accentColor || "");
+    return hex && isAccentUsable(hex) ? hex : DEFAULT_ACCENT;
+  },
+  ["site-theme-accent"],
+  { revalidate: 300, tags: ["site-theme"] }
+);
+
 /** Site accent colour (falls back to Volt Green if DB is slow/unavailable). */
 export async function getThemeAccent(): Promise<string> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.accent;
   try {
-    const accent = await withTimeout(
-      (async () => {
-        await connectDB();
-        // Native driver: independent of the (possibly hot-reload-cached) Mongoose schema
-        const doc = (await Setting.collection.findOne(
-          { key: THEME_KEY },
-          { projection: { accentColor: 1 } }
-        )) as { accentColor?: string } | null;
-        const hex = normalizeHex(doc?.accentColor || "");
-        return hex && isAccentUsable(hex) ? hex : DEFAULT_ACCENT;
-      })(),
-      5000
-    );
+    const accent = await withTimeout(fetchCachedThemeAccent(), 1200);
     cache = { accent, at: Date.now() };
     return accent;
   } catch {

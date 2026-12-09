@@ -50,7 +50,7 @@ function LoginFormContent() {
 
   return (
     <AuthSplitShell
-      imageSrc="/images/generated/gallery-2.jpg"
+      imageSrc="/images/generated/gallery-2.webp"
       imageAlt="Athlete training with battle ropes in Panesar Gym"
       imageFocus="35% center"
       maxWidthClass="max-w-[390px]"

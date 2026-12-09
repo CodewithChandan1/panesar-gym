@@ -59,6 +59,19 @@ function loadFullExerciseSeed(): CatalogExerciseSeed[] {
 export async function runSeed(): Promise<void> {
   await connectDB();
 
+  // Fast path: once plans, exercises, templates, and users exist, skip heavy JSON reads and upserts.
+  const [planCount, exCount, tplExistingCount, userCount] = await Promise.all([
+    Plan.estimatedDocumentCount(),
+    Exercise.estimatedDocumentCount(),
+    WhatsAppTemplateConfig.estimatedDocumentCount(),
+    User.estimatedDocumentCount(),
+  ]);
+  if (planCount >= 3 && exCount >= 5000 && tplExistingCount > 0 && userCount > 0) {
+    return;
+  }
+
+  let fullExercises: CatalogExerciseSeed[] | null = null;
+
   // 1. Plans (Real Panesar Gym Prices: ₹1,200 / ₹3,000 / ₹11,000)
   const realPlans = [
     {
@@ -122,21 +135,23 @@ export async function runSeed(): Promise<void> {
   }
 
   // 2. Exercises catalogue (full 5,632 openGym-extracted exercises)
-  const fullExercises = loadFullExerciseSeed();
-  const exCount = await Exercise.countDocuments();
-  if (exCount < fullExercises.length) {
-    // Remove old small EX-* placeholder set if upgrading to full 5,632 openGym catalogue
-    if (fullExercises.length > 500 && exCount < 500) {
-      await Exercise.deleteMany({ code: /^EX-/ });
-    }
-    const existingCodes = new Set(
-      (await Exercise.find({}, { code: 1 }).lean()).map((e) => e.code)
-    );
-    const missing = fullExercises.filter((ex) => !existingCodes.has(ex.code));
-    if (missing.length > 0) {
-      // Batch insert for speed
-      for (let i = 0; i < missing.length; i += 1000) {
-        await Exercise.insertMany(missing.slice(i, i + 1000), { ordered: false });
+  const exactExCount = await Exercise.countDocuments();
+  if (exactExCount < 5000) {
+    fullExercises = loadFullExerciseSeed();
+    if (exactExCount < fullExercises.length) {
+      // Remove old small EX-* placeholder set if upgrading to full 5,632 openGym catalogue
+      if (fullExercises.length > 500 && exactExCount < 500) {
+        await Exercise.deleteMany({ code: /^EX-/ });
+      }
+      const existingCodes = new Set(
+        (await Exercise.find({}, { code: 1 }).lean()).map((e) => e.code)
+      );
+      const missing = fullExercises.filter((ex) => !existingCodes.has(ex.code));
+      if (missing.length > 0) {
+        // Batch insert for speed
+        for (let i = 0; i < missing.length; i += 1000) {
+          await Exercise.insertMany(missing.slice(i, i + 1000), { ordered: false });
+        }
       }
     }
   }
@@ -148,8 +163,8 @@ export async function runSeed(): Promise<void> {
   }
 
   // 4. Owner & Demo Members
-  const userCount = await User.countDocuments();
-  if (userCount > 0) {
+  const exactUserCount = await User.countDocuments();
+  if (exactUserCount > 0) {
     await ensureMemberOpenGymSeedData();
     return;
   }
@@ -362,7 +377,10 @@ export async function runSeed(): Promise<void> {
   }
 
   // Assign openGym-structured Workout Plan & Diet Plan to primary demo member + first few members
-  const starterHydrated = hydrateStarterPlan(STARTER_PLANS[0], fullExercises);
+  const starterHydrated = hydrateStarterPlan(
+    STARTER_PLANS[0],
+    fullExercises ?? loadFullExerciseSeed()
+  );
 
   for (const member of createdUsers.slice(0, 4)) {
     await WorkoutPlan.create({

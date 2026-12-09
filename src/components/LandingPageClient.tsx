@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -28,9 +29,35 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { BrandLogo } from "./BrandLogo";
-import { FitnessCalculators } from "./FitnessCalculators";
-import { PeopleInTheRoomSection } from "./PeopleInTheRoomSection";
-import PolaroidLineCarousel, { type Slide as PolaroidSlide } from "@/components/ui/polaroid-line-carousel";
+import type { Slide as PolaroidSlide } from "@/components/ui/polaroid-line-carousel";
+
+const FitnessCalculators = dynamic(
+  () => import("./FitnessCalculators").then((m) => m.FitnessCalculators),
+  {
+    loading: () => (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+        <div className="h-[420px] rounded-3xl border border-[#9B9BA4]/15 bg-[#16161B]" />
+      </div>
+    ),
+  }
+);
+const PeopleInTheRoomSection = dynamic(
+  () => import("./PeopleInTheRoomSection").then((m) => m.PeopleInTheRoomSection),
+  {
+    loading: () => (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+        <div className="h-[460px] rounded-3xl border border-[#9B9BA4]/15 bg-[#16161B]" />
+      </div>
+    ),
+  }
+);
+const PolaroidLineCarousel = dynamic(
+  () => import("@/components/ui/polaroid-line-carousel"),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full bg-[#16161B]" />,
+  }
+);
 import { ThemedSelect } from "./ThemedSelect";
 import { AnimatedCounter, RevealBlock } from "./MotionPrimitives";
 import { REVIEWS, REVIEW_LINKS, SITE_STATS } from "@/config/site-content";
@@ -111,19 +138,19 @@ const FAQS = [
 
 const HERO_SLIDES = [
   {
-    src: "/images/generated/hero-athlete.jpg",
+    src: "/images/generated/hero-athlete.webp",
     alt: "Athlete clapping chalk dust inside Panesar Gym",
     focus: "object-[70%_20%] sm:object-[64%_center]",
     label: "Strength & Grit",
   },
   {
-    src: "/images/generated/hero-ropes.jpg",
+    src: "/images/generated/hero-ropes.webp",
     alt: "Conditioning athlete training with battle ropes at Panesar Gym",
     focus: "object-[68%_25%] sm:object-[62%_center]",
     label: "Conditioning",
   },
   {
-    src: "/images/generated/hero-barbell.jpg",
+    src: "/images/generated/hero-barbell.webp",
     alt: "Heavy Olympic barbell deadlift setup at Panesar Gym",
     focus: "object-[72%_20%] sm:object-[64%_center]",
     label: "Powerlifting",
@@ -201,7 +228,7 @@ export function LandingPageClient({
         focus: "50% 18%",
       },
       {
-        image: "/images/instagram/gallery-5.png",
+        image: "/images/instagram/gallery-5.webp",
         title: "Plate & Form Zone",
         caption: "Personal spotting and posture coaching right on the floor.",
         focus: "50% 22%",
@@ -494,7 +521,9 @@ export function LandingPageClient({
               key={HERO_SLIDES[activeHeroSlide].src}
               src={HERO_SLIDES[activeHeroSlide].src}
               alt={HERO_SLIDES[activeHeroSlide].alt}
-              initial={{ opacity: 0, scale: 1.04 }}
+              fetchPriority="high"
+              decoding="async"
+              initial={activeHeroSlide === 0 ? false : { opacity: 0, scale: 1.04 }}
               animate={{ opacity: 0.92, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.9, ease: "easeInOut" }}
@@ -1133,6 +1162,8 @@ export function LandingPageClient({
               <img
                 src={media.trainer.image}
                 alt={media.trainer.name}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E11] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#16161B]/60" />
@@ -1290,6 +1321,8 @@ export function LandingPageClient({
                     <img
                       src={REVIEWS[activeTestimonial].photo}
                       alt={REVIEWS[activeTestimonial].name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-11 w-11 rounded-full object-cover border-2 border-volt"
                     />
                   ) : (

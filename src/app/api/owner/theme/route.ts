@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { getSession } from "@/lib/auth";
 import { getThemeAccent, setThemeAccent } from "@/lib/theme";
 import {
@@ -43,6 +44,7 @@ export async function POST(req: Request) {
   }
   try {
     const accent = await setThemeAccent(hex, session.name);
+    revalidateTag("site-theme", "max");
     return NextResponse.json({ ok: true, accent });
   } catch (error) {
     console.error("Theme save error:", error);

@@ -1,4 +1,5 @@
 import React from "react";
+import { unstable_cache } from "next/cache";
 import { connectDB } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
 import { getSession } from "@/lib/auth";
@@ -10,77 +11,98 @@ import { getPublicSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
-  const media = getSiteMediaManifest();
-  let plans: PublicPlan[] = [
-    {
-      _id: "monthly",
-      name: "Monthly Grind",
-      slug: "monthly",
-      durationDays: 30,
-      priceInr: 1200,
-      description: "Full unisex floor access across morning (5:30–11 AM) & evening (4–10 PM) batches.",
-      features: [
-        "Unisex Gym Floor & Pro Equipment",
-        "Cardio & Functional Turf Access",
-        "Gate QR Digital Punch In / Punch Out",
-        "Exercise Guidance by Coach Avtar Singh",
-      ],
-      isPopular: false,
-    },
-    {
-      _id: "quarterly",
-      name: "Quarterly Transformation",
-      slug: "quarterly",
-      durationDays: 90,
-      priceInr: 3000,
-      description:
-        "Best-value 3-month commitment with structured workout splits, diet chart & progress tracking.",
-      features: [
-        "Everything in Monthly Grind (Save ₹600)",
-        "Custom Weekly Workout Plan (Dashboard)",
-        "Diet & Macro Chart + Progress Analytics",
-        "Hands-on Form Demonstration by Avtar Singh",
-        "Priority WhatsApp Renewal Reminders",
-      ],
-      isPopular: true,
-    },
-    {
-      _id: "yearly",
-      name: "Annual Elite",
-      slug: "yearly",
-      durationDays: 365,
-      priceInr: 11000,
-      description:
-        "12-month strength & fitness commitment at our lowest annual price.",
-      features: [
-        "Full 365-Day Unrestricted Access",
-        "Ongoing Workout & Diet Plan Updates",
-        "1-Day Guest Trial Passes for Friends",
-        "1RM & Body-Weight Goal Tracking",
-        "Best Value — Save ₹3,400 Annually",
-      ],
-      isPopular: false,
-    },
-  ];
+const DEFAULT_PLANS: PublicPlan[] = [
+  {
+    _id: "monthly",
+    name: "Monthly Grind",
+    slug: "monthly",
+    durationDays: 30,
+    priceInr: 1200,
+    description: "Full unisex floor access across morning (5:30–11 AM) & evening (4–10 PM) batches.",
+    features: [
+      "Unisex Gym Floor & Pro Equipment",
+      "Cardio & Functional Turf Access",
+      "Gate QR Digital Punch In / Punch Out",
+      "Exercise Guidance by Coach Avtar Singh",
+    ],
+    isPopular: false,
+  },
+  {
+    _id: "quarterly",
+    name: "Quarterly Transformation",
+    slug: "quarterly",
+    durationDays: 90,
+    priceInr: 3000,
+    description:
+      "Best-value 3-month commitment with structured workout splits, diet chart & progress tracking.",
+    features: [
+      "Everything in Monthly Grind (Save ₹600)",
+      "Custom Weekly Workout Plan (Dashboard)",
+      "Diet & Macro Chart + Progress Analytics",
+      "Hands-on Form Demonstration by Avtar Singh",
+      "Priority WhatsApp Renewal Reminders",
+    ],
+    isPopular: true,
+  },
+  {
+    _id: "yearly",
+    name: "Annual Elite",
+    slug: "yearly",
+    durationDays: 365,
+    priceInr: 11000,
+    description:
+      "12-month strength & fitness commitment at our lowest annual price.",
+    features: [
+      "Full 365-Day Unrestricted Access",
+      "Ongoing Workout & Diet Plan Updates",
+      "1-Day Guest Trial Passes for Friends",
+      "1RM & Body-Weight Goal Tracking",
+      "Best Value — Save ₹3,400 Annually",
+    ],
+    isPopular: false,
+  },
+];
 
-  try {
+const getCachedPublicPlans = unstable_cache(
+  async (): Promise<PublicPlan[]> => {
     await connectDB();
-    await ensureSeeded();
-    const dbPlans = await Plan.find({ isActive: true })
+    let dbPlans = await Plan.find({ isActive: true })
       .sort({ durationDays: 1 })
       .lean();
-    if (dbPlans.length > 0) {
-      plans = dbPlans.map((p) => ({
-        _id: String(p._id),
-        name: p.name,
-        slug: p.slug,
-        durationDays: p.durationDays,
-        priceInr: p.priceInr,
-        description: p.description,
-        features: p.features,
-        isPopular: p.isPopular,
-      }));
+    if (dbPlans.length === 0) {
+      await ensureSeeded();
+      dbPlans = await Plan.find({ isActive: true })
+        .sort({ durationDays: 1 })
+        .lean();
+    }
+    return dbPlans.map((p) => ({
+      _id: String(p._id),
+      name: p.name,
+      slug: p.slug,
+      durationDays: p.durationDays,
+      priceInr: p.priceInr,
+      description: p.description,
+      features: p.features,
+      isPopular: p.isPopular,
+    }));
+  },
+  ["public-plans"],
+  { revalidate: 300, tags: ["plans"] }
+);
+
+export default async function HomePage() {
+  const media = getSiteMediaManifest();
+  let plans: PublicPlan[] = DEFAULT_PLANS;
+
+  try {
+    const cachedPlans = await Promise.race([
+      getCachedPublicPlans(),
+      new Promise<PublicPlan[]>((_, reject) =>
+        setTimeout(() => reject(new Error("plans timeout")), 1500)
+      ),
+    ]);
+    if (cachedPlans.length > 0) {
+      plans = cachedPlans;
     }
   } catch (err) {
     console.warn("HomePage DB fallback active:", err);
