@@ -11,6 +11,8 @@ import {
   calculateOneRepMax,
   calculateTDEE,
   calculateWaterIntake,
+  cmToFeetInches,
+  feetInchesToCm,
   type ActivityLevel,
   type Gender,
   type MacroPreset,
@@ -53,10 +55,109 @@ export function FitnessCalculators() {
   const [gender, setGender] = useState<Gender>("male");
   const [age, setAge] = useState<number>(25);
   const [weightKg, setWeightKg] = useState<number>(74);
+  const [heightUnit, setHeightUnit] = useState<"ft" | "cm">("ft");
+  const [heightFeet, setHeightFeet] = useState<number>(5);
+  const [heightInches, setHeightInches] = useState<number>(9);
   const [heightCm, setHeightCm] = useState<number>(175);
-  const [waistCm, setWaistCm] = useState<number>(82);
-  const [neckCm, setNeckCm] = useState<number>(38);
-  const [hipCm, setHipCm] = useState<number>(95);
+
+  function handleFeetInchesChange(nextFeet: number, nextInches: number) {
+    const safeFeet = Math.max(3, Math.min(8, Number.isFinite(nextFeet) ? nextFeet : 5));
+    const safeInches = Math.max(0, Math.min(11, Number.isFinite(nextInches) ? nextInches : 0));
+    setHeightFeet(safeFeet);
+    setHeightInches(safeInches);
+    setHeightCm(Math.round(feetInchesToCm(safeFeet, safeInches)));
+  }
+
+  function handleCmChange(nextCm: number) {
+    const safeCm = Number.isFinite(nextCm) ? nextCm : 170;
+    setHeightCm(safeCm);
+    const converted = cmToFeetInches(Math.max(90, Math.min(240, safeCm)));
+    setHeightFeet(converted.feet);
+    setHeightInches(Math.round(converted.inches));
+  }
+
+  function renderHeightInput(compact = false) {
+    return (
+      <div>
+        <div className="flex h-6 items-center justify-between gap-2 mb-2">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] whitespace-nowrap">
+            Height ({heightUnit === "ft" ? "ft / in" : "cm"})
+          </label>
+          <div className="inline-flex shrink-0 rounded-lg border border-[#9B9BA4]/20 bg-[#0E0E11] p-0.5 text-[10px] font-bold uppercase leading-none">
+            <button
+              type="button"
+              onClick={() => setHeightUnit("ft")}
+              className={`rounded-md px-1.5 py-0.5 transition ${
+                heightUnit === "ft" ? "bg-volt text-[#0E0E11]" : "text-[#9B9BA4] hover:text-[#FFFFFF]"
+              }`}
+            >
+              ft
+            </button>
+            <button
+              type="button"
+              onClick={() => setHeightUnit("cm")}
+              className={`rounded-md px-1.5 py-0.5 transition ${
+                heightUnit === "cm" ? "bg-volt text-[#0E0E11]" : "text-[#9B9BA4] hover:text-[#FFFFFF]"
+              }`}
+            >
+              cm
+            </button>
+          </div>
+        </div>
+        {heightUnit === "ft" ? (
+          <div className="grid grid-cols-2 gap-2">
+            <div className="relative">
+              <input
+                type="number"
+                min={3}
+                max={8}
+                aria-label="Height feet"
+                value={heightFeet}
+                onChange={(e) => handleFeetInchesChange(Number(e.target.value), heightInches)}
+                className={`w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] ${
+                  compact ? "pl-3 pr-7" : "pl-3.5 pr-8"
+                } py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none`}
+              />
+              <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-[#9B9BA4]">
+                ft
+              </span>
+            </div>
+            <div className="relative">
+              <input
+                type="number"
+                min={0}
+                max={11}
+                aria-label="Height inches"
+                value={heightInches}
+                onChange={(e) => handleFeetInchesChange(heightFeet, Number(e.target.value))}
+                className={`w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] ${
+                  compact ? "pl-3 pr-7" : "pl-3.5 pr-8"
+                } py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none`}
+              />
+              <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-[#9B9BA4]">
+                in
+              </span>
+            </div>
+          </div>
+        ) : (
+          <input
+            type="number"
+            aria-label="Height in cm"
+            value={heightCm}
+            onChange={(e) => handleCmChange(Number(e.target.value))}
+            className={`w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] ${
+              compact ? "px-3" : "px-4"
+            } py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none`}
+          />
+        )}
+        <p className="mt-1 text-[10px] font-mono-num text-[#9B9BA4]">
+          {heightUnit === "ft"
+            ? `= ${Math.round(heightCm)} cm`
+            : `= ${heightFeet}′ ${heightInches}″`}
+        </p>
+      </div>
+    );
+  }
 
   // Calories & Macros state
   const [activityLevel, setActivityLevel] = useState<ActivityLevel>("active");
@@ -78,18 +179,17 @@ export function FitnessCalculators() {
         gender,
         w,
         {
-          waistCm: Math.max(50, waistCm || 80),
-          neckCm: Math.max(25, neckCm || 37),
+          waistCm: 80,
+          neckCm: 37,
           heightCm: h,
-          hipCm: gender === "female" ? Math.max(60, hipCm || 95) : undefined,
         },
-        "us_navy"
+        "bmi_derived"
       );
       return { bmi, ideal, bf };
     } catch {
       return null;
     }
-  }, [weightKg, heightCm, gender, waistCm, neckCm, hipCm]);
+  }, [weightKg, heightCm, gender]);
 
   const caloriesOutput = useMemo(() => {
     const w = Math.max(30, Math.min(250, weightKg || 70));
@@ -215,56 +315,19 @@ export function FitnessCalculators() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 items-start">
+              {renderHeightInput(false)}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
-                  Height (cm)
+                <label className="flex h-6 items-center text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
+                  Age
                 </label>
                 <input
                   type="number"
-                  value={heightCm}
-                  onChange={(e) => setHeightCm(Number(e.target.value))}
+                  value={age}
+                  onChange={(e) => setAge(Number(e.target.value))}
                   className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
-                  Waist (cm)
-                </label>
-                <input
-                  type="number"
-                  value={waistCm}
-                  onChange={(e) => setWaistCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
-                  Neck (cm)
-                </label>
-                <input
-                  type="number"
-                  value={neckCm}
-                  onChange={(e) => setNeckCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
-                />
-              </div>
-              {gender === "female" && (
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
-                    Hip (cm)
-                  </label>
-                  <input
-                    type="number"
-                    value={hipCm}
-                    onChange={(e) => setHipCm(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-4 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
-                  />
-                </div>
-              )}
             </div>
           </div>
 
@@ -293,7 +356,7 @@ export function FitnessCalculators() {
 
             <div className="rounded-2xl border border-[#9B9BA4]/20 bg-[#0E0E11] p-5 flex flex-col justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#9B9BA4]">
-                Body Fat (US Navy)
+                Body Fat (Est.)
               </span>
               <div className="my-3">
                 <p className="text-4xl font-extrabold font-mono-num text-[#FFFFFF]">
@@ -339,9 +402,9 @@ export function FitnessCalculators() {
       {tab === "calories" && (
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
+                <label className="flex h-6 items-center text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
                   Age
                 </label>
                 <input
@@ -352,7 +415,7 @@ export function FitnessCalculators() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
+                <label className="flex h-6 items-center text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
                   Weight (kg)
                 </label>
                 <input
@@ -362,17 +425,7 @@ export function FitnessCalculators() {
                   className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#9B9BA4] mb-2">
-                  Height (cm)
-                </label>
-                <input
-                  type="number"
-                  value={heightCm}
-                  onChange={(e) => setHeightCm(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#9B9BA4]/20 bg-[#0E0E11] px-3 py-2.5 text-sm font-mono-num text-[#FFFFFF] focus:border-volt focus:outline-none"
-                />
-              </div>
+              {renderHeightInput(true)}
             </div>
 
             <div>
