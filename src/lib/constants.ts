@@ -86,3 +86,12 @@ export function formatDurationHours(minutes: number | undefined | null): string 
   if (mins === 0) return `${hrs}h`;
   return `${hrs}h ${mins}m`;
 }
+
+export function resolvePostAuthPath(
+  role?: string | null,
+  profileCompleted?: boolean
+): string {
+  if (role === "owner") return "/owner";
+  if (profileCompleted === false) return "/complete-profile";
+  return "/dashboard";
+}

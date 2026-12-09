@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import { AuthPageGuard } from "./AuthPageGuard";
 
 interface AuthSplitShellProps {
   imageSrc: string;
@@ -23,6 +24,7 @@ export function AuthSplitShell({
 }: AuthSplitShellProps) {
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#0E0E11] text-[#FFFFFF]">
+      <AuthPageGuard />
       {/* Left 50%: Full-bleed generated gym artwork + subtle back button */}
       <div className="relative hidden lg:block min-h-screen overflow-hidden bg-[#0E0E11] border-r border-[#9B9BA4]/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
